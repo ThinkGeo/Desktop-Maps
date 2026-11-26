@@ -10,7 +10,7 @@ using ThinkGeo.UI.Wpf;
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// Open a raster file - GeoTIFF, ECW, JPEG 2000, MrSID, or a format with no class
+    /// Open a raster file - GeoTIFF, JPEG 2000, MrSID, or a format with no class
     /// of its own such as a plain JPEG - and draw it. Each common format has a
     /// classic raster source named after it, and GdalRasterSource reads the rest;
     /// WarpProjection warps the file once at open through a virtual dataset, and
@@ -114,11 +114,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 // Not a GIS format at all: an ordinary .jpg whose .jgw says where it
                 // sits. The base class reads it like any other.
                 return new GdalRasterSource(Data("Jpg", "m_3309650_sw_14_1_20160911_20161121.jpg")) { SourceProjection = new Projection(3857) };
-            if (FmtMrSid.IsChecked == true)
-                // No projection in the file; its degree-shaped extent reads as WGS84.
-                return new MrSidRasterSource(Data("MrSid", "World.sid"));
-            // This ECW's own projection record is broken; its world file is degrees.
-            return new EcwGdalRasterSource(Data("Ecw", "World.ecw")) { SourceProjection = new Projection(4326) };
+            // No projection in the file; its degree-shaped extent reads as WGS84.
+            return new MrSidRasterSource(Data("MrSid", "World.sid"));
         }
 
         private RectangleShape StartExtent()

@@ -148,9 +148,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "FeatureSourceVectorTileSource", SampleDraws.Style, typeof(Samples.VectorFileFormats), () => new Samples.VectorFileFormats(),
                 aliases: "ShapeFileFeatureSource, GeoJsonFeatureSource, KmlGdalFeatureSource, GpxFeatureSource, TabFeatureSource, TinyGeoFeatureSource, CadFeatureSource, DWG, GeoPdfGdalFeatureSource, InMemoryFeatureSource, shapefile, build features in code"),
             new SampleEntry("Your Data", "Raster File Formats", "RasterFileFormats.xaml.cs",
-                "Open a raster file - GeoTIFF, JPEG 2000, a plain JPEG, MrSID or ECW, or a plain JPEG read by GdalRasterSource itself - warped to Web Mercator once and served as tiles",
+                "Open a raster file - GeoTIFF, JPEG 2000, a plain JPEG or MrSID, or a plain JPEG read by GdalRasterSource itself - warped to Web Mercator once and served as tiles",
                 "ClassicRasterTileSource", SampleDraws.Style, typeof(Samples.RasterFileFormats), () => new Samples.RasterFileFormats(),
-                aliases: "GdalRasterSource, GeoTiffGdalRasterSource, Jpeg2000GdalRasterSource, MrSidRasterSource, EcwGdalRasterSource, WarpProjection, world file, GeoTIFF"),
+                aliases: "GdalRasterSource, GeoTiffGdalRasterSource, Jpeg2000GdalRasterSource, MrSidRasterSource, WarpProjection, world file, GeoTIFF"),
             // A GeoPackage and an Esri file geodatabase sit here rather than with the
             // vector files: you open them by table, the way you open SQLite or Postgres,
             // and a GeoPackage IS a SQLite file.

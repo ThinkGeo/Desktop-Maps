@@ -22,7 +22,6 @@
                     <RadioButton x:Name="FmtJpeg2000" Content="JPEG 2000 - the same aerial" Checked="Format_Checked"/>
                     <RadioButton x:Name="FmtJpeg" Content="Plain JPEG + world file" Checked="Format_Checked"/>
                     <RadioButton x:Name="FmtMrSid" Content="MrSID - world imagery" Checked="Format_Checked"/>
-                    <RadioButton x:Name="FmtEcw" Content="ECW - world imagery" Checked="Format_Checked"/>
                 </StackPanel>
 
                 <TextBlock x:Name="Status" FontFamily="Consolas" FontSize="11" Margin="0,10,0,0" TextWrapping="Wrap"/>

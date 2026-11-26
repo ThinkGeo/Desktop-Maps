@@ -13,7 +13,6 @@
                 <TextBlock Text="The world, in decimal degrees" FontSize="11.5" FontWeight="SemiBold" Margin="0,0,0,2"/>
                 <RadioButton x:Name="GeoTiff" Content="GeoTIFF" GroupName="Format" IsChecked="True" Margin="0,2" Checked="Format_Checked"/>
                 <RadioButton x:Name="Gdal" Content="Any format GDAL reads" GroupName="Format" Margin="0,2" Checked="Format_Checked"/>
-                <RadioButton x:Name="Ecw" Content="ECW" GroupName="Format" Margin="0,2" Checked="Format_Checked"/>
                 <RadioButton x:Name="MrSid" Content="MrSID" GroupName="Format" Margin="0,2" Checked="Format_Checked"/>
 
                 <TextBlock Text="An aerial photo of Frisco, over a basemap" FontSize="11.5" FontWeight="SemiBold" Margin="0,10,0,2"/>

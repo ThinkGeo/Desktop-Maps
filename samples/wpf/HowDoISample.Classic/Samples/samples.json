@@ -95,10 +95,10 @@
       {
         "id": "ThinkGeo.UI.Wpf.HowDoI.RasterFileFormats",
         "title": "Raster File Formats",
-        "description": "Show a GeoTIFF, ECW, MrSID or JPEG 2000 file, any raster GDAL reads, or a plain image placed by its world file.",
+        "description": "Show a GeoTIFF, MrSID or JPEG 2000 file, any raster GDAL reads, or a plain image placed by its world file.",
         "source": "Samples/YourData/RasterFileFormats",
-        "keyApi": "GeoTiffRasterLayer, GdalRasterLayer, EcwGdalRasterLayer, MrSidGdalRasterLayer, Jpeg2000GdalRasterLayer, SkiaRasterLayer, WpfRasterLayer",
-        "aliases": "GeoTiff, Display a GeoTiff File, DisplayGeoTiffFile, Gdal, Display a Gdal File, DisplayGdalFile, ECW, Display an ECW File, DisplayECWFile, JPEG2000, Display a JPEG2000 File, DisplayJPEG2000File, MrSid, Display a MrSid File, DisplayMrSidFile, Common Raster, Display Common Raster Files, DisplayCommonRasterFile, world file, jpg, tif"
+        "keyApi": "GeoTiffRasterLayer, GdalRasterLayer, MrSidGdalRasterLayer, Jpeg2000GdalRasterLayer, SkiaRasterLayer, WpfRasterLayer",
+        "aliases": "GeoTiff, Display a GeoTiff File, DisplayGeoTiffFile, Gdal, Display a Gdal File, DisplayGdalFile, JPEG2000, Display a JPEG2000 File, DisplayJPEG2000File, MrSid, Display a MrSid File, DisplayMrSidFile, Common Raster, Display Common Raster Files, DisplayCommonRasterFile, world file, jpg, tif"
       },
       {
         "id": "ThinkGeo.UI.Wpf.HowDoI.Databases",
