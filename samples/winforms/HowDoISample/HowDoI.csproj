@@ -130,9 +130,6 @@
     <Resource Include="Resources\ZoomOut.png" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Samples\UsingOverlays\Placeholder.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
     <Compile Update="Samples\VectorDataStyling\CreateAMultiColumnTextStyle.cs">
       <SubType>UserControl</SubType>
     </Compile>
