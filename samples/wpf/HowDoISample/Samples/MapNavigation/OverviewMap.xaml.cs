@@ -105,12 +105,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var ring = new RingShape();
             if (MainMap.TiltAngle > 0)
             {
-                // Past the horizon a corner has no ground under it; the frame then stops a few
-                // views out rather than running off the overview.
+                // A corner past the horizon has no ground under it: the frame takes the farthest
+                // ground down that edge of the screen instead, and stops a few views out, since
+                // ground near the horizon lies very far away.
                 var reach = 3 * Math.Sqrt(halfWidth * halfWidth + halfHeight * halfHeight);
                 foreach (var (x, y) in new[] { (0d, 0d), (width, 0d), (width, height), (0d, height), (0d, 0d) })
                 {
-                    var ground = MainMap.ToWorldCoordinate(x, y, 0);
+                    var ground = GroundAtOrBelow(x, y, height);
                     var dx = ground.X - centerPoint.X;
                     var dy = ground.Y - centerPoint.Y;
                     var distance = Math.Sqrt(dx * dx + dy * dy);
@@ -135,6 +136,18 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             // toward the thin far edge.
             var v = ring.Vertices;
             _frame.SetLine("near", new Feature(new LineShape(new[] { v[3], v[2] })), GeoColors.Red, 5f);
+        }
+
+        // The ground at a screen point, or, when the point looks over the horizon, the first
+        // ground below it on the screen.
+        private PointShape GroundAtOrBelow(double x, double y, double height)
+        {
+            for (var at = y; at <= height; at += height / 50)
+            {
+                if (MainMap.TryToWorldCoordinate(x, at, 0, out var ground)) return ground;
+            }
+
+            return MainMap.CenterPoint;
         }
     }
 }
