@@ -42,7 +42,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         /// <summary>
         /// A different archive is a different basemap - nothing carries over - so each
-        /// choice is a new one, opened at the archive's own extent.
+        /// choice is a new one, opened at the archive's own extent. The basemap it replaces
+        /// is handed back, and disposed.
         /// </summary>
         private async Task ShowChosenAsync()
         {
@@ -52,7 +53,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             try
             {
                 var (tiles, style, extent) = await OpenChosenAsync();
+                var previous = Map.Basemap;
                 Map.Basemap = new GpuBasemap(style);
+                previous?.Dispose();
                 Map.CurrentExtent = extent;
                 Status.Text = tiles.GetType().Name;
             }
