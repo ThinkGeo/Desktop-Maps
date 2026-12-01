@@ -12,7 +12,7 @@ Common questions about the samples and about ThinkGeo Desktop Maps for WPF with 
 
 This one if your application runs on .NET Framework 4.8, or keeps code built on `LayerOverlay`, `FeatureLayer`, `ZoomLevelSet` and the `Style` classes: this gallery builds for both .NET Framework 4.8 and .NET 10, and it is the reference for those classes.
 
-Starting a new application on .NET 8 or later? Use the ThinkGeo 15 style-document API, which runs on .NET 8 or later, and open the ThinkGeo 15 gallery (`HowDoISample`, which builds for .NET 10) instead. It draws the map from a style document, with tilt, terrain and the globe, and it has a page on bringing classic layers across.
+Starting a new application? Use the ThinkGeo 15 style-document API, which runs on .NET 8 or later, and open the ThinkGeo 15 gallery (`HowDoISample`, which builds for .NET 10) instead. It draws the map from a style document, with tilt, terrain and the globe, and it has a page on bringing classic layers across.
 
 ### Where do the ThinkGeo Cloud keys go, and how do I use my own?
 
