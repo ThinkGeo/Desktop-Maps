@@ -14,7 +14,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="ThinkGeo.UI.Wpf" Version="15.1.0-beta039" />
+    <PackageReference Include="ThinkGeo.UI.Wpf" Version="15.1.0-beta041" />
     <PackageReference Include="System.Text.Json" Version="10.0.9" />
   </ItemGroup>
 
