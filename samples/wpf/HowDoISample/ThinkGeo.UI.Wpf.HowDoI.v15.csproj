@@ -15,9 +15,10 @@
     <RootNamespace>ThinkGeo.UI.Wpf.HowDoI</RootNamespace>
     <!-- ThinkGeo.FileGeoDatabase wraps Esri.FileGDBAPI.dll, which is AMD64-only. -->
     <PlatformTarget>x64</PlatformTarget>
-    <!-- Several samples were ported from the classic gallery and still use patterns
-         these analyzers flag; rewriting them would defeat the point of porting. -->
-    <NoWarn>$(NoWarn);CS0618;CS0612;CA1416</NoWarn>
+    <!-- Several samples were ported from the classic gallery and still use calls the
+         platform-compatibility analyzer flags; rewriting them would defeat the point
+         of porting. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -60,6 +61,8 @@
     <EmbeddedResource Include="Samples\**\*.xaml" LogicalName="SampleSource.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Shell\HomePage.xaml.cs" LogicalName="SampleSource.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Shell\HomePage.xaml" LogicalName="SampleSource.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Shell\RendererGuidePage.xaml.cs" LogicalName="SampleSource.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Shell\RendererGuidePage.xaml" LogicalName="SampleSource.%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

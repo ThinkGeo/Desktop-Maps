@@ -91,12 +91,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void Map_MapClick(object sender, MapClickMapViewEventArgs e)
         {
-            AppendLog($"MapClick: {e.MouseButton} at ({e.WorldX:N0}, {e.WorldY:N0})");
+            AppendLog($"MapClick: {e.MouseButton} at ({e.WorldLocation.X:N0}, {e.WorldLocation.Y:N0})");
         }
 
         private void Map_MapDoubleClick(object sender, MapClickMapViewEventArgs e)
         {
-            AppendLog($"MapDoubleClick: {e.MouseButton} at ({e.WorldX:N0}, {e.WorldY:N0})");
+            AppendLog($"MapDoubleClick: {e.MouseButton} at ({e.WorldLocation.X:N0}, {e.WorldLocation.Y:N0})");
         }
 
         private void AppendLog(string message)

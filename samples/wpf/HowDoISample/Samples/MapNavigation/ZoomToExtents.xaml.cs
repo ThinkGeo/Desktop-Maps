@@ -77,7 +77,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         /// </summary>
         private void ZoomToScale_Click(object sender, RoutedEventArgs e)
         {
-            _ = Map.ZoomToAsync(Convert.ToDouble(ZoomScale.Text));
+            if (double.TryParse(ZoomScale.Text, out var scale))
+            {
+                _ = Map.ZoomToAsync(scale);
+            }
         }
 
 
