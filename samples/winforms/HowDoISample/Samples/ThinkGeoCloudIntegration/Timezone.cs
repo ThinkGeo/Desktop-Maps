@@ -67,20 +67,11 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             CloudTimeZoneResult result;
             try
             {
-                // Show a loading graphic to let users know the request is running
-                //loadingImage.Visibility = Visibility.Visible;
-
                 // Get timezone info based on the lon, lat, and input projection (Spherical Mercator in this case)
                 result = await timeZoneCloudClient.GetTimeZoneByCoordinateAsync(lon, lat, 3857);
-
-                // Hide the loading graphic
-                //loadingImage.Visibility = Visibility.Hidden;
             }
             catch (Exception ex)
             {
-                // Hide the loading graphic
-                //loadingImage.Visibility = Visibility.Hidden;
-
                 MessageBox.Show(ex.Message, "Error");
                 return;
             }

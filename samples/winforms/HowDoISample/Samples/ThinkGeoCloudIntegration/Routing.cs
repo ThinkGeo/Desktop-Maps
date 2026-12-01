@@ -144,14 +144,8 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             var waypoint2 = new PointShape(-10778917.01, 3909965.17);
             var endPoint = new PointShape(-10779631.80, 3915721.82);
 
-            // Show a loading graphic to let users know the request is running
-            //loadingImage.Visibility = Visibility.Visible;
-
             // Send the routing request
             var routingResult = await GetRoute(new Collection<PointShape> { startPoint, waypoint1, waypoint2, endPoint });
-
-            // Hide the loading graphic
-            //loadingImage.Visibility = Visibility.Hidden;
 
             // Handle an exception returned from the service
             if (routingResult.Exception != null)
@@ -181,7 +175,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
                 if (mapView.CurrentScale < standardZoomLevelSet.ZoomLevel15.Scale)
                 {
                     mapView.CurrentScale = standardZoomLevelSet.ZoomLevel15.Scale;
-                    //await mapView.ZoomToAsync(standardZoomLevelSet.ZoomLevel15.Scale);
                 }
                 _ = mapView.RefreshAsync();
             }

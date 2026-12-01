@@ -119,7 +119,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             label1.Name = "label1";
             label1.Size = new System.Drawing.Size(380, 18);
             label1.TabIndex = 8;
-            label1.Text = "ThinkGeo UI Control Samples for Desktop(WinForms)";
+            label1.Text = "ThinkGeo UI Control Samples for Desktop (WinForms)";
             // 
             // pictureBox1
             // 

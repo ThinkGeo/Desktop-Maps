@@ -19,7 +19,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         private PointShape japanCenterPoint = new PointShape(15253160, 4318830);
         private double japanCurrentScale = 9266220;
 
-        private async void Form_Load(object sender, EventArgs e)
+        private void Form_Load(object sender, EventArgs e)
         {
             _initialized = true;
             mapView.MapUnit = GeographyUnit.Meter;
@@ -44,7 +44,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             wms.Parameters.Add("STYLES", "generic");
             wms.OutputFormat = "image/png";
             wms.Crs = "EPSG:3857";  // Coordinate system, typically EPSG:3857 for WMS with Spherical Mercator
-            //wms.Transparency = 100;
 
             // Extent of Japan
             mapView.CenterPoint = japanCenterPoint;

@@ -21,7 +21,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             var thinkGeoVectorTileOverlay = new ThinkGeoVectorTileOverlay(SampleKeys.ApiKey);
             mapView.Overlays.Add(thinkGeoVectorTileOverlay);
 
-            var cityLimits = new ShapeFileFeatureLayer(@"./Data/ShapeFile/FriscoCityLimits.shp");
+            var cityLimits = new ShapeFileFeatureLayer(@"./Data/Shapefile/FriscoCityLimits.shp");
             var westRegionLayer = new InMemoryFeatureLayer();
             var differenceLayer = new InMemoryFeatureLayer();
             var layerOverlay = new LayerOverlay();

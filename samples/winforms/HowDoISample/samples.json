@@ -51,7 +51,7 @@
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.RasterXYZServer",
-        "title": "Raster Map from XYZ Server",
+        "title": "Display Raster from XYZ Server",
         "description": "This sample shows how to display the tiles from a raster XYZ server. This demo server has 20 zoom levels (zoom 0~19)",
         "source": "Samples/MapOnlineData/RasterXYZServer"
       },
@@ -86,10 +86,10 @@
         "source": "Samples/MapOnlineData/NOAAWeatherWarnings"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.OGCAPIFeatureSever",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.OGCAPIFeatureServer",
         "title": "OGC API Feature Server",
         "description": "This sample shows how to display an OGC API Feature layer.",
-        "source": "Samples/MapOnlineData/OGCAPIFeatureSever"
+        "source": "Samples/MapOnlineData/OGCAPIFeatureServer"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.OpenStreetMap",
@@ -118,7 +118,7 @@
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.CachingMapTiles",
         "title": "Caching Map Tiles",
-        "description": "Learn how to cache map tiles. Caching tiles on an Overlay allows you to store images of rendered areas on the local disk and reuse them for faster rendering times. Saved tile images can be found in the cache folder within this project's debug folder.",
+        "description": "Learn how to cache map tiles. Caching tiles on an Overlay allows you to store images of rendered areas on the local disk and reuse them for faster rendering times. Saved tile images can be found in the cache folder in the output folder.",
         "source": "Samples/MapOnlineData/CachingMapTiles"
       }
     ]
@@ -159,7 +159,7 @@
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayCommonRasterFile",
         "title": "Display Common Raster File",
-        "description": "This sample shows how to display common image types such as PNG, JPEG, Bitmap etc.",
+        "description": "This sample shows how to display a JPEG image with SkiaRasterLayer and a GeoTIFF image with WpfRasterLayer.",
         "source": "Samples/MapOfflineData/Raster/DisplayCommonRasterFile"
       },
       {
@@ -170,8 +170,8 @@
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayGdalFile",
-        "title": "Display a Gdal File",
-        "description": "This sample shows how to display raster format data supported by Gdal.",
+        "title": "Display a GDAL File",
+        "description": "This sample shows how to display raster format data supported by GDAL.",
         "source": "Samples/MapOfflineData/Raster/DisplayGdalFile"
       },
       {
@@ -188,7 +188,7 @@
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayMrSidFile",
-        "title": "Display a MrSid File",
+        "title": "Display a MrSID File",
         "description": "This sample shows how to display a MrSID layer.",
         "source": "Samples/MapOfflineData/Raster/DisplayMrSidFile"
       },
@@ -236,8 +236,8 @@
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayS57File",
-        "title": "Display a S57 (Nautical Charts) File",
-        "description": "This sample shows how to display S57 nautical charts.",
+        "title": "Display an S-57 (Nautical Charts) File",
+        "description": "This sample shows how to display S-57 nautical charts.",
         "source": "Samples/MapOfflineData/Vector/DisplayS57File"
       },
       {
@@ -301,7 +301,7 @@
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.RasterXYZServer",
-        "title": "Raster Map from XYZ Server",
+        "title": "Display Raster from XYZ Server",
         "description": "This sample shows how to display the tiles from a raster XYZ server. This demo server has 20 zoom levels (zoom 0~19)",
         "source": "Samples/MapOnlineData/RasterXYZServer"
       },
@@ -790,7 +790,7 @@
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.WrapTheDateLine",
         "title": "Wrap The DateLine",
-        "description": "Say the world width is 0 ~ 1, here shows what the shapes with different length look like in the multi-world map.",
+        "description": "This sample shows rectangles of different widths on a map that wraps at the date line. Each label gives the rectangle's left and right edges as a fraction of the world width, where 0 is the left edge of the world and 1 is the right edge, so rectangles that go past 0 or 1 cross the date line.",
         "source": "Samples/Miscellaneous/WrapTheDateLine"
       },
       {

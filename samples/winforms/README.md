@@ -8,21 +8,21 @@ These are the samples for ThinkGeo Desktop Maps for WinForms.
 
 The gallery uses the classic ThinkGeo API: layers, overlays and styles from `ThinkGeo.Core`, shown in the `ThinkGeo.UI.WinForms` map control. All ThinkGeo components come from NuGet packages.
 
-- Targets `net8.0-windows` and `net48`.
+- Targets `net10.0-windows` and `net48`.
 - Builds for x64, because `ThinkGeo.FileGeoDatabase` uses a native library that is 64-bit only.
 - Sample data lives in the `Data` folder and is copied to the output folder. Samples that show ThinkGeo Cloud maps or other online services need an internet connection.
 
 ## Build and run
 
-You need Windows and the .NET 8 SDK (or Visual Studio 2022).
+You need Windows and the .NET 10 SDK (or Visual Studio 2026).
 
-In Visual Studio, open `HowDoISample/HowDoI.sln`, pick the `net8.0-windows` or `net48` target framework, and press F5.
+In Visual Studio, open `HowDoISample/HowDoI.sln`, pick the `net10.0-windows` or `net48` target framework, and press F5.
 
 From the command line, in this folder:
 
 ```
 dotnet build HowDoISample/HowDoI.sln -c Release
-dotnet run --project HowDoISample/HowDoI.csproj -c Release -f net8.0-windows
+dotnet run --project HowDoISample/HowDoI.csproj -c Release -f net10.0-windows
 ```
 
 ## More

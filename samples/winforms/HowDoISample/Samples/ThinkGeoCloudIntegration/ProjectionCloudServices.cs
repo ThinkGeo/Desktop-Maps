@@ -54,13 +54,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async Task<Feature> ReprojectAFeature(Feature decimalDegreeFeature)
         {
-            // Show a loading graphic to let users know the request is running
-            //    loadingImage.Visibility = Visibility.Visible;
-
             var reprojectedFeature = await projectionCloudClient.ProjectAsync(decimalDegreeFeature, 4326, 3857);
-
-            // Hide the loading graphic
-            //    loadingImage.Visibility = Visibility.Hidden;
 
             return reprojectedFeature;
         }
@@ -70,13 +64,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         /// </summary>
         private async Task<Collection<Feature>> ReprojectMultipleFeatures(Collection<Feature> decimalDegreeFeatures)
         {
-            // Show a loading graphic to let users know the request is running
-            //  loadingImage.Visibility = Visibility.Visible;
-
             var reprojectedFeatures = await projectionCloudClient.ProjectAsync(decimalDegreeFeatures, 4326, 3857);
-
-            // Hide the loading graphic
-            // loadingImage.Visibility = Visibility.Hidden;
 
             return reprojectedFeatures;
         }

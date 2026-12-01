@@ -92,8 +92,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             // Create a new collection to hold the colors generated
             var colors = new Collection<GeoColor>();
 
-            // Show a loading graphic to let users know the request is running
-            // loadingImage.Visibility = Visibility.Visible;
             // Generate colors based on the selected 'color type'
             if (cboColorType.SelectedItem != null)
                 switch (cboColorType.SelectedItem.ToString())
@@ -128,8 +126,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
                         break;
                 }
 
-            // Hide the loading graphic
-            //loadingImage.Visibility = Visibility.Hidden;
             return colors;
         }
 

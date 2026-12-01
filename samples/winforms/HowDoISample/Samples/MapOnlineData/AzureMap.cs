@@ -44,7 +44,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             };
             mapView.Overlays.Add("Azure Map", layerOverlay);
 
-            // Create the bing map layer and add it to the map.
+            // Create the Azure Maps layer and add it to the map.
             var azureMapsLayer = new AzureMapsRasterAsyncLayer(txtApiKey.Text, AzureMapsRasterTileSet.Imagery)
             {
                 TileCache = new FileRasterTileCache(@".\cache", "azureMapsImagery")
@@ -120,7 +120,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             linkLabel1.Size = new System.Drawing.Size(251, 20);
             linkLabel1.TabIndex = 5;
             linkLabel1.TabStop = true;
-            linkLabel1.Text = "Sign up for an Azure Maps Api Key";
+            linkLabel1.Text = "Sign up for an Azure Maps API Key";
             linkLabel1.LinkClicked += new LinkLabelLinkClickedEventHandler(linkLabel1_LinkClicked);
             // 
             // btnActivate
@@ -164,7 +164,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             label1.Name = "label1";
             label1.Size = new System.Drawing.Size(112, 20);
             label1.TabIndex = 0;
-            label1.Text = "Azure API Key:";
+            label1.Text = "Azure Maps";
             // 
             // AzureMap
             // 

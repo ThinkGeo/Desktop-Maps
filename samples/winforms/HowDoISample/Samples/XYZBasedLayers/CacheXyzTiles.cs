@@ -323,6 +323,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
     public class ProgressBarWithText : ProgressBar
     {
+        [System.ComponentModel.DefaultValue("")]
         public string DisplayText { get; set; } = "";
 
         public ProgressBarWithText()

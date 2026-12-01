@@ -306,9 +306,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async Task UpdateBackground()
         {
-            //if (!aerialBackgroundCheckBox.Checked)
-            //    return;
-
             // Hold the next leg, but let the vehicle finish the one it is on: canceling it
             // restarted the marker at the next point - a visible jump.
             _holdAnimation = true;

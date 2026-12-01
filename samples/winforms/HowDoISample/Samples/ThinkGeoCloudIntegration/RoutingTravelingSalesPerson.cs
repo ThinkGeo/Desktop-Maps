@@ -178,15 +178,9 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         /// </summary>
         private async Task RouteWaypointsAsync()
         {
-            // Show a loading graphic to let users know the request is running
-            //loadingImage.Visibility = Visibility.Visible;
-
             // Run the optimized routing query
             var optimizedRoutingResult = await GetOptimizedRoute();
             if (IsDisposed) return;
-
-            // Hide the loading graphic
-            //loadingImage.Visibility = Visibility.Hidden;
 
             // Handle an exception returned from the service
             if (optimizedRoutingResult.Exception != null)
@@ -215,7 +209,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
                 var standardZoomLevelSet = new ZoomLevelSet();
                 if (mapView.CurrentScale < standardZoomLevelSet.ZoomLevel15.Scale)
                 {
-                    //await mapView.ZoomToAsync(standardZoomLevelSet.ZoomLevel15.Scale);
                     mapView.CurrentScale = standardZoomLevelSet.ZoomLevel15.Scale;
                 }
                 await mapView.RefreshAsync();
