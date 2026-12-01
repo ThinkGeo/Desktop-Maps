@@ -1,6 +1,6 @@
 # ThinkGeo Snapshot Tool
 
-JSON-based serialization for `ThinkGeo.UI.Wpf.MapView` state. Captures overlays, layers, styles,
+JSON-based serialization for `ThinkGeo.UI.Wpf` and `ThinkGeo.UI.WinForms` `MapView` state. Captures overlays, layers, styles,
 features, projections, and adornments to a portable string that can be persisted and later
 re-applied to a fresh `MapView`.
 
@@ -17,9 +17,12 @@ Two scenarios motivated the tool:
 | Project | Purpose |
 |---|---|
 | `ThinkGeo.Core.Serialization` | Platform-neutral DTOs + mappers for `ThinkGeo.Core` types (layers, styles, features, pens, brushes, projections). |
-| `ThinkGeo.UI.Wpf.Serialization` | WPF-specific pieces: `MapView` extensions, `Overlay` / `AdornmentLayer` mappers. Builds on `Core.Snapshots`. |
-| `ThinkGeo.UI.Wpf.Serialization.UnitTest` | 78 unit tests — synthetic round-trip coverage. |
-| `ThinkGeo.UI.Wpf.Serialization.HowDoITest` | 148 integration tests — every HowDoI sample fixed-point verified against the real `MapView` bootstrap. |
+| `ThinkGeo.UI.Wpf.Serialization` | WPF-specific pieces: `MapView` extensions, `Overlay` / `AdornmentLayer` mappers. Builds on `ThinkGeo.Core.Serialization`. |
+| `ThinkGeo.UI.WinForms.Serialization` | The same pieces for `ThinkGeo.UI.WinForms`. Builds on `ThinkGeo.Core.Serialization`. |
+| `ThinkGeo.UI.Wpf.Serialization.UnitTest` | 79 unit tests — synthetic round-trip coverage. |
+| `ThinkGeo.UI.WinForms.Serialization.UnitTest` | 3 unit tests — `MapView`-level round-trip sanity checks. |
+| `ThinkGeo.UI.Wpf.Serialization.HowDoITest` | 71 integration tests — every WPF HowDoI sample fixed-point verified against the real `MapView` bootstrap. |
+| `ThinkGeo.UI.WinForms.Serialization.HowDoITest` | 123 integration tests — the same sweep over every WinForms HowDoI sample. |
 
 ## Usage
 
@@ -36,16 +39,18 @@ var restored = new MapView();
 MapSerializer.Deserialize(restored, File.ReadAllText("workspace.json"));
 ```
 
+WinForms has the same `MapSerializer` API in `ThinkGeo.UI.WinForms.Serialization`.
+
 ## Coverage
 
-Tested against `ThinkGeo.Core` + `ThinkGeo.UI.Wpf` **15.0.0-beta019** (project was originally
-built against 14.5.0-beta116 and upgraded with zero code changes — the API surface we hook into
-is stable).
+Tested against `ThinkGeo.Core`, `ThinkGeo.UI.Wpf` and `ThinkGeo.UI.WinForms` **15.1.0-beta041**
+(project was originally built against 14.5.0-beta116; SDK API changes since then needed small mapper
+updates).
 
 ### Supported
 
 - **Overlays**: `LayerOverlay`, `BackgroundOverlay`, `SimpleMarkerOverlay` (with `Marker` images +
-  tooltips), `PopupOverlay`, `ThinkGeoCloudVectorMapsOverlay`, `ThinkGeoCloudRasterMapsOverlay`,
+  tooltips), `PopupOverlay`, `ThinkGeoVectorTileOverlay`, `ThinkGeoCloudVectorMapsOverlay`, `ThinkGeoCloudRasterMapsOverlay`,
   `OpenStreetMapOverlay`, `WmsOverlay`, `WmtsOverlay`, `BingMapsOverlay`, `GoogleMapsOverlay`,
   `AzureMapsRasterOverlay`, `HereMapsRasterTileOverlay`, `MapBoxStaticTilesOverlay`,
   `EditInteractiveOverlay` (with edit shapes), `TrackInteractiveOverlay` (with track shapes),
@@ -72,7 +77,7 @@ is stable).
    binding, or a template. String content is captured; everything richer is dropped.
 2. **Credentials / secrets**: `AzureMapsRasterOverlay.SubscriptionKey` is not exposed by the
    overlay (it lives on an inner async layer) — capture returns `null`, callers must repopulate
-   after `ApplyJson`. Other cloud credentials (`ThinkGeoCloud*.ClientSecret`, `WmsOverlay`
+   after `MapSerializer.Deserialize`. Other cloud credentials (`ThinkGeoCloud*.ClientSecret`, `WmsOverlay`
    auth headers) are captured as-is — **do not persist snapshots containing secrets to
    untrusted storage**.
 3. **`ProjectionConverter` subclass identity**: a `GdalProjectionConverter` and a stock
@@ -85,7 +90,7 @@ is stable).
 5. **`ExtentInteractiveOverlay.ExtentChangedType`**: setter is internal — captured for inspection
    but not applied. Value from the descriptor is ignored on restore.
 6. **Event handlers**: CLR event subscriptions (click handlers, map events) are code, not state —
-   rewire after `ApplyJson`.
+   rewire after `MapSerializer.Deserialize`.
 7. **Runtime-built data**: `InMemoryFeatureLayer` captures `InternalFeatures` but styles/zoom
    levels depend on the live layer's state at capture time.
 8. **Schema version**: the root snapshot has a `SchemaVersion` field (currently `1`), but no
@@ -103,13 +108,15 @@ is stable).
 
 Two complementary layers:
 
-1. **Unit tests (78)** — synthetic `x → JSON → x'` round-trips for every descriptor kind. Fast
-   (~2s suite), catches regressions in the mappers themselves.
-2. **HowDoI fixed-point sweep (148)** — reflection-driven test that hosts every HowDoI WPF
-   sample in an off-screen `Window`, pumps the dispatcher until its `MapView` bootstraps, then
-   asserts `ToJson(mv) == ToJson(ApplyJson(fresh, ToJson(mv)))` — a fixed-point, stronger than
+1. **Unit tests (79 WPF + 3 WinForms)** — synthetic `x → JSON → x'` round-trips for every
+   descriptor kind (WPF), plus `MapView`-level sanity checks (WinForms). Fast (~2s suite),
+   catches regressions in the mappers themselves.
+2. **HowDoI fixed-point sweep (71 WPF + 123 WinForms)** — reflection-driven test that hosts
+   every HowDoI sample off-screen, pumps the dispatcher until its `MapView` bootstraps, then
+   asserts that `MapSerializer.Serialize(mv)` equals `MapSerializer.Serialize(fresh)` after
+   `MapSerializer.Deserialize(fresh, MapSerializer.Serialize(mv))` — a fixed-point, stronger than
    property-level round-trip because any capture/apply asymmetry breaks the byte-level equality.
-   Runs in ~10 minutes. Samples that can't be exercised (no MapView, overlay added only by
+   Runs in ~3 minutes per flavor. Samples that can't be exercised (no MapView, overlay added only by
    button click, missing native dependency, self-refreshing perf test) report as `SKIP` in
    test output and don't fail the suite.
 
@@ -124,22 +131,26 @@ Both are fixed.
 ## Running tests
 
 ```powershell
-# All 78 unit tests, ~2s
-dotnet test tools/ThinkGeo.UI.Wpf.Serialization.UnitTest
+# Unit tests (79 WPF, 3 WinForms), ~2s each
+dotnet test tools/ThinkGeo.Serialization/ThinkGeo.UI.Wpf.Serialization.UnitTest
+dotnet test tools/ThinkGeo.Serialization/ThinkGeo.UI.WinForms.Serialization.UnitTest
 
-# HowDoI fixed-point sweep, ~10min (spawns an off-screen WPF window per sample)
-dotnet test tools/ThinkGeo.UI.Wpf.Serialization.HowDoITest
+# HowDoI fixed-point sweeps, ~3min each (spawn an off-screen window per sample)
+dotnet test tools/ThinkGeo.Serialization/ThinkGeo.UI.Wpf.Serialization.HowDoITest
+dotnet test tools/ThinkGeo.Serialization/ThinkGeo.UI.WinForms.Serialization.HowDoITest
 ```
 
-Both projects target `net8.0-windows` and require WPF + STA — they only run on Windows.
+The WPF HowDoI test targets `net10.0-windows` to match `samples/wpf/HowDoISample.Classic`; the
+other test projects target `net8.0-windows`. All need STA and only run on Windows.
 
 ## Porting to other ThinkGeo UI flavors
 
 ### Why code sharing between WPF and WinForms stops where it does
 
 `ThinkGeo.Core.Serialization` already covers ~60% of the codebase — layers, styles, features, pens,
-brushes, projection converters. The remaining ~40% in `ThinkGeo.UI.Wpf.Serialization` is UI-specific
-*by necessity*, not architectural accident. Concretely, as of ThinkGeo 15.0.0-beta019:
+brushes, projection converters. The remaining ~40% in `ThinkGeo.UI.Wpf.Serialization` (and its copy in
+`ThinkGeo.UI.WinForms.Serialization`) is UI-specific *by necessity*, not architectural accident.
+Concretely, as of ThinkGeo 15.1.0-beta041:
 
 | Type category | Lives in | Shareable? |
 |---|---|---|
@@ -171,11 +182,11 @@ Three ways to force sharing and why each is worse than duplication:
 
 ### What a port actually involves
 
-Porting to WinForms (or MAUI, or Blazor) means creating a sibling package like
-`ThinkGeo.UI.WinForms.Serialization` that contains:
+`ThinkGeo.UI.WinForms.Serialization` was built this way. Porting to another flavor (MAUI, or
+Blazor) means creating a sibling package like it that contains:
 
-1. A copy of `OverlayMapper.cs` (~340 lines) with the overlay type references re-pointed to the
-   target flavor's `ThinkGeo.UI.WinForms` namespace. Image handling for markers differs
+1. A copy of `OverlayMapper.cs` (~490 lines) with the overlay type references re-pointed to the
+   target flavor's namespace. Image handling for markers differs
    (`BitmapImage` ↔ `System.Drawing.Image` ↔ `MAUI.ImageSource`) — ~20 lines to adjust.
 2. A copy of `AdornmentMapper.cs`. Most of this is type-shared (`AdornmentLayer` subtypes are in
    Core), so only the `AdornmentOverlay` container wiring changes.
@@ -191,8 +202,8 @@ Estimated effort: ~1 day once the Core layer is solid. Subsequent flavors are fa
 the DTO surface and the edge cases we already found (projection non-idempotence, magnetic date
 clamp, dispatcher teardown races) carry over directly.
 
-### Why no sibling packages exist yet
+### Why only WPF and WinForms packages exist
 
-Build one when a concrete user need shows up. WinForms / MAUI / Blazor users tend to pick one
-flavor and stay there, so preemptively shipping all four costs roughly 4× the ongoing
-maintenance for speculative value.
+WPF and WinForms each have a package, unit tests and a HowDoI sweep. MAUI / Blazor don't yet:
+build one when a concrete user need shows up. Users tend to pick one flavor and stay there, so
+preemptively shipping every flavor multiplies the ongoing maintenance for speculative value.
