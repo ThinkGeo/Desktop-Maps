@@ -1,12 +1,10 @@
 ﻿using System.Windows;
 using ThinkGeo.Core;
+using ThinkGeo.Core.Styling;
 using ThinkGeo.UI.Wpf;
 
 namespace WpfSample
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
@@ -15,41 +13,45 @@ namespace WpfSample
         }
 
         private async void mapView_Loaded(object sender, RoutedEventArgs e)
-        {            
+        {
+            // The map is in Web Mercator (meters), the projection the tiles use.
             mapView.MapUnit = GeographyUnit.Meter;
-            // Add a base map overlay.
-            var baseOverlay = new ThinkGeoVectorTileOverlay("SGjwpxF60knqZi3R0A9RRE3GqiuRA1LsnxHMot7rJ58~");
-            // Set up the tile cache for the base overlay, passing in the location and an ID to distinguish the cache. 
-            baseOverlay.TileCache = new FileRasterTileCache(@".\cache", "basemap");
-            mapView.Overlays.Add(baseOverlay);
 
-            // Set the extent of the mapView
-            mapView.CurrentExtent = MaxExtents.ThinkGeoMaps;
-
-            // Add a shapefile layer with point style.
-            var capitalLayer = new ShapeFileFeatureLayer(@"..\..\..\AppData\WorldCapitals.shp");
-            var capitalStyle = new PointStyle()
+            // Where the basemap tiles come from, with a cache on disk so each tile is downloaded once.
+            var cloud = new ThinkGeoVectorTileSource("SGjwpxF60knqZi3R0A9RRE3GqiuRA1LsnxHMot7rJ58~")
             {
-                SymbolType = PointSymbolType.Circle,
-                SymbolSize = 8,
-                FillBrush = new GeoSolidBrush(GeoColors.White),
-                OutlinePen = new GeoPen(GeoColors.Black, 2)
+                VectorTileCache = new FileTileCache(@".\cache")
             };
-            // Each layer has 20 preset zoomlevels. Here we set the capitalStyle for ZoomLevel01 and apply the style to the other preset zoomlevels.
-            capitalLayer.ZoomLevelSet.ZoomLevel01.DefaultPointStyle = capitalStyle;
-            capitalLayer.ZoomLevelSet.ZoomLevel01.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
 
-            // The shapefile is in Decimal Degrees, while the base overlay is in Spherical Mercator.
-            // It's why the shapefile needs to be reprojected to match the coordinate system of the base overlay.
-            capitalLayer.FeatureSource.ProjectionConverter = 
-                new ProjectionConverter(Projection.GetDecimalDegreesProjString(), Projection.GetSphericalMercatorProjString());
+            // Read the shapefile and cut it into tiles. The file is in decimal degrees (EPSG:4326);
+            // the map is Web Mercator (EPSG:3857), so the source reprojects as it reads.
+            var capitals = new FeatureSourceVectorTileSource();
+            capitals.FeatureSources.Add(new ShapeFileFeatureSource(@"..\..\..\AppData\WorldCapitals.shp")
+            {
+                ProjectionConverter = new ProjectionConverter(4326, 3857)
+            });
 
-            // Add the layer to an overlay, add that overlay to the map.
-            var customDataOverlay = new LayerOverlay();
-            customDataOverlay.Layers.Add(capitalLayer);
-            mapView.Overlays.Add(customDataOverlay);
+            // A style document for the capitals: white circles with a black outline.
+            // "source-layer" is the shapefile's name, which the source uses for its tiles.
+            var capitalsJson = @"{
+              ""layers"": [
+                { ""type"": ""circle"",
+                  ""source-layer"": ""WorldCapitals"",
+                  ""paint"": {
+                      ""circle-radius"": 4,
+                      ""circle-color"": ""#FFFFFF"",
+                      ""circle-stroke-color"": ""#000000"",
+                      ""circle-stroke-width"": 2 } }
+              ]
+            }";
 
-            await mapView.RefreshAsync(); 
+            // One style for the whole map: the Cloud basemap first, the capitals drawn above it.
+            var style = new MapStyle(ThinkGeoVectorStyles.Light, cloud);
+            style.AddStyle(capitalsJson, capitals);
+            mapView.Basemap = new GpuBasemap(style);
+
+            mapView.CurrentExtent = MaxExtents.ThinkGeoMaps;
+            await mapView.RefreshAsync();
         }
     }
 }
