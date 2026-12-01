@@ -12,12 +12,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// The Swiss national map from swisstopo's WMTS server as the basemap, read through
     /// the server's web-mercator tile matrix set.
     /// </summary>
-    public partial class WMTS
+    public partial class Wmts
     {
 
         private bool _initialized;
 
-        public WMTS()
+        public Wmts()
         {
             InitializeComponent();
         }
@@ -45,7 +45,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             };
 
             // One call puts the service on the map - no style JSON is written or needed.
-            Map.Basemap = new GpuBasemap(new MapStyle().AddRaster(source, sourceId: "wmts"));
+            Map.Basemap = new GpuBasemap(new MapStyle().AddRaster(source));
 
             // Fit the view to the extent the server declares for this layer.
             // (This public server can be slow.)

@@ -115,7 +115,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private void ShowBasemap()
         {
             var style = MapSatellite.IsChecked == true
-                ? new MapStyle().AddRaster(new ThinkGeoRasterTileSource(SampleShared.CloudApiKey, ThinkGeoCloudRasterMapsMapType.Aerial_V2_X2), sourceId: "thinkgeo")
+                ? new MapStyle().AddRaster(new ThinkGeoRasterTileSource(SampleShared.CloudApiKey, ThinkGeoCloudRasterMapsMapType.Aerial_V2_X2))
                 : new MapStyle(ThinkGeoVectorStyles.Light, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) });
             Map.Basemap = new GpuBasemap(style);
             Map.Basemap.DisplayProjection = ProjectionFor(_choice.Definition);
@@ -203,7 +203,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private RectangleShape CurrentGround()
         {
             var view = Map.CurrentExtent;
-            return ToGeographic(view);
+            return new RectangleShape(
+                view.MinX / WorldHalfSize * 180.0,
+                180.0 / Math.PI * (2.0 * Math.Atan(Math.Exp(view.MaxY / WorldHalfSize * Math.PI)) - Math.PI / 2.0),
+                view.MaxX / WorldHalfSize * 180.0,
+                180.0 / Math.PI * (2.0 * Math.Atan(Math.Exp(view.MinY / WorldHalfSize * Math.PI)) - Math.PI / 2.0));
         }
 
         // View arithmetic, not data: a view can reach past the world's edge, and
@@ -222,15 +226,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var upperLeft = ToMercatorPoint(ground.MinX, ground.MaxY);
             var lowerRight = ToMercatorPoint(ground.MaxX, ground.MinY);
             return new RectangleShape(upperLeft.X, upperLeft.Y, lowerRight.X, lowerRight.Y);
-        }
-
-        private static RectangleShape ToGeographic(RectangleShape mercator)
-        {
-            double Lon(double x) => x / WorldHalfSize * 180.0;
-            double Lat(double y) => 180.0 / Math.PI *
-                (2.0 * Math.Atan(Math.Exp(y / WorldHalfSize * Math.PI)) - Math.PI / 2.0);
-
-            return new RectangleShape(Lon(mercator.MinX), Lat(mercator.MaxY), Lon(mercator.MaxX), Lat(mercator.MinY));
         }
 
         /// <summary>Explain the regional projection's limits without treating

@@ -11,11 +11,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// An OGC API Features collection merged into the basemap's style and drawn by the
     /// renderer - the named places of Spain from IGN, as dots with labels.
     /// </summary>
-    public partial class OGCAPIFeatureServer
+    public partial class OgcApiFeatureServer
     {
         private bool _initialized;
 
-        public OGCAPIFeatureServer()
+        public OgcApiFeatureServer()
         {
             InitializeComponent();
         }

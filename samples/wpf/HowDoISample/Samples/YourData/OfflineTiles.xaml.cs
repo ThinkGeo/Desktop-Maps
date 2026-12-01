@@ -72,16 +72,24 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         {
             if (SrcVectorMbTiles.IsChecked == true)
             {
-                var tiles = new MbTilesVectorTileSource(Data("Mbtiles", "maplibre.mbtiles"));
+                var tiles = new MbTilesVectorTileSource(Path.Combine(AppContext.BaseDirectory, "Data", "Mbtiles", "maplibre.mbtiles"));
                 await tiles.OpenAsync();
-                return (tiles, VectorStyle(Data("Mbtiles", "style.json"), tiles), tiles.GetBoundingBox());
+                // The archive's own style document, or - with the box unchecked - the default
+                // look, which draws every layer of the archive by its geometry.
+                var style = ApplyStyle.IsChecked == true
+                    ? new MapStyle().AddStyle(Path.Combine(AppContext.BaseDirectory, "Data", "Mbtiles", "style.json"), tiles)
+                    : new MapStyle().AddVectorTiles(tiles);
+                return (tiles, style, tiles.GetBoundingBox());
             }
 
             if (SrcVectorPmTiles.IsChecked == true)
             {
-                var tiles = new PmTilesVectorTileSource(Data("Pmtiles", "frisco.pmtiles"));
+                var tiles = new PmTilesVectorTileSource(Path.Combine(AppContext.BaseDirectory, "Data", "Pmtiles", "frisco.pmtiles"));
                 await tiles.OpenAsync();
-                return (tiles, VectorStyle(Data("Pmtiles", "style.json"), tiles), tiles.GetBoundingBox());
+                var style = ApplyStyle.IsChecked == true
+                    ? new MapStyle().AddStyle(Path.Combine(AppContext.BaseDirectory, "Data", "Pmtiles", "style.json"), tiles)
+                    : new MapStyle().AddVectorTiles(tiles);
+                return (tiles, style, tiles.GetBoundingBox());
             }
 
             // The raster archives are opened before they are handed over: open is where
@@ -89,14 +97,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             // instead of asking for levels the file does not have.
             if (SrcRasterMbTiles.IsChecked == true)
             {
-                var tiles = new MbTilesRasterTileSource(Data("Mbtiles", "test.mbtiles"));
+                var tiles = new MbTilesRasterTileSource(Path.Combine(AppContext.BaseDirectory, "Data", "Mbtiles", "test.mbtiles"));
                 await tiles.OpenAsync();
                 return (tiles, new MapStyle().AddRaster(tiles), MaxExtents.SphericalMercator);
             }
 
             if (SrcRasterPmTiles.IsChecked == true)
             {
-                var tiles = new PmTilesRasterTileSource(Data("Pmtiles", "stamen_toner.pmtiles"));
+                var tiles = new PmTilesRasterTileSource(Path.Combine(AppContext.BaseDirectory, "Data", "Pmtiles", "stamen_toner.pmtiles"));
                 await tiles.OpenAsync();
                 return (tiles, new MapStyle().AddRaster(tiles), MaxExtents.SphericalMercator);
             }
@@ -109,26 +117,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 "ThinkGeo", "HowDoI", "OfflineTiles", "OSM_Tiles_z0-z5_Created_By_QGIS");
             if (!Directory.Exists(folder))
             {
-                ZipFile.ExtractToDirectory(Data("OSM_Tiles_z0-z5_Created_By_QGIS.zip"), folder);
+                ZipFile.ExtractToDirectory(Path.Combine(AppContext.BaseDirectory, "Data", "OSM_Tiles_z0-z5_Created_By_QGIS.zip"), folder);
             }
 
             var files = new FolderRasterTileSource(folder, ".jpg", maxZoom: 5);
             return (files, new MapStyle().AddRaster(files), MaxExtents.SphericalMercator);
         }
-
-        /// <summary>
-        /// The archive's own style document, or - with the box unchecked - the default
-        /// look, which draws every layer of the archive by its geometry.
-        /// </summary>
-        private MapStyle VectorStyle(string stylePath, IVectorTileSource tiles)
-        {
-            return ApplyStyle.IsChecked == true
-                ? new MapStyle().AddStyle(stylePath, tiles)
-                : new MapStyle().AddVectorTiles(tiles);
-        }
-
-        private static string Data(params string[] path) =>
-            Path.Combine(AppContext.BaseDirectory, "Data", Path.Combine(path));
     }
 
     /// <summary>

@@ -11,11 +11,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// A WFS V2 service merged into the basemap's style and drawn by the renderer -
     /// the Dutch national cadastral parcels, from PDOK.
     /// </summary>
-    public partial class WFS
+    public partial class Wfs
     {
         private bool _initialized;
 
-        public WFS()
+        public Wfs()
         {
             InitializeComponent();
         }

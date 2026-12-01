@@ -58,30 +58,30 @@
         "service": "OpenFreeMap"
       },
       {
-        "id": "WFS",
+        "id": "Wfs",
         "title": "WFS",
         "description": "Dutch cadastral parcels from PDOK's WFS V2 service merged into the basemap style, numbered from their own attributes once you zoom in",
-        "source": "Samples/MapsFromAServiceVector/WFS",
+        "source": "Samples/MapsFromAServiceVector/Wfs",
         "keyApi": "WfsV2AsyncFeatureSource",
         "aliases": "Web Feature Service, WfsV2AsyncFeatureSource, WfsV2FeatureSource, MinDataZoom, FeatureSourceVectorTileSource, PDOK, cadastre",
         "draws": "Style",
         "service": "PDOK"
       },
       {
-        "id": "OGCAPIFeatureServer",
+        "id": "OgcApiFeatureServer",
         "title": "OGC API Feature Server",
         "description": "The named places of Spain from IGN's OGC API Features service, merged into the basemap style as dots labeled from their own attributes",
-        "source": "Samples/MapsFromAServiceVector/OGCAPIFeatureServer",
+        "source": "Samples/MapsFromAServiceVector/OgcApiFeatureServer",
         "keyApi": "OgcApiAsyncFeatureSource",
         "aliases": "OGC API Features, OgcApiAsyncFeatureSource, OgcApiFeatureSource, MinDataZoom, IGN, named places",
         "draws": "Style",
         "service": "IGN Spain"
       },
       {
-        "id": "NOAAWeather",
+        "id": "NoaaWeather",
         "title": "NOAA Weather",
         "description": "NOAA's live feeds over the basemap - weather stations as dots colored by their current temperature, or the active weather warnings as areas colored by severity",
-        "source": "Samples/MapsFromAServiceVector/NOAAWeather",
+        "source": "Samples/MapsFromAServiceVector/NoaaWeather",
         "keyApi": "NoaaWeatherStationFeatureSource",
         "aliases": "NOAA Weather Stations, NOAA Weather Warnings, NOAAWeatherStations, NOAAWeatherWarnings, NoaaWeatherStationFeatureSource, NoaaWeatherWarningsFeatureSource, temperature, step, circle-color, severity, match",
         "draws": "Style",
@@ -103,20 +103,20 @@
         "service": "OpenStreetMap"
       },
       {
-        "id": "WMS",
+        "id": "Wms",
         "title": "WMS",
         "description": "NASA GIBS true-color imagery of the Earth two days ago over the basemap - one GetMap request per web-mercator tile",
-        "source": "Samples/MapsFromAServiceRaster/WMS",
+        "source": "Samples/MapsFromAServiceRaster/Wms",
         "keyApi": "WmsRasterTileSource",
         "aliases": "Web Map Service, WmsRasterTileSource, WmsClient, SendingHttpRequest, authentication, credentials, StyleLayerSlot, NASA GIBS",
         "draws": "Style",
         "service": "NASA GIBS"
       },
       {
-        "id": "WMTS",
+        "id": "Wmts",
         "title": "WMTS",
         "description": "The Swiss national map from swisstopo's WMTS server as the basemap, read through its web-mercator tile matrix set",
-        "source": "Samples/MapsFromAServiceRaster/WMTS",
+        "source": "Samples/MapsFromAServiceRaster/Wmts",
         "keyApi": "WmtsRasterTileSource",
         "aliases": "Web Map Tile Service, WmtsRasterTileSource, TileMatrixSetName, swisstopo",
         "draws": "Style",

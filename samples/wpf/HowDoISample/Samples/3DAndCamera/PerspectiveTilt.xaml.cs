@@ -59,7 +59,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             // sources, so this is the one case where the basemap really is rebuilt.
             _basemap = new GpuBasemap(vector
                 ? new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) })
-                : new MapStyle().AddRaster(new ThinkGeoRasterTileSource(SampleShared.CloudApiKey, ThinkGeoCloudRasterMapsMapType.Dark_V2_X1), sourceId: "thinkgeo"));
+                : new MapStyle().AddRaster(new ThinkGeoRasterTileSource(SampleShared.CloudApiKey, ThinkGeoCloudRasterMapsMapType.Dark_V2_X1)));
             _basemap.IsExtrusionDrawingEnabled = BuildingCheckBox.IsChecked == true;
             Map.Basemap = _basemap;
 

@@ -74,9 +74,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         {
             InitializeComponent();
 
-            RadiusSlider.ValueChanged += (_, _) => ApplyPaint();
-            IntensitySlider.ValueChanged += (_, _) => ApplyPaint();
-            OpacitySlider.ValueChanged += (_, _) => ApplyPaint();
+            RadiusSlider.ValueChanged += (_, _) => ApplyPaint(_style);
+            IntensitySlider.ValueChanged += (_, _) => ApplyPaint(_style);
+            OpacitySlider.ValueChanged += (_, _) => ApplyPaint(_style);
             ShowPaintPreview();
 
             _applyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
@@ -98,7 +98,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             });
 
             _style = new MapStyle(ThinkGeoVectorStyles.Dark, _cloud).AddStyle(Editor.Text, _coyote);
-            ApplyPaint();
+            ApplyPaint(_style);
             Map.Basemap = new GpuBasemap(_style);
             await Map.RefreshAsync();
         }
@@ -117,7 +117,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             var name = (string)((RadioButton)sender).Content;
             _ramp = Array.Find(ColorRamps, ramp => ramp.Name == name);
-            ApplyPaint();
+            ApplyPaint(_style);
         }
 
         private void Editor_TextChanged(object sender, TextChangedEventArgs e)
@@ -140,7 +140,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 ApplyPaint(style);
                 await Map.Basemap.SetStyleAsync(style);
                 _style = style;
-                ApplyPaint(); // a slider moved while the map was taking it
+                ApplyPaint(_style); // a slider moved while the map was taking it
                 Status.Foreground = Brushes.LightGreen;
                 Status.Text = FormattableString.Invariant($"applied at {DateTime.Now:HH:mm:ss}");
             }
@@ -152,8 +152,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         }
 
         // One runtime call, four properties: no style rebuild, no re-fetch.
-        private void ApplyPaint() => ApplyPaint(_style);
-
         private void ApplyPaint(MapStyle style)
         {
             ShowPaintPreview();

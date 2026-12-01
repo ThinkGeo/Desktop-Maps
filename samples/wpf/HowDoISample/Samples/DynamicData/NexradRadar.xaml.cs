@@ -61,8 +61,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
                     // The mosaic is a black-backed palette PNG; black is its "no echo".
                     _frames[i] = new GeoImageRasterTileSource(png, ImageExtent, new Projection(4326)) { TransparentColor = GeoColors.Black };
-                    _style.AddRaster(_frames[i], new RasterPaint(0.75f), FrameId(i));
-                    _style.SetLayerVisibility(FrameId(i), i == FrameCount - 1);
+                    var frameId = FormattableString.Invariant($"radar-{i}");
+                    _style.AddRaster(_frames[i], new RasterPaint(0.75f), frameId);
+                    _style.SetLayerVisibility(frameId, i == FrameCount - 1);
                 }
 
                 Map.Basemap = new GpuBasemap(_style);
@@ -83,8 +84,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private void ShowNextFrame()
         {
             var next = (_frameIndex + 1) % FrameCount;
-            _style.SetLayerVisibility(FrameId(_frameIndex), false);
-            _style.SetLayerVisibility(FrameId(next), true);
+            _style.SetLayerVisibility(FormattableString.Invariant($"radar-{_frameIndex}"), false);
+            _style.SetLayerVisibility(FormattableString.Invariant($"radar-{next}"), true);
             _frameIndex = next;
             ShowStatus(next);
         }
@@ -96,8 +97,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 ? "NEXRAD composite, courtesy of Iowa State Mesonet - now"
                 : FormattableString.Invariant($"NEXRAD composite, courtesy of Iowa State Mesonet - {minutesAgo} minutes ago");
         }
-
-        private static string FrameId(int frame) => FormattableString.Invariant($"radar-{frame}");
 
         public void Dispose()
         {

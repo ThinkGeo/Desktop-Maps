@@ -216,10 +216,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 // A shapefile line can be several strands; the measurement runs along one.
                 var line = shape as LineShape ?? ((MultilineShape)shape).Lines.First();
+                // A half-typed number is a number the user is still writing, not an error.
                 var subLine = line.GetLineOnALine(
                     StartingPoint.FirstPoint,
-                    Number(StartingOffset, 500),
-                    Number(RunLength, 1000),
+                    double.TryParse(StartingOffset.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var startingOffset) ? startingOffset : 500,
+                    double.TryParse(RunLength.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var runLength) ? runLength : 1000,
                     new Projection(3857),
                     DistanceUnit.Meter);
 
@@ -259,9 +260,5 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             _ = Map.RefreshAsync();
         }
-
-        /// <summary>A half-typed number is a number the user is still writing, not an error.</summary>
-        private static double Number(System.Windows.Controls.TextBox box, double fallback) =>
-            double.TryParse(box.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var value) ? value : fallback;
     }
 }

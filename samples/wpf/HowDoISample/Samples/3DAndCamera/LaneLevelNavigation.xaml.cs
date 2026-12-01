@@ -392,17 +392,17 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             shell.Children.Add(new System.Windows.Shapes.Rectangle
             {
                 Width = 30, Height = 66, RadiusX = 9, RadiusY = 9,
-                Fill = Brush("#d9dee4"), Stroke = Brush("#f4f6f8"), StrokeThickness = 1.2,
+                Fill = new SolidColorBrush(Color.FromRgb(0xd9, 0xde, 0xe4)), Stroke = new SolidColorBrush(Color.FromRgb(0xf4, 0xf6, 0xf8)), StrokeThickness = 1.2,
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
             });
             shell.Children.Add(new System.Windows.Shapes.Rectangle
             {
-                Width = 22, Height = 12, RadiusX = 4, RadiusY = 4, Fill = Brush("#23282e"),
+                Width = 22, Height = 12, RadiusX = 4, RadiusY = 4, Fill = new SolidColorBrush(Color.FromRgb(0x23, 0x28, 0x2e)),
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 30, 0, 0)
             });
             shell.Children.Add(new System.Windows.Shapes.Rectangle
             {
-                Width = 20, Height = 9, RadiusX = 3, RadiusY = 3, Fill = Brush("#23282e"),
+                Width = 20, Height = 9, RadiusX = 3, RadiusY = 3, Fill = new SolidColorBrush(Color.FromRgb(0x23, 0x28, 0x2e)),
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 26)
             });
 
@@ -418,9 +418,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 return new GeoImage(stream.ToArray());
             }
         }
-
-        private static System.Windows.Media.Brush Brush(string hex) =>
-            (System.Windows.Media.Brush)new BrushConverter().ConvertFromString(hex);
 
         public void Dispose()
         {
@@ -469,7 +466,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
                     BaseShape shape = geometry["type"].GetValue<string>() == "Polygon"
                         ? Polygon(ProjectCoordinates(geometry["coordinates"][0].AsArray()))
-                        : Line(ProjectCoordinates(geometry["coordinates"].AsArray()));
+                        : new LineShape(ProjectCoordinates(geometry["coordinates"].AsArray()).Select(p => new Vertex(p.X, p.Y)).ToArray());
 
                     if (!byLayer.TryGetValue(layer, out var list))
                     {
@@ -558,9 +555,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 var meters = ProjectionConverter.DecimalDegreesToSphericalMercator.ConvertToExternalProjection(longitude, latitude);
                 return new Pt(meters.X, meters.Y);
             }
-
-            private static LineShape Line(IEnumerable<Pt> points) =>
-                new LineShape(points.Select(p => new Vertex(p.X, p.Y)).ToArray());
 
             private static PolygonShape Polygon(IEnumerable<Pt> points)
             {

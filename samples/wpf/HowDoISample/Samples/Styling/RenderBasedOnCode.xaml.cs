@@ -104,12 +104,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             _style = new MapStyle(ThinkGeoVectorStyles.Light, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) });
 
-            _style.AddVectorTiles(states, "usstates", StyleLayerSlot.AboveFills,
+            _style.AddVectorTiles(states, null, StyleLayerSlot.AboveFills,
                 StyleLayer.CreateFill(RampFillId, StatesLayer,
                     paint: (feature, _) => new FillPaint(DensityColor(feature), opacity: 0.60f)),
                 StyleLayer.CreateLine(RampOutlineId, StatesLayer,
                     paint: (_, zoom) => new LinePaint(GeoColors.White, zoom < 5d ? 0.6f : 1.4f, opacity: 0.9f)));
-            _style.AddVectorTiles(capitals, "features", layers.ToArray());
+            _style.AddVectorTiles(capitals, null, layers.ToArray());
 
             ShowMode();
             Map.Basemap = new GpuBasemap(_style);

@@ -78,18 +78,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             foreach (var bucket in buckets.Values)
             {
                 var center = new PointShape(bucket.Average(p => p.X), bucket.Average(p => p.Y));
-                _markers.Markers.Add(bucket.Count == 1 ? SightingMarker(center) : ClusterMarker(center, bucket));
+                _markers.Markers.Add(bucket.Count == 1
+                    ? new Marker(center) { ImageSource = null, Content = FindResource("SightingDot"), ToolTip = "one sighting" }
+                    : ClusterMarker(center, bucket));
             }
 
             _ = _markers.RefreshAsync();
         }
-
-        private Marker SightingMarker(PointShape at) => new Marker(at)
-        {
-            ImageSource = null,
-            Content = FindResource("SightingDot"),
-            ToolTip = "one sighting",
-        };
 
         private Marker ClusterMarker(PointShape at, List<PointShape> members)
         {

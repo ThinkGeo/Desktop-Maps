@@ -45,7 +45,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             // adds it under the id "terrain-dem", which the relief layer in the resources reads.
             var dem = new RasterDemSource("https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png", DemEncoding.Terrarium);
             _style = new MapStyle()
-                .AddRaster(new ThinkGeoRasterTileSource(SampleShared.CloudApiKey, ThinkGeoCloudRasterMapsMapType.Aerial_V2_X1), sourceId: "thinkgeo")
+                .AddRaster(new ThinkGeoRasterTileSource(SampleShared.CloudApiKey, ThinkGeoCloudRasterMapsMapType.Aerial_V2_X1))
                 .SetTerrain(dem, 1.35)
                 .AddStyle((string)Resources["StyleJson"]);
             _style.AddDynamic(_profileLine);

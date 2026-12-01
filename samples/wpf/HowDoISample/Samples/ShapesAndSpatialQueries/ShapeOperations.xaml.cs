@@ -210,12 +210,16 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var union = OpUnion.IsChecked == true;
             var paired = OpIntersection.IsChecked == true || OpDifference.IsChecked == true;
 
+            // A half-typed number is a number the user is still writing, not an error: the operation's default stands in.
+            double? parameter = double.TryParse(ParameterBox.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var typed) ? typed : null;
+            var secondParameter = double.TryParse(SecondParameterBox.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var typedSecond) ? typedSecond : 3000;
+
             BaseShape result;
-            if (OpBuffer.IsChecked == true) result = shape.Buffer(Number(ParameterBox, 1000), GeographyUnit.Meter, DistanceUnit.Meter);
-            else if (OpSimplify.IsChecked == true) result = AreaBaseShape.Simplify((AreaBaseShape)shape, Number(ParameterBox, 500), SimplificationType.DouglasPeucker);
-            else if (OpRotate.IsChecked == true) result = BaseShape.Rotate(shape, shape.GetCenterPoint(), (float)Number(ParameterBox, 90));
-            else if (OpScale.IsChecked == true) result = BaseShape.ScaleTo(shape, Number(ParameterBox, 50) / 100.0);
-            else if (OpTranslate.IsChecked == true) result = BaseShape.TranslateByOffset(shape, Number(ParameterBox, 3000), Number(SecondParameterBox, 3000), GeographyUnit.Meter, DistanceUnit.Meter);
+            if (OpBuffer.IsChecked == true) result = shape.Buffer(parameter ?? 1000, GeographyUnit.Meter, DistanceUnit.Meter);
+            else if (OpSimplify.IsChecked == true) result = AreaBaseShape.Simplify((AreaBaseShape)shape, parameter ?? 500, SimplificationType.DouglasPeucker);
+            else if (OpRotate.IsChecked == true) result = BaseShape.Rotate(shape, shape.GetCenterPoint(), (float)(parameter ?? 90));
+            else if (OpScale.IsChecked == true) result = BaseShape.ScaleTo(shape, (parameter ?? 50) / 100.0);
+            else if (OpTranslate.IsChecked == true) result = BaseShape.TranslateByOffset(shape, parameter ?? 3000, secondParameter, GeographyUnit.Meter, DistanceUnit.Meter);
             else if (OpConvexHull.IsChecked == true) result = first.GetConvexHull().GetShape();
             else if (OpEnvelope.IsChecked == true) result = shape.GetBoundingBox();
             else if (OpIntersection.IsChecked == true) result = ((AreaBaseShape)shape).GetIntersection(_westRegion);
@@ -278,10 +282,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 default: return Enumerable.Empty<PolygonShape>();
             }
         }
-
-        /// <summary>A half-typed number is a number the user is still writing, not an error.</summary>
-        private static double Number(System.Windows.Controls.TextBox box, double fallback) =>
-            double.TryParse(box.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var value) ? value : fallback;
 
         private void Sample_Unloaded(object sender, RoutedEventArgs e)
         {

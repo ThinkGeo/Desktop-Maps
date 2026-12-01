@@ -177,8 +177,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             }
 
             var opposite = others[0];
-            if (!SharesAxis(others[0], others[1])) opposite = others[2];
-            else if (!SharesAxis(others[0], others[2])) opposite = others[1];
+            if (!(Math.Abs(others[0].X - others[1].X) < 1e-6 || Math.Abs(others[0].Y - others[1].Y) < 1e-6)) opposite = others[2];
+            else if (!(Math.Abs(others[0].X - others[2].X) < 1e-6 || Math.Abs(others[0].Y - others[2].Y) < 1e-6)) opposite = others[1];
 
             var moved = corners[movedIndex];
             if (Math.Abs(moved.X - opposite.X) < 1e-6 || Math.Abs(moved.Y - opposite.Y) < 1e-6)
@@ -270,11 +270,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
                     break;
             }
-        }
-
-        private static bool SharesAxis(Vertex a, Vertex b)
-        {
-            return Math.Abs(a.X - b.X) < 1e-6 || Math.Abs(a.Y - b.Y) < 1e-6;
         }
 
         private static double Distance(Vertex a, Vertex b)

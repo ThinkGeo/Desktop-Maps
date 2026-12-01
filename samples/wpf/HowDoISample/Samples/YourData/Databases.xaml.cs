@@ -142,15 +142,15 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private FeatureSource OpenChosen()
         {
             if (DbSqlite.IsChecked == true)
-                return new SqliteFeatureSource("Data Source=" + Data("SQLite", "frisco-restaurants.sqlite") + ";", "restaurants", "id", "geometry")
+                return new SqliteFeatureSource("Data Source=" + Path.Combine(AppContext.BaseDirectory, "Data", "SQLite", "frisco-restaurants.sqlite") + ";", "restaurants", "id", "geometry")
                 { ProjectionConverter = new ProjectionConverter(2276, 3857) };
 
             if (DbGeoPackage.IsChecked == true)
-                return new GdalFeatureSource(Data("GeoPackage", "mora_surficial_geology.gpkg"))
+                return new GdalFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "GeoPackage", "mora_surficial_geology.gpkg"))
                 { ProjectionConverter = new ProjectionConverter(26910, 3857) };
 
             if (DbFileGeoDatabase.IsChecked == true)
-                return new FileGeoDatabaseFeatureSource(Data("FileGeoDatabase", "zoning.gdb"), "zoning")
+                return new FileGeoDatabaseFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "FileGeoDatabase", "zoning.gdb"), "zoning")
                 { ProjectionConverter = new ProjectionConverter(2276, 3857) };
 
             if (DbPostgres.IsChecked == true)
@@ -160,8 +160,5 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             return new SqlServerFeatureSource("Server=demodb.thinkgeo.com;Database=thinkgeo;User Id=ThinkGeoTest;Password=ThinkGeoTestPassword;TrustServerCertificate=True;", "frisco_coyote_sightings", "id")
             { ProjectionConverter = new ProjectionConverter(2276, 3857) };
         }
-
-        private static string Data(string folder, string file) =>
-            Path.Combine(AppContext.BaseDirectory, "Data", folder, file);
     }
 }

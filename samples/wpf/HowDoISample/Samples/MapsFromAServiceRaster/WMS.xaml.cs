@@ -12,11 +12,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// NASA's view of the planet two days ago, over the basemap: the VIIRS true-color
     /// mosaic from NASA GIBS, a WMS service that re-renders the whole Earth every day.
     /// </summary>
-    public partial class WMS
+    public partial class Wms
     {
         private bool _initialized;
 
-        public WMS()
+        public Wms()
         {
             InitializeComponent();
         }

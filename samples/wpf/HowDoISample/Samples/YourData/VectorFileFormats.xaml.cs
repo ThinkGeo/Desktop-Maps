@@ -136,31 +136,31 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 { ProjectionConverter = new ProjectionConverter(2276, 3857) };
 
             if (FmtGeoJson.IsChecked == true)
-                return new GeoJsonFeatureSource(Data("GeoJson", "pittsburghpacity-designated-historic-districts.geojson"))
+                return new GeoJsonFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "GeoJson", "pittsburghpacity-designated-historic-districts.geojson"))
                 { ProjectionConverter = new ProjectionConverter(4326, 3857) };
 
             if (FmtKml.IsChecked == true)
-                return new KmlGdalFeatureSource(Data("Kml", "Frisco.kml"))
+                return new KmlGdalFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "Kml", "Frisco.kml"))
                 { ProjectionConverter = new ProjectionConverter(4326, 3857) };
 
             if (FmtGpx.IsChecked == true)
-                return new GpxFeatureSource(Data("Gpx", "Hike_Bike.gpx"))
+                return new GpxFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "Gpx", "Hike_Bike.gpx"))
                 { ProjectionConverter = new ProjectionConverter(4326, 3857) };
 
             if (FmtTab.IsChecked == true)
-                return new TabFeatureSource(Data("Tab", "City_ETJ.tab"))
+                return new TabFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "Tab", "City_ETJ.tab"))
                 { ProjectionConverter = new ProjectionConverter(2276, 3857) };
 
             if (FmtTinyGeo.IsChecked == true)
-                return new TinyGeoFeatureSource(Data("TinyGeo", "Zoning.tgeo"))
+                return new TinyGeoFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "TinyGeo", "Zoning.tgeo"))
                 { ProjectionConverter = new ProjectionConverter(2276, 3857) };
 
             if (FmtCad.IsChecked == true)
-                return new CadFeatureSource(Data("CAD", "Zipcodes.DWG"))
+                return new CadFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "CAD", "Zipcodes.DWG"))
                 { ProjectionConverter = new ProjectionConverter(103376, 3857) };
 
             if (FmtGeoPdf.IsChecked == true)
-                return new GeoPdfGdalFeatureSource(Data("GeoPdf", "bangalore.pdf"))
+                return new GeoPdfGdalFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "GeoPdf", "bangalore.pdf"))
                 { ProjectionConverter = new ProjectionConverter(4326, 3857) };
 
             return BuildInMemory();
@@ -186,8 +186,5 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 ProjectionConverter = new ProjectionConverter(4326, 3857),
             };
         }
-
-        private static string Data(string folder, string file) =>
-            Path.Combine(AppContext.BaseDirectory, "Data", folder, file);
     }
 }

@@ -94,7 +94,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             style.AddStyle(ThinkGeoVectorStyles.Dark, _cloud);
             if (_current != null)
             {
-                style.AddRaster(_current, sourceId: "raster");
+                style.AddRaster(_current);
             }
 
             return style;
@@ -105,14 +105,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             // The sample world files say where the image sits but not which plane its
             // numbers are in, so several of these need the projection stated.
             if (FmtGeoTiff.IsChecked == true)
-                return new GeoTiffGdalRasterSource(Data("GeoTiff", "m_3309650_sw_14_1_20160911_20161121.tif")) { SourceProjection = new Projection(3857) };
+                return new GeoTiffGdalRasterSource(Path.Combine(AppContext.BaseDirectory, "Data", "GeoTiff", "m_3309650_sw_14_1_20160911_20161121.tif")) { SourceProjection = new Projection(3857) };
             if (FmtJpeg2000.IsChecked == true)
-                return new Jpeg2000GdalRasterSource(Data("Jp2", "m_3309650_sw_14_1_20160911_20161121.jp2")) { SourceProjection = new Projection(3857) };
+                return new Jpeg2000GdalRasterSource(Path.Combine(AppContext.BaseDirectory, "Data", "Jp2", "m_3309650_sw_14_1_20160911_20161121.jp2")) { SourceProjection = new Projection(3857) };
             if (FmtJpeg.IsChecked == true)
                 // Not a GIS format: an ordinary .jpg whose .jgw says where it sits.
-                return new GdalRasterSource(Data("Jpg", "m_3309650_sw_14_1_20160911_20161121.jpg")) { SourceProjection = new Projection(3857) };
+                return new GdalRasterSource(Path.Combine(AppContext.BaseDirectory, "Data", "Jpg", "m_3309650_sw_14_1_20160911_20161121.jpg")) { SourceProjection = new Projection(3857) };
             // No projection in the file; its degree-shaped extent reads as WGS84.
-            return new MrSidRasterSource(Data("MrSid", "World.sid"));
+            return new MrSidRasterSource(Path.Combine(AppContext.BaseDirectory, "Data", "MrSid", "World.sid"));
         }
 
         private RectangleShape StartExtent()
@@ -120,8 +120,5 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             if (FmtGeoTiff.IsChecked == true || FmtJpeg2000.IsChecked == true || FmtJpeg.IsChecked == true) return Frisco;
             return MaxExtents.SphericalMercator;
         }
-
-        private static string Data(string folder, string file) =>
-            Path.Combine(AppContext.BaseDirectory, "Data", folder, file);
     }
 }

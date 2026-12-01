@@ -97,8 +97,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             await Map.RefreshAsync();
             ShowSeam();
 
-            Map.PreviewMouseDown += CancelIntro;
-            Map.PreviewMouseWheel += CancelIntro;
+            Map.PreviewMouseDown += (_, _) => CancelIntro();
+            Map.PreviewMouseWheel += (_, _) => CancelIntro();
             await PlayIntroAsync();
         }
 
@@ -154,8 +154,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 _introSwitching = false;
             }
         }
-
-        private void CancelIntro(object sender, RoutedEventArgs e) => CancelIntro();
 
         private void CancelIntro()
         {
@@ -496,7 +494,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 Data = Geometry.Parse("M32,2 C35,2 37,6 37,12 L37,26 L61,40 L61,45 L37,38 L36,52 L45,58 L45,61 L32,58 L19,61 L19,58 L28,52 L27,38 L3,45 L3,40 L27,26 L27,12 C27,6 29,2 32,2 Z"),
                 Fill = Brushes.White,
-                Stroke = Brush("#101317"),
+                Stroke = new SolidColorBrush(Color.FromRgb(0x10, 0x13, 0x17)),
                 StrokeThickness = 1.5,
                 StrokeLineJoin = PenLineJoin.Round,
             };
@@ -507,7 +505,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         {
             var dot = new System.Windows.Shapes.Ellipse
             {
-                Width = 14, Height = 14, Fill = Brushes.White, Stroke = Brush("#1f4fd6"), StrokeThickness = 3,
+                Width = 14, Height = 14, Fill = Brushes.White, Stroke = new SolidColorBrush(Color.FromRgb(0x1f, 0x4f, 0xd6)), StrokeThickness = 3,
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             };
             var shell = new Grid { Width = 20, Height = 20 };
@@ -529,9 +527,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 return new GeoImage(stream.ToArray());
             }
         }
-
-        private static System.Windows.Media.Brush Brush(string hex) =>
-            (System.Windows.Media.Brush)new BrushConverter().ConvertFromString(hex);
 
         private sealed record Airport(string Code, string Name, double Lon, double Lat);
 

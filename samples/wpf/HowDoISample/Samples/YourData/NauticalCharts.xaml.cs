@@ -189,7 +189,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             var t = _along / length;
             var here = new PointShape(from.X + (to.X - from.X) * t, from.Y + (to.Y - from.Y) * t);
-            Place(here, Bearing(from, to));
+            Place(here, (float)(Math.Atan2((to.X - from.X) * Math.Cos(from.Y * Math.PI / 180), to.Y - from.Y) * 180 / Math.PI));
 
             if (!double.TryParse(DraftBox.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var draft)) draft = 6.5;
             _asking = true;
@@ -231,8 +231,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                     var shape = feature.GetShape();
                     if (kind == "DEPARE" && shape is AreaBaseShape area && area.Contains(here))
                     {
-                        if (Number(feature, "DRVAL1") is double low && (reading.Shallowest == null || low < reading.Shallowest)) reading.Shallowest = low;
-                        if (Number(feature, "DRVAL2") is double high && (reading.Deepest == null || high > reading.Deepest)) reading.Deepest = high;
+                        if (feature.ColumnValues.TryGetValue("DRVAL1", out var drval1) && double.TryParse(drval1, NumberStyles.Float, CultureInfo.InvariantCulture, out var low) && (reading.Shallowest == null || low < reading.Shallowest)) reading.Shallowest = low;
+                        if (feature.ColumnValues.TryGetValue("DRVAL2", out var drval2) && double.TryParse(drval2, NumberStyles.Float, CultureInfo.InvariantCulture, out var high) && (reading.Deepest == null || high > reading.Deepest)) reading.Deepest = high;
                     }
                     else if (kind == "RESARE" && shape is AreaBaseShape zone && zone.Contains(here))
                     {
@@ -273,9 +273,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             RestrictedList.ItemsSource = reading.Restricted.Count > 0 ? reading.Restricted : new List<string> { "-" };
         }
 
-        private static double? Number(Feature feature, string column) =>
-            feature.ColumnValues.TryGetValue(column, out var text) && double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var value) ? value : (double?)null;
-
         // What a restricted area restricts, and the rule behind it, in the catalog's words.
         private string Details(Feature feature)
         {
@@ -300,9 +297,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var bm = (PointShape)_toMeters.ConvertToExternalProjection(b);
             return Math.Sqrt((bm.X - am.X) * (bm.X - am.X) + (bm.Y - am.Y) * (bm.Y - am.Y)) * Math.Cos(a.Y * Math.PI / 180);
         }
-
-        private static float Bearing(PointShape a, PointShape b) =>
-            (float)(Math.Atan2((b.X - a.X) * Math.Cos(a.Y * Math.PI / 180), b.Y - a.Y) * 180 / Math.PI);
 
         private void SailButton_Click(object sender, RoutedEventArgs e)
         {

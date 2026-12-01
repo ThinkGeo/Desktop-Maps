@@ -31,11 +31,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _applyTimer.Tick += async (_, _) => { _applyTimer.Stop(); await ApplyWashAsync(); };
             WashSlider.ValueChanged += (_, _) =>
             {
-                ShowWash();
+                WashReadout.Text = WashSlider.Value.ToString("P0", System.Globalization.CultureInfo.InvariantCulture);
                 _applyTimer.Stop();
                 _applyTimer.Start();
             };
-            ShowWash();
+            WashReadout.Text = WashSlider.Value.ToString("P0", System.Globalization.CultureInfo.InvariantCulture);
         }
 
         private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -79,13 +79,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private MapStyle ComposeStyle(double washOpacity)
         {
             var style = new MapStyle()
-                .AddRaster(_aerial, sourceId: "aerial");
+                .AddRaster(_aerial);
 
             // Only the street style's lines and symbols: its fills would paint an
             // opaque land base over the imagery.
             style.AddStyle(_streetStyleJson, _vector, StyleLayerType.Line, StyleLayerType.Symbol);
 
-            style.AddVectorTiles(_washQuad, "washsrc", StyleLayerSlot.UnderLabels,
+            style.AddVectorTiles(_washQuad, null, StyleLayerSlot.UnderLabels,
                 StyleLayer.CreateFill("wash", "world",
                     paint: (_, _) => new FillPaint(GeoColors.White, (float)washOpacity), antialias: false));
             return style;
@@ -96,9 +96,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             if (!IsLoaded || _streetStyleJson == null) return;
             await Map.Basemap.SetStyleAsync(ComposeStyle(WashSlider.Value));
         }
-
-        private void ShowWash() => WashReadout.Text =
-            WashSlider.Value.ToString("P0", System.Globalization.CultureInfo.InvariantCulture);
 
     }
 }

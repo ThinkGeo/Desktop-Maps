@@ -12,7 +12,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// NOAA's live feeds merged into the basemap's style: the weather stations' current
     /// temperatures, or the active weather warnings colored by severity.
     /// </summary>
-    public partial class NOAAWeather
+    public partial class NoaaWeather
     {
         private readonly ThinkGeoVectorTileSource _cloud =
             new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) };
@@ -20,7 +20,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private int _request;
         private bool _initialized;
 
-        public NOAAWeather()
+        public NoaaWeather()
         {
             InitializeComponent();
         }
