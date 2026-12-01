@@ -51,7 +51,7 @@ WinForms has the same `MapSerializer` API in `ThinkGeo.UI.WinForms.Serialization
 
 ## Coverage
 
-Tested against `ThinkGeo.Core`, `ThinkGeo.UI.Wpf` and `ThinkGeo.UI.WinForms` **15.1.0-beta041**
+Tested against `ThinkGeo.Core`, `ThinkGeo.UI.Wpf` and `ThinkGeo.UI.WinForms` **15.1.0-beta043**
 (project was originally built against 14.5.0-beta116; SDK API changes since then needed small mapper
 updates).
 
@@ -160,7 +160,7 @@ target `net8.0-windows`. All need STA and only run on Windows.
 `ThinkGeo.Core.Serialization` already covers ~60% of the codebase — layers, styles, features, pens,
 brushes, projection converters. The remaining ~40% in `ThinkGeo.UI.Wpf.Serialization` (and its copy in
 `ThinkGeo.UI.WinForms.Serialization`) is UI-specific *by necessity*, not architectural accident.
-Concretely, as of ThinkGeo 15.1.0-beta041:
+Concretely, as of ThinkGeo 15.1.0-beta043:
 
 | Type category | Lives in | Shareable? |
 |---|---|---|
