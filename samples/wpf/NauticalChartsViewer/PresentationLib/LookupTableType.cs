@@ -1,5 +1,5 @@
 ﻿
-namespace ThinkGeo.MapSuite
+namespace NauticalChartsViewer.PresentationLib
 {
     public enum LookupTableType
     {

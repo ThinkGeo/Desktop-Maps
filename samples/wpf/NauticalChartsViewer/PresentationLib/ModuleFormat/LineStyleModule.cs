@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace ThinkGeo.MapSuite
+namespace NauticalChartsViewer.PresentationLib
 {
     public class LineStyleModule : ChartStyleModule
     {

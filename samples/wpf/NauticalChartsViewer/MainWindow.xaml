@@ -5,8 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:ignore="http://www.ignore.com"
         xmlns:local="clr-namespace:NauticalChartsViewer"
-        xmlns:WpfDesktopEdition="clr-namespace:ThinkGeo.UI.Wpf;assembly=ThinkGeo.UI.Wpf"
-        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:thinkgeo="clr-namespace:ThinkGeo.UI.Wpf;assembly=ThinkGeo.UI.Wpf"
         x:Class="NauticalChartsViewer.MainWindow"
         mc:Ignorable="d ignore"
         MinHeight="600"
@@ -229,7 +228,7 @@
             </ToggleButton>
 
         </StatusBar>
-        <WpfDesktopEdition:MapView x:Name="WpfMap" x:FieldModifier="private" Grid.Row="2" CurrentScaleChanging="WpfMap_CurrentScaleChanging" MouseMove="WpfMap_MouseMove" />
+        <thinkgeo:MapView x:Name="WpfMap" x:FieldModifier="private" Grid.Row="2" CurrentScaleChanging="WpfMap_CurrentScaleChanging" MouseMove="WpfMap_MouseMove" />
         <local:LoadingAnimation Grid.Row="2" Visibility="{Binding IsOnLoading,Converter={StaticResource booleanToVisibilityValueConverter}}"></local:LoadingAnimation>
 
         <Border Grid.Row="2" Width="300"

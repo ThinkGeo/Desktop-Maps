@@ -73,7 +73,7 @@ isCheckable indicate if the MenuItem can checkable.
 
   <menu header="HELP">
     <menuItems>
-      <menuItem header="Help?" action="thinkgeohomepage" groupName="homepage" />
+      <menuItem header="Documentation" action="thinkgeohomepage" groupName="homepage" />
     </menuItems>
   </menu>
 </menuSet>

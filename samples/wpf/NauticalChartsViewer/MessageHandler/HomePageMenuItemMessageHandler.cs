@@ -10,7 +10,7 @@ namespace NauticalChartsViewer
         {
             ProcessStartInfo psi = new ProcessStartInfo
             {
-                FileName = "http://wiki.thinkgeo.com/",
+                FileName = "https://docs.thinkgeo.com/products/desktop-maps/quickstart/",
                 UseShellExecute = true
             };
             Process.Start(psi);

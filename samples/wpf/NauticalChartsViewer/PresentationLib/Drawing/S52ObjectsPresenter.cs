@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace ThinkGeo.MapSuite
+namespace NauticalChartsViewer.PresentationLib
 {
     // Renders an S-52 symbol preview using WPF drawing (DrawingGroup -> RenderTargetBitmap).
     // Drawing calls are accumulated into a DrawingGroup and rasterized on GetBitmap().
@@ -172,7 +172,7 @@ namespace ThinkGeo.MapSuite
                 }
                 else if (shape.ShapeType == DAIShapeType.Angle)
                 {
-                    // TODO : can not be supported
+                    // Arc-angle shapes are not drawn.
                 }
             }
         }
@@ -191,7 +191,7 @@ namespace ThinkGeo.MapSuite
                 }
                 else if (shape.ShapeType == DAIShapeType.Angle)
                 {
-                    // TODO : can not be supported
+                    // Arc-angle shapes are not drawn.
                 }
             }
         }

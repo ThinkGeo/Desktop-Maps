@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using ThinkGeo.MapSuite;
+using NauticalChartsViewer.PresentationLib;
 using ThinkGeo.Core;
 
 
@@ -267,8 +267,8 @@ namespace NauticalChartsViewer
                 symbolObject.ObjectType = symbolTypeObjectTypeMappings[selectedSymbolType];
                 symbolObject.Height = (int)editionSymbolItem.BoundingBox.Height;
                 symbolObject.Width = (int)editionSymbolItem.BoundingBox.Width;
-                symbolObject.PivotVertex = new ThinkGeo.MapSuite.Vertex((int)editionSymbolItem.Pivot.X, (int)editionSymbolItem.Pivot.Y);
-                symbolObject.UpperLeftVertex = new ThinkGeo.MapSuite.Vertex((int)editionSymbolItem.UpperLeft.X, (int)editionSymbolItem.UpperLeft.Y);
+                symbolObject.PivotVertex = new NauticalChartsViewer.PresentationLib.Vertex((int)editionSymbolItem.Pivot.X, (int)editionSymbolItem.Pivot.Y);
+                symbolObject.UpperLeftVertex = new NauticalChartsViewer.PresentationLib.Vertex((int)editionSymbolItem.UpperLeft.X, (int)editionSymbolItem.UpperLeft.Y);
                 symbolObject.Shapes = vectorCommandField.GetDrawingShapes(detailedcolorRef);
 
                 using (S52ObjectsPresenter s52ObjectsPrinter = new S52ObjectsPresenter(imageWidth, imageHeight))

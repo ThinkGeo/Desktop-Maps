@@ -8,7 +8,7 @@
         WindowStyle="ToolWindow"
         ResizeMode="NoResize"
         xmlns:local="clr-namespace:NauticalChartsViewer"
-        Title="Charts Managment" Height="320" Width="500">
+        Title="Charts Management" Height="320" Width="500">
     <Window.Resources>
         <local:BooleanToVisibilityValueConverter x:Key="booleanToVisibilityValueConverter" />
         <Style x:Key="HeaderedContentControlStyle" TargetType="{x:Type HeaderedContentControl}">

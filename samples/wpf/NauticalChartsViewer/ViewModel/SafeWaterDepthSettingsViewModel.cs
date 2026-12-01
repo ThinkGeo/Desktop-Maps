@@ -64,23 +64,5 @@ namespace NauticalChartsViewer
             WindowStateMessage windowMessage = new WindowStateMessage(S57WindowState.Close);
             Messenger.Default.Send(windowMessage, "SafeWaterDepthSettingsWindow");
         }
-
-        //private void HandleMenuCommand(object item)
-        //{
-        //    var menuItem = item as BaseMenuItem;
-        //    if (menuItem != null)
-        //    {
-        //        if (!IsInvalidOperation(menuItem))
-        //        {
-        //            SwitchCheckedState(menuItem, menuItems);
-        //            var message = new MenuItemMessage(menuItem);
-        //            Messenger.Default.Send(message);
-        //        }
-        //        else
-        //        {
-        //            menuItem.IsChecked = true;
-        //        }
-        //    }
-        //}
     }
 }

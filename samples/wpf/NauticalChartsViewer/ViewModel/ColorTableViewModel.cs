@@ -2,7 +2,7 @@
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
-using ThinkGeo.MapSuite;
+using NauticalChartsViewer.PresentationLib;
 using ThinkGeo.Core;
 
 

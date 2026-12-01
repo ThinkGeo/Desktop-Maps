@@ -1,4 +1,4 @@
-﻿namespace ThinkGeo.MapSuite
+﻿namespace NauticalChartsViewer.PresentationLib
 {
     public class RGBColor
     {

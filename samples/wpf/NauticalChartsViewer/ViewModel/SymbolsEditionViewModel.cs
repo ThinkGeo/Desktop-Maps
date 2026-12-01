@@ -2,7 +2,7 @@
 using System;
 using System.Windows;
 using System.Windows.Input;
-using ThinkGeo.MapSuite;
+using NauticalChartsViewer.PresentationLib;
 
 namespace NauticalChartsViewer
 {

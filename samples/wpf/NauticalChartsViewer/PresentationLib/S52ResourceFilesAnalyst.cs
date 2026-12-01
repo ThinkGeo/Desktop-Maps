@@ -7,7 +7,7 @@ using System.Xml.Linq;
 using System.Xml.XPath;
 using ThinkGeo.Core;
 
-namespace ThinkGeo.MapSuite
+namespace NauticalChartsViewer.PresentationLib
 {
     public class S52ResourceFilesAnalyst
     {
@@ -68,7 +68,7 @@ namespace ThinkGeo.MapSuite
 
             IEnumerable<SymbolStyleModule> chartTablesList = chartTables.Where(x => x.Key == type && x.Value.Name == name).SelectMany(x => x.Value.ChartStyleModules.Values).OfType<SymbolStyleModule>();
             SymbolStyleModule chartTable = chartTablesList.First();
-            return chartTable; // Todo: please implement it
+            return chartTable;
         }
 
         public void UpdateChartTableEntry(SymbolType symbolType, ChartStyleModule newChartTableModule)

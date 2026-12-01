@@ -4,7 +4,7 @@ using System.Collections.ObjectModel;
 using System.Xml;
 using ThinkGeo.Core;
 
-namespace ThinkGeo.MapSuite
+namespace NauticalChartsViewer.PresentationLib
 {
     public class ColorTable : LibraryFormatModule
     {

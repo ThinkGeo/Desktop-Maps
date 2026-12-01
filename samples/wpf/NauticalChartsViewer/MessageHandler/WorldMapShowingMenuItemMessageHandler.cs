@@ -7,8 +7,8 @@ namespace NauticalChartsViewer
     internal class WorldMapShowingMenuItemMessageHandler : MenuItemMessageHandler
     {
         private const string thinkGeoCloudMapsOverlayName = "ThinkGeoCloudMapsOverlay";
-        private const string thinkGeoCloudClientId = "USlbIyO5uIMja2y0qoM21RRM6NBXUad4hjK3NBD6pD0~";
-        private const string thinkGeoCloudClientSecret = "f6OJsvCDDzmccnevX55nL7nXpPDXXKANe5cN6czVjCH0s8jhpCH-2A~~";
+        private const string thinkGeoCloudClientId = "AOf22-EmFgIEeK4qkdx5HhwbkBjiRCmIDbIYuP8jWbc~";
+        private const string thinkGeoCloudClientSecret = "xK0pbuywjaZx4sqauaga8DMlzZprz0qQSjLTow90EhBx5D8gFd2krw~~";
 
         public async override void Handle(Window owner, MapView map, MenuItemMessage message)
         {
@@ -25,7 +25,7 @@ namespace NauticalChartsViewer
             else
             {
                 backgroundOverlay = new ThinkGeoCloudRasterMapsOverlay(thinkGeoCloudClientId, thinkGeoCloudClientSecret);
-                map.Overlays.Insert(0, backgroundOverlay);
+                map.Overlays.Insert(0, thinkGeoCloudMapsOverlayName, backgroundOverlay);
             }
 
             backgroundOverlay.IsVisible = true;

@@ -6,7 +6,7 @@ using System.IO;
 using System.Reflection;
 using System.Xml;
 
-namespace ThinkGeo.MapSuite
+namespace NauticalChartsViewer.PresentationLib
 {
     public class ChartTable
     {
