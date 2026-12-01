@@ -1,7 +1,7 @@
 ﻿/*===========================================
-   Backgrounds for this sample are powered by ThinkGeo Cloud Maps and require
-   a Client ID and Secret. These were sent to you via email when you signed up
-   with ThinkGeo, or you can register now at https://cloud.thinkgeo.com.
+   Backgrounds for this sample are powered by ThinkGeo Cloud Maps, using shared
+   ThinkGeo sample keys (see WorldMapShowingMenuItemMessageHandler); get your own
+   at https://cloud.thinkgeo.com.
 ===========================================*/
 using System;
 using System.Collections.Generic;

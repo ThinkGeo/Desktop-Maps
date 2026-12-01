@@ -13,9 +13,9 @@ namespace NauticalChartsViewer
         public async override void Handle(Window owner, MapView map, MenuItemMessage message)
         {
             /*===========================================
-               Backgrounds for this sample are powered by ThinkGeo Cloud Maps and require
-               a Client ID and Secret. These were sent to you via email when you signed up
-               with ThinkGeo, or you can register now at https://cloud.thinkgeo.com.
+               Backgrounds for this sample are powered by ThinkGeo Cloud Maps. The Client ID
+               and Secret above are shared ThinkGeo sample keys; get your own at
+               https://cloud.thinkgeo.com.
             ===========================================*/
             ThinkGeoCloudRasterMapsOverlay backgroundOverlay;
             if (map.Overlays.Contains(thinkGeoCloudMapsOverlayName))

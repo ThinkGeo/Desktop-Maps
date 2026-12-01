@@ -135,7 +135,7 @@ namespace NauticalChartsViewer
             item.DisplayCategory = editionLookupItem.DisplayCategory;
             s52ResourceFilesAnalyst.UpdateLookupTableEntry(selectedLookupTableType, item);
             LoadLookupItems();
-            MessageBox.Show("Commit succeed.", string.Empty, MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Commit succeeded.", string.Empty, MessageBoxButton.OK, MessageBoxImage.Information);
 
             // The edit was written to Globals.StyleFilePath, which the loaded charts are styled
             // from; reload them (keeping the current view) so the change shows on the map now.

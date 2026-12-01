@@ -173,7 +173,7 @@ namespace NauticalChartsViewer
             IsProgressBarVisible = false;
             if (succeed)
             {
-                MessageBox.Show("Index building compeleted", string.Empty, MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Index building completed.",string.Empty, MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -219,7 +219,7 @@ namespace NauticalChartsViewer
         {
             if (!ExistsIndexFile(fileName))
             {
-                MessageBoxResult result = MessageBox.Show("Index file does not exists, do you want to create?", string.Empty, MessageBoxButton.YesNo, MessageBoxImage.Question);
+                MessageBoxResult result = MessageBox.Show("The index file does not exist. Do you want to create it?", string.Empty, MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (result != MessageBoxResult.Yes)
                 {
                     return;
@@ -265,7 +265,7 @@ namespace NauticalChartsViewer
                 }
                 if (filesWithoutIndexFile.Count > 0)
                 {
-                    MessageBoxResult result = MessageBox.Show("Index file does not exists, do you want to create?", string.Empty, MessageBoxButton.YesNo, MessageBoxImage.Question);
+                    MessageBoxResult result = MessageBox.Show("Some index files do not exist. Do you want to create them?",string.Empty, MessageBoxButton.YesNo, MessageBoxImage.Question);
                     if (result != MessageBoxResult.Yes)
                     {
                         return;
@@ -296,7 +296,7 @@ namespace NauticalChartsViewer
 
         private void HandleUnloadCommand()
         {
-            MessageBoxResult result = MessageBox.Show("Are you sure remove selected charts?", string.Empty, MessageBoxButton.YesNo, MessageBoxImage.Question);
+            MessageBoxResult result = MessageBox.Show("Are you sure you want to remove the selected charts?", string.Empty, MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (result == MessageBoxResult.Yes)
             {
                 ChartMessage message = new ChartMessage(selectedItems);

@@ -106,7 +106,7 @@
                     <Image Source="Resource/Image/identify.png" Focusable="False" />
                 </RadioButton.Content>
             </RadioButton>
-            <Button Style="{StaticResource mapOperationButtonStyle}" ToolTip="Clear the Selected" Command="{Binding ClearSelectionCommand}">
+            <Button Style="{StaticResource mapOperationButtonStyle}" ToolTip="Clear Selection" Command="{Binding ClearSelectionCommand}">
                 <Button.Content>
                     <Image Source="Resource/Image/clear.png" Focusable="False" />
                 </Button.Content>

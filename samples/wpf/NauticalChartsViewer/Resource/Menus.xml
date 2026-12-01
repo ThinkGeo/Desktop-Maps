@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <!--
-isCheckable indicate if the MenuItem can checkable.
+isCheckable indicates whether the MenuItem can be checked.
 -->
 <menuSet>
   <menu header="FILE">
