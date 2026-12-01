@@ -6,7 +6,9 @@ If you're new to ThinkGeo's Desktop Maps, start with our Quick-Start Guides to s
 
 - `/quick-start-guide`: A guide to quickly get started.
 
-- `/samples`: A collection of "How Do I" samples, showcasing around 100 features in a user-friendly application.
+- `/samples`: A collection of "How Do I" samples, showcasing over 100 features in a user-friendly application, plus the NauticalChartsViewer sample application (`samples/wpf/NauticalChartsViewer`).
+
+- `/tools`: ThinkGeo.Serialization (saves and restores `MapView` state as JSON) and the MbTiles Extractor (no longer maintained).
 
 ## Quick Start Guide
 The Quick Start Guide introduces ThinkGeo Desktop Maps by guiding you through setting up a visually appealing map using WPF or WinForms.
@@ -23,15 +25,15 @@ There are two WPF galleries, and which one you want depends on your .NET:
 
 - [HowDoI Sample - WPF](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/tree/master/samples/wpf/HowDoISample?ref_type=heads) builds for .NET 10, and covers what ThinkGeo 15 adds: 3D terrain and a tilted camera, vector tile styling, and the data displays built on them. Start here.
 - [HowDoI Sample - WPF (Classic)](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/tree/master/samples/wpf/HowDoISample.Classic?ref_type=heads) builds for .NET Framework 4.8 as well as .NET 10, for applications that stay on .NET Framework.
-- [HowDoI Sample - Winforms](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/tree/master/samples/winforms?ref_type=heads)
+- [HowDoI Sample - WinForms](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/tree/master/samples/winforms?ref_type=heads) builds for .NET 10 and .NET Framework 4.8.
 
 
 ## More Resources:
-- [ThinkGeo Desktop Edition Online Docs](https://docs.thinkgeo.com/products/desktop-maps/quickstart/)
+- [ThinkGeo Desktop Maps Online Docs](https://docs.thinkgeo.com/products/desktop-maps/quickstart/)
     
 - [ThinkGeo Forum](https://community.thinkgeo.com/c/thinkgeo-ui-for-desktop)
         
 - [ThinkGeo Blog](https://www.thinkgeo.com/blog/) 
 
-- ThinkGeo Desktop Edition Legacy Samples
-   - [ThinkGeo Version 10 WPF/Winforms Samples](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/tree/support/v10)
+- ThinkGeo Desktop Maps Legacy Samples
+   - [ThinkGeo Version 10 WPF/WinForms Samples](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/tree/support/v10)
