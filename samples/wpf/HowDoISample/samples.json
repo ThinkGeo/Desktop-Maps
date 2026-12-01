@@ -35,7 +35,7 @@
       {
         "id": "FaqViewer",
         "title": "Frequently Asked Questions",
-        "description": "Which gallery to open, API keys, tile caches, blank maps, style.json errors, touch, cancelling async calls and click events",
+        "description": "Which gallery to open, API keys, tile caches, blank maps, style.json errors, touch, canceling async calls and click events",
         "source": "Samples/StartHere/FaqViewer",
         "keyApi": "MarkdownDocumentViewer",
         "aliases": "FAQ, CloudApiKey, ClientId, ClientSecret, VectorTileCache, FileTileCache, TileLoadFailed, OperationCanceledException, MapClickDoubleClickMode",
@@ -185,7 +185,7 @@
       {
         "id": "RenderPointsLinesAndPolygons",
         "title": "Render Points, Lines and Polygons",
-        "description": "Parks, streets and hotels styled and labelled from the style document beside the map, editable while it runs, and exported from the same document to a vector PDF",
+        "description": "Parks, streets and hotels styled and labeled from the style document beside the map, editable while it runs, and exported from the same document to a vector PDF",
         "source": "Samples/Styling/RenderPointsLinesAndPolygons",
         "keyApi": "GpuBasemap",
         "aliases": "Render Points, Render Lines, Render Areas, circle, line, fill, symbol, export PDF, PdfGeoCanvas, MapStyleFeatureAsyncLayer",
@@ -275,7 +275,7 @@
       {
         "id": "Isolines",
         "title": "Isolines",
-        "description": "Contour lines interpolated from mosquito counts at scattered points, labelled, with filled bands, levels, line width and interpolation on live controls",
+        "description": "Contour lines interpolated from mosquito counts at scattered points, labeled, with filled bands, levels, line width and interpolation on live controls",
         "source": "Samples/Styling/Isolines",
         "keyApi": "AddIsolines",
         "aliases": "GpuIsolines, DisplayISOLine, DynamicIsoLineLayer, IsoLineLayer, contour lines, PointValueSource, IsolineStyle",

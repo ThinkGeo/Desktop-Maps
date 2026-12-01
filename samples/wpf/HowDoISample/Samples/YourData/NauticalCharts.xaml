@@ -24,7 +24,7 @@
             <StackPanel>
                 <TextBlock Text="Nautical charts" FontSize="18" FontWeight="SemiBold"/>
                 <TextBlock TextWrapping="Wrap" Margin="0,6,0,10"
-                           Text="An S-57 chart of Chicago Harbor drawn by the NauticalChartsFeatureLayer with its embedded S-52 styling: depth areas coloured by the safety depths, contours, lights, buoys and wrecks. A ship under way asks the chart at every step what the water she is in holds for a vessel of her draft."/>
+                           Text="An S-57 chart of Chicago Harbor drawn by the NauticalChartsFeatureLayer with its embedded S-52 styling: depth areas colored by the safety depths, contours, lights, buoys and wrecks. A ship under way asks the chart at every step what the water she is in holds for a vessel of her draft."/>
 
                 <DockPanel>
                     <TextBlock Text="Draft" VerticalAlignment="Center"/>

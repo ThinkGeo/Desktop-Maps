@@ -14,12 +14,17 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } },
+      "paint": {
+          "background-color": "#1F2226" }
+    },
 
     { "type": "line",
       "source-layer": "lessons",
       "filter": ["==", ["get", "KIND"], "curve"],
-      "paint": { "line-color": "#A1887F", "line-width": 5 } },
+      "paint": {
+          "line-color": "#A1887F",
+          "line-width": 5 }
+    },
 
     { "type": "symbol",
       "source-layer": "lessons",
@@ -44,12 +49,17 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } },
+      "paint": {
+          "background-color": "#1F2226" }
+    },
 
     { "type": "circle",
       "source-layer": "lessons",
       "filter": ["==", ["get", "KIND"], "anchor"],
-      "paint": { "circle-radius": 4, "circle-color": "#1E88E5" } },
+      "paint": {
+          "circle-radius": 4,
+          "circle-color": "#1E88E5" }
+    },
 
     { "type": "symbol",
       "source-layer": "lessons",
@@ -74,12 +84,17 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } },
+      "paint": {
+          "background-color": "#1F2226" }
+    },
 
     { "type": "circle",
       "source-layer": "lessons",
       "filter": ["==", ["get", "KIND"], "rank"],
-      "paint": { "circle-radius": 3, "circle-color": "#90A4AE" } },
+      "paint": {
+          "circle-radius": 3,
+          "circle-color": "#90A4AE" }
+    },
 
     { "type": "symbol",
       "source-layer": "lessons",
@@ -105,12 +120,17 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } },
+      "paint": {
+          "background-color": "#1F2226" }
+    },
 
     { "type": "circle",
       "source-layer": "lessons",
       "filter": ["==", ["get", "KIND"], "wrap"],
-      "paint": { "circle-radius": 4, "circle-color": "#43A047" } },
+      "paint": {
+          "circle-radius": 4,
+          "circle-color": "#43A047" }
+    },
 
     { "type": "symbol",
       "source-layer": "lessons",
@@ -138,7 +158,9 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } },
+      "paint": {
+          "background-color": "#1F2226" }
+    },
 
     { "type": "symbol",
       "source-layer": "lessons",
@@ -166,12 +188,17 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } },
+      "paint": {
+          "background-color": "#1F2226" }
+    },
 
     { "type": "line",
       "source-layer": "lessons",
       "filter": ["==", ["get", "KIND"], "cjk"],
-      "paint": { "line-color": "#80CBC4", "line-width": 5 } },
+      "paint": {
+          "line-color": "#80CBC4",
+          "line-width": 5 }
+    },
 
     { "type": "symbol",
       "source-layer": "lessons",
@@ -195,7 +222,9 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } },
+      "paint": {
+          "background-color": "#1F2226" }
+    },
 
     { "type": "circle",
       "source-layer": "lessons",

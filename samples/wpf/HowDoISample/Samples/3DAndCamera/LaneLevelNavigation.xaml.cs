@@ -80,9 +80,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var folder = Path.Combine(AppContext.BaseDirectory, "Data", "OpenDrive");
             _laneMap = LaneMap.Load(Path.Combine(folder, "XodrWolfsburgLanes.geojson"), Path.Combine(folder, "XodrWolfsburgRoute.json"));
 
-            // Every source-layer the style names is one in-memory feature source,
-            // cut into vector tiles on the fly - the same path a shapefile or a
-            // database would take.
             _laneTiles = new FeatureSourceVectorTileSource { SourceId = "features" };
             foreach (var pair in _laneMap.Sources)
             {
@@ -300,7 +297,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _flight?.Cancel();
             if (_trackingMode)
             {
-                // The next flight brings the camera home.
                 ApplyPitch(PitchSlider.Value);
             }
             else
@@ -351,8 +347,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var scale = _laneMap.GroundScale;
             ProgressText.Text = string.Format(CultureInfo.InvariantCulture, "{0:0.0} of {1:0.0} km", pose.DistanceMeters * scale / 1000, _laneMap.RouteLength * scale / 1000);
 
-            // The leg the vehicle is on names the lane; the leg after it is the
-            // maneuver, with the distance to it.
             var legs = _laneMap.RouteLegs;
             var current = 0;
             while (current + 1 < legs.Count && pose.DistanceMeters >= legs[current + 1].StartDistance)

@@ -279,9 +279,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private void Show(Collection<Feature> subject, Collection<Feature> against,
             Collection<Feature> broken, string note)
         {
-            // A rule's answer is whatever geometry it happens to be - a point where two
-            // lines meet, a stretch of line, the hole between polygons - so each feature
-            // is added by its kind: a fill, a line or a marker.
             Paint(_against, against ?? new Collection<Feature>(), GeoColors.DodgerBlue);
             Paint(_checked, subject, GeoColors.LimeGreen);
             Paint(_broken, broken, GeoColors.Red);

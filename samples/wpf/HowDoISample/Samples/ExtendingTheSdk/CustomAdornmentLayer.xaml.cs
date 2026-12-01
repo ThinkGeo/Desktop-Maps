@@ -38,7 +38,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     }
 
     /// <summary>
-    /// Rings every few miles around the center of the view, each labelled with its distance. DrawCore
+    /// Rings every few miles around the center of the view, each labeled with its distance. DrawCore
     /// draws straight onto the map's canvas, so an adornment can draw anything the canvas can.
     /// </summary>
     public class RangeRingsAdornmentLayer : AdornmentLayer

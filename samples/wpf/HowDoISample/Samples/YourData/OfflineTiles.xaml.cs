@@ -61,8 +61,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             }
             catch (Exception exception)
             {
-                // The archives come from the HowDoI sample repo; without them there is
-                // nothing to draw, and saying so beats an empty window.
                 Status.Text = "Unavailable: " + exception.Message.Split('\n')[0];
             }
 

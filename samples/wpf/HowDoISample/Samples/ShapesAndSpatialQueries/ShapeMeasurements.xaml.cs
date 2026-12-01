@@ -84,10 +84,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var lines = MeaLength.IsChecked == true || MeaSubLine.IsChecked == true;
             var file = lines ? "Hike_Bike.shp" : "Parks.shp";
 
-            // Nothing here is drawn from a layer, so nothing here needs one: a query runs
-            // on a FeatureSource. The tile cutter reads the source it is given on its own
-            // threads, so a source that is not safe to read from two threads at once is
-            // queried through a copy.
+            // The tile cutter reads the source on its own threads, so a source that is not safe to
+            // read from two threads at once is queried through a copy.
             var drawn = new ShapeFileFeatureSource(SampleShared.Shapefile(file))
             {
                 ProjectionConverter = new ProjectionConverter(2276, 3857),
@@ -124,17 +122,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 ? "Click a trail, then change how far along the stretch starts and how long it runs."
                 : MeaLength.IsChecked == true ? "Click a trail." : "Click a park.";
 
-            // The stadium is the other end of one measurement only.
             _stadium.Clear();
             if (MeaShortest.IsChecked == true)
             {
                 _stadium.SetPoint("stadium", new Feature(Stadium), sizeInPixel: 18f, iconName: "stadium");
             }
 
-            // Measure the biggest thing in the file straight away, so the sample says
-            // what it does before it is clicked - and says it about a feature large
-            // enough for the number to mean something. The nearest feature to wherever
-            // the map happens to open can be a strip of grass.
             _data.Open();
             var biggest = _data.GetAllFeatures(ReturningColumnsType.NoColumns)
                 .OrderByDescending(candidate =>
@@ -238,17 +231,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 }
                 else
                 {
-                    // Asking for a stretch that starts past the end of the line is not an
-                    // error; it just has nothing in it.
                     Result.Text = "Nothing there - this trail is "
                         + line.GetLength(new Projection(3857), DistanceUnit.Meter).ToString("f0", CultureInfo.CurrentCulture)
                         + " m long";
                 }
             }
 
-            // A measurement can draw a park, a trail, a center point or a line to the
-            // stadium, so each shape is added by its kind; the Clear and the Adds land
-            // as one rebuild.
             _measured.Clear();
             var index = 0;
             foreach (var measured in drawn)

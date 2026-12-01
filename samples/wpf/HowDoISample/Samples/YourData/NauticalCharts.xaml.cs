@@ -88,13 +88,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 IsFullLightLineVisible = true,
                 IsMetaObjectsVisible = false,
             };
-            SetDepths(double.Parse(DraftBox.Text, CultureInfo.InvariantCulture));
+            if (!double.TryParse(DraftBox.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var draft)) draft = 6.5;
+            SetDepths(draft);
             // The chart is in latitude and longitude; the map is in meters.
             _chartLayer.FeatureSource.ProjectionConverter = new ProjectionConverter(4326, 3857);
             _chartOverlay.Layers.Add(_chartLayer);
             Map.Overlays.Add(_chartOverlay);
 
-            // The route, the wake coloured by what the chart said there, and the ship, over the chart.
             _track.FeatureSource.ProjectionConverter = new ProjectionConverter(4326, 3857);
             _track.Columns.Add(new FeatureSourceColumn("status"));
             var lines = new ValueStyle("status", new Collection<ValueItem>
@@ -132,7 +132,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _timer.Start();
         }
 
-        // The water is coloured for this ship: shallower than her draft is where she grounds,
+        // The water is colored for this ship: shallower than her draft is where she grounds,
         // her draft plus the clearance the helm calls "caution" is her safety contour, and
         // twice that is deep water.
         private void SetDepths(double draft)
@@ -214,7 +214,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         // What the chart says about one place, for a ship of the draft given: the depth area it
         // is in, the under-keel clearance that leaves, the aids to navigation within 800 m and the
         // hazards within 500 m, each with its distance, and any restricted area it is in. Every
-        // object comes off the chart's own S-57 data, named by the S-57 catalogue.
+        // object comes off the chart's own S-57 data, named by the S-57 catalog.
         private Reading Ask(PointShape positionInDegrees, double draft)
         {
             var reading = new Reading();
@@ -276,7 +276,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private static double? Number(Feature feature, string column) =>
             feature.ColumnValues.TryGetValue(column, out var text) && double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var value) ? value : (double?)null;
 
-        // What a restricted area restricts, and the rule behind it, in the catalogue's words.
+        // What a restricted area restricts, and the rule behind it, in the catalog's words.
         private string Details(Feature feature)
         {
             var description = _chart.GetFeatureDescription(feature);
@@ -285,7 +285,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             return string.Join("; ", description.Attributes.Where(attribute => told.Contains(attribute.Acronym) && !string.IsNullOrWhiteSpace(attribute.Value)).Select(attribute => attribute.Name + ": " + attribute.Value));
         }
 
-        // The object's class name from the S-57 catalogue - "Light", "Lateral buoy", "Underwater
+        // The object's class name from the S-57 catalog - "Light", "Lateral buoy", "Underwater
         // rock" - and its own name when the chart gives it one.
         private string FeatureName(Feature feature)
         {

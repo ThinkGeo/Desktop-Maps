@@ -37,7 +37,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             // A border, not a shaded box - a fill is drawn unless one is asked not to be.
             boundary.SetArea("boundary", new Feature(_restrictExtent), GeoColors.Transparent, new GeoColor(180, GeoColors.Red), 2f);
 
-            // Apply restrictions and set initial extent
             ApplyRestrictions();
             Map.CurrentExtent = _restrictExtent;
             _ = Map.RefreshAsync();
@@ -45,7 +44,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void ApplyRestrictions()
         {
-            // RestrictExtent prevents panning beyond a defined bounding box
             Map.RestrictExtent = ChkRestrictExtent.IsChecked == true ? _restrictExtent : null;
 
             // MaximumScale prevents zooming out beyond a scale level (larger value = more zoomed out)

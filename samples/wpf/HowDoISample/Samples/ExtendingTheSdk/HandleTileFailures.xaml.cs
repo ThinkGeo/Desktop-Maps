@@ -74,9 +74,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             canvas.Clear(new GeoSolidBrush(GeoColor.FromArgb(190, 225, 240, 255)));
             var font = new GeoFont("Arial", 13 * pixelRatio);
             var ink = new GeoSolidBrush(GeoColor.FromArgb(255, 30, 60, 110));
-            var centre = pixelSize / 2f;
-            canvas.DrawText("Aerial imagery unavailable", font, ink, new[] { new ScreenPointF(centre, centre - font.Size) }, DrawingLevel.LevelOne);
-            canvas.DrawText("Check the API key", font, ink, new[] { new ScreenPointF(centre, centre + font.Size) }, DrawingLevel.LevelOne);
+            var center = pixelSize / 2f;
+            canvas.DrawText("Aerial imagery unavailable", font, ink, new[] { new ScreenPointF(center, center - font.Size) }, DrawingLevel.LevelOne);
+            canvas.DrawText("Check the API key", font, ink, new[] { new ScreenPointF(center, center + font.Size) }, DrawingLevel.LevelOne);
             canvas.EndDrawing();
 
             _ownImages[pixelSize] = image;

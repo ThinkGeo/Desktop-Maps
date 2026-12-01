@@ -289,7 +289,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 return;
             }
 
-            // Whatever was drawn joins the editable set.
             foreach (var feature in Map.TrackOverlay.TrackShapeLayer.InternalFeatures)
             {
                 Map.EditOverlay.EditShapesLayer.InternalFeatures.Add(feature.Id, feature);

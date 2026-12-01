@@ -19,8 +19,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
         // index and the home page are all projections of one list, so a sample
         // cannot ship in the app and be missing from the index. Copied to a List
         // because the grouped ListCollectionView and FindIndex both want IList.
-        // internal, not private: ThinkGeo.UI.Wpf.HowDoI.Checks (the scripted
-        // verification app, a ChecksWindow subclass of this window) reads the
+        // internal, not private: a test harness subclassing this window reads the
         // catalog list, the group model and the title lookup to drive samples.
         internal readonly List<SampleEntry> _samples = SampleCatalog.All.ToList();
 
@@ -82,9 +81,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI
         }
 
         /// <summary>
-        /// Menu position of a sample by title. The scripted checks used to open
-        /// index 0 and assume Navigation Map; that held only while Map Navigation
-        /// was the first group, so reordering the menu silently retargeted them.
+        /// Menu position of a sample by title, which survives reordering the menu
+        /// where a fixed index would not.
         /// </summary>
         internal int IndexOfSample(string title)
         {
@@ -101,26 +99,18 @@ namespace ThinkGeo.UI.Wpf.HowDoI
         {
             if (_syncingSelection) return;
 
-            // SelectedItem, not _samples[SelectedIndex]: once the filter is on, the
-            // index is a position in the filtered view and would open a different
-            // sample than the one clicked. Null means the filter has hidden the open
-            // sample's row - the sample itself stays exactly where it is. Typing in
-            // the search box used to build a map per keystroke, because WPF moves the
-            // selection when the selected row leaves the view.
+            // SelectedItem, not SelectedIndex: with the filter on, the index is a position in the filtered view.
             if (SampleList.SelectedItem is not SampleEntry sample) return;
 
             _openSample = sample;
 
             // A sample opened from anywhere but the menu - the home page, a
-            // documentation link, a scripted check - must not land inside a closed
+            // documentation link - must not land inside a closed
             // group, where the menu would show no selection at all.
             RevealInMenu(sample);
             ShowHeader(sample);
 
-            // Emptied BEFORE the old one is disposed and the new one is built: a
-            // factory that throws - a sample whose data file is missing - would
-            // otherwise leave a DISPOSED control sitting in Content, and the next
-            // selection would try to dispose it again.
+            // Emptied before disposing: a factory that throws must not leave a disposed control in Content.
             var previous = SampleHost.Content;
             SampleHost.Content = null;
             SampleTeardown.Dispose(previous);

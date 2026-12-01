@@ -64,9 +64,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             style.AddDynamic(_sourceArea).AddDynamic(_regionArea).AddDynamic(_resultArea);
             Map.Basemap = new GpuBasemap(style);
 
-            // The city limits arrive cut into pieces, which is what gives Union
-            // something to do. Read once and kept, then handed to whichever operation
-            // is chosen - ten polygons do not need a tile pipeline.
+            // Ten polygons do not need a tile pipeline: read once and kept.
             var source = new ShapeFileFeatureSource(SampleShared.Shapefile("FriscoCityLimitsDivided.shp"))
             {
                 ProjectionConverter = new ProjectionConverter(2276, 3857),
@@ -224,11 +222,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             else if (OpDifference.IsChecked == true) result = ((AreaBaseShape)shape).GetDifference(_westRegion);
             else result = _merged ? AreaBaseShape.Union(_pieces) : null;
 
-            // Union is the only one that reads more than one shape, and so the only one
-            // drawn with more than the polygon it worked on. Until it runs, its pieces
-            // are shown in a color each - two shapes look like one blob otherwise, and
-            // then merging them would look like nothing at all. The blue area appears
-            // for the two operations that have a second operand, and not otherwise.
+            // Until Union runs, its pieces get a color each: two touching shapes would otherwise
+            // look like one blob, and merging them would look like nothing at all.
             _sourceArea.Clear();
             if (union && !_merged)
             {
@@ -248,9 +243,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 _regionArea.SetArea("region", new Feature(_westRegion), RegionColor);
             }
 
-            // The result carries an outline: what an operation returned is easier to
-            // read against what it read when its edge is drawn. An operation that
-            // returns nothing - an intersection of things that do not meet - draws nothing.
             _resultArea.Clear();
             if (result is AreaBaseShape)
             {

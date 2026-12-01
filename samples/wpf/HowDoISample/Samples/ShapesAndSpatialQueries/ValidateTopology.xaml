@@ -14,7 +14,9 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } }
+      "paint": {
+          "background-color": "#1F2226" }
+    }
   ]
 }</sys:String>
         <Style x:Key="GroupHeading" TargetType="TextBlock">

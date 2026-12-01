@@ -23,7 +23,9 @@
 
     { "type": "line",
       "source-layer": "route",
-      "layout": { "line-cap": "round", "line-join": "round" },
+      "layout": {
+          "line-cap": "round",
+          "line-join": "round" },
       "paint": {
           "line-color": "#ffffff",
           "line-width": 5,
@@ -32,7 +34,9 @@
 
     { "type": "line",
       "source-layer": "route",
-      "layout": { "line-cap": "round", "line-join": "round" },
+      "layout": {
+          "line-cap": "round",
+          "line-join": "round" },
       "paint": {
           "line-color": "#1f4fd6",
           "line-width": 2.5 }

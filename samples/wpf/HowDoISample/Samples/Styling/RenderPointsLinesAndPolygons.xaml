@@ -31,7 +31,9 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1E2329" } },
+      "paint": {
+          "background-color": "#1E2329" }
+    },
 
     { "type": "fill",
       "source-layer": "Parks",

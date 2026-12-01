@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Threading;
 using System.Windows;
 using System.Windows.Input;
@@ -77,7 +78,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         /// </summary>
         private void ZoomToScale_Click(object sender, RoutedEventArgs e)
         {
-            if (double.TryParse(ZoomScale.Text, out var scale))
+            if (double.TryParse(ZoomScale.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var scale))
             {
                 _ = Map.ZoomToAsync(scale);
             }

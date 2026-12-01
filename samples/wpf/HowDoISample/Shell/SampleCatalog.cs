@@ -15,7 +15,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
     /// (165 entries), the classic <c>samples.json</c> (143) and the generated
     /// overview table (140 rows, last generated on the classic side) - which is
     /// how 23 samples, including every GPU-only one, ended up missing from the
-    /// table the app itself renders. See issue #954.
+    /// table the app itself renders.
     /// </para>
     /// <para>
     /// Ordering is the menu order: groups in the order below, samples in the
@@ -57,7 +57,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "Every sample in one table, with what it does, the API to search for and what it draws with",
                 "SampleCatalog", SampleDraws.Page, typeof(HomePage), () => new HomePage(),
                 aliases: "home, index, which gallery, .NET Framework, Classic gallery"),
-            new SampleEntry("Start Here", "GPU or Classic?", "RendererGuidePage.xaml",
+            new SampleEntry("Start Here", "GPU or Classic?", "RendererGuidePage.xaml.cs",
                 "Why a map is drawn with a style document, which way each kind of data goes, where the classic overlays still belong, and what overlays do when the map tilts",
                 "GpuBasemap", SampleDraws.Page, typeof(RendererGuidePage), () => new RendererGuidePage(),
                 aliases: "renderer, style document, classic overlay, DynamicSource, paint delegate, tilt, drape"),
@@ -68,7 +68,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "AddFeatureLayer", SampleDraws.SideBySide, typeof(Samples.MigrateAClassicLayer), () => new Samples.MigrateAClassicLayer(),
                 aliases: "FeatureLayerTranslator, Translate, Warnings, ZoomLevelSet, LayerOverlay, migrate, v14, Custom Background, CustomBackground, background, BackgroundOverlay, SetBackground, GeoLinearGradientBrush"),
             new SampleEntry("Start Here", "Frequently Asked Questions", "FaqViewer.cs",
-                "Which gallery to open, API keys, tile caches, blank maps, style.json errors, touch, cancelling async calls and click events",
+                "Which gallery to open, API keys, tile caches, blank maps, style.json errors, touch, canceling async calls and click events",
                 "MarkdownDocumentViewer", SampleDraws.Page, typeof(Samples.FaqViewer), () => new Samples.FaqViewer(),
                 aliases: "FAQ, CloudApiKey, ClientId, ClientSecret, VectorTileCache, FileTileCache, TileLoadFailed, OperationCanceledException, MapClickDoubleClickMode"),
 
@@ -172,10 +172,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI
 
             // ---- Styling ----
             // One row, not four: this sample already styles a point layer, a line
-            // layer and a polygon layer and labels each of them. The PDF export stays here
-            // until Print the Map gets a style-document mode (plan G1).
+            // layer and a polygon layer and labels each of them.
             new SampleEntry("Styling", "Render Points, Lines and Polygons", "RenderPointsLinesAndPolygons.xaml.cs",
-                "Parks, streets and hotels styled and labelled from the style document beside the map, editable while it runs, and exported from the same document to a vector PDF",
+                "Parks, streets and hotels styled and labeled from the style document beside the map, editable while it runs, and exported from the same document to a vector PDF",
                 "GpuBasemap", SampleDraws.Style, typeof(Samples.RenderPointsLinesAndPolygons), () => new Samples.RenderPointsLinesAndPolygons(),
                 aliases: "Render Points, Render Lines, Render Areas, circle, line, fill, symbol, export PDF, PdfGeoCanvas, MapStyleFeatureAsyncLayer"),
             // One row for ValueStyle, ClassBreakStyle, FilterStyle, boolean-expression styles
@@ -220,7 +219,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
             // Stands where the classic DisplayISOLine row did: the field is interpolated and
             // contoured as the map draws, instead of IDW plus marching squares per redraw.
             new SampleEntry("Styling", "Isolines", "Isolines.xaml.cs",
-                "Contour lines interpolated from mosquito counts at scattered points, labelled, with filled bands, levels, line width and interpolation on live controls",
+                "Contour lines interpolated from mosquito counts at scattered points, labeled, with filled bands, levels, line width and interpolation on live controls",
                 "AddIsolines", SampleDraws.Style, typeof(Samples.Isolines), () => new Samples.Isolines(),
                 aliases: "GpuIsolines, DisplayISOLine, DynamicIsoLineLayer, IsoLineLayer, contour lines, PointValueSource, IsolineStyle"),
             new SampleEntry("Styling", "Display Dot Density", "DisplayDotDensity.xaml.cs",
@@ -625,7 +624,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
         /// </summary>
         private static readonly HashSet<string> ExemptFromCatalogue = new HashSet<string>(StringComparer.Ordinal)
         {
-            // Infrastructure - the base control the two document viewers render into.
+            // Infrastructure - the base control the document viewers render into.
             "MarkdownDocumentViewer",
             // Pages the two provider samples show behind a radio button, not rows.
             "ThirdPartyBasemaps",

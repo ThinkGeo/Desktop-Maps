@@ -14,7 +14,9 @@
 
     { "type": "hillshade",
       "source": "terrain-dem",
-      "paint": { "hillshade-exaggeration": 0.4 } }
+      "paint": {
+          "hillshade-exaggeration": 0.4 }
+    }
   ]
 }</sys:String>
     </UserControl.Resources>

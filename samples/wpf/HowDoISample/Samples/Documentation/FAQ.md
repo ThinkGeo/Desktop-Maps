@@ -87,7 +87,7 @@ Map.CancellationTokenSource.Cancel();
 
 3. Start another map interaction, such as panning, to interrupt the current operation.
 
-Ways 2 and 3 both work by cancelling the map's internal `CancellationTokenSource`. Methods that change the map's state, such as `ZoomToAsync`, surface this as `OperationCanceledException` on the awaiter, so you can react to the interruption. `RefreshAsync` does not: the tile work stops, but the awaiter sees a normal completion. To observe a `RefreshAsync` cancel from the caller, use way 1.
+Ways 2 and 3 both work by canceling the map's internal `CancellationTokenSource`. Methods that change the map's state, such as `ZoomToAsync`, surface this as `OperationCanceledException` on the awaiter, so you can react to the interruption. `RefreshAsync` does not: the tile work stops, but the awaiter sees a normal completion. To observe a `RefreshAsync` cancel from the caller, use way 1.
 
 ### Why do some methods throw `OperationCanceledException` but others don't?
 

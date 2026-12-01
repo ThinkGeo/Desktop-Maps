@@ -23,7 +23,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         // 84.5 degrees north or south in Web Mercator; past it the stretch runs away towards infinity.
         private const double MaxMercatorY = 19363000;
 
-        private const double MetresPerDegree = 20037508.342789244 / 180;
+        private const double MetersPerDegree = 20037508.342789244 / 180;
 
         private readonly DynamicSource _greenland = new DynamicSource();
         private readonly ProjectionConverter _toDegrees = new ProjectionConverter(3857, 4326);
@@ -61,7 +61,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Map.CenterPoint = new PointShape(-4608600, 5621500);
             Map.CurrentScale = 130000000;
 
-            // Greenland in metres of an equal-area projection about its own middle: the ground it
+            // Greenland in meters of an equal-area projection about its own middle: the ground it
             // covers, wherever it is put down.
             var countries = new ShapeFileFeatureSource(SampleShared.Shapefile("Countries02.shp"));
             countries.Open();
@@ -131,7 +131,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             }
 
             _copy = new Feature(_placed).GetShape();
-            _copy.TranslateByOffset(_shift * MetresPerDegree, 0);
+            _copy.TranslateByOffset(_shift * MetersPerDegree, 0);
             _greenland.SetArea("copy", new Feature(_copy), GeoColor.FromArgb(115, 200, 60, 30), GeoColor.FromHtml("#C0392B"), 2f);
         }
 

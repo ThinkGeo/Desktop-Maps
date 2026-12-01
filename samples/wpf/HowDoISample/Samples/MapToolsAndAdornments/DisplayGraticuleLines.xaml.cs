@@ -8,7 +8,7 @@ using ThinkGeo.Gpu;
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// Display graticule lines - a latitude/longitude grid labelled at the edges of the view.
+    /// Display graticule lines - a latitude/longitude grid labeled at the edges of the view.
     /// </summary>
     public partial class DisplayGraticuleLines
     {
@@ -26,7 +26,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
 
-            // Create the background world maps using vector tiles requested from the ThinkGeo Cloud Service and add it to the map.
             var basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Light, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
             Map.Basemap = basemap;
 

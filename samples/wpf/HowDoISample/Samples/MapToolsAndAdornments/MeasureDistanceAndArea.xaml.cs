@@ -14,7 +14,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// Distance is MeasureInteractiveOverlay, a ruler: press, drag and release, and it
     /// labels the length and the bearing. Area is a TrackInteractiveOverlay drawing a
     /// polygon - click the corners, double-click the last one - and the finished shape
-    /// is labelled with its area. Either one is installed as the map's track overlay,
+    /// is labeled with its area. Either one is installed as the map's track overlay,
     /// so the two never claim the same drags.
     /// </summary>
     public partial class MeasureDistanceAndArea

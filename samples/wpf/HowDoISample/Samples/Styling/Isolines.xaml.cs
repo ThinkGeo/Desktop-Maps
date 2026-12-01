@@ -13,7 +13,7 @@ using ThinkGeo.UI.Wpf;
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// Contour lines interpolated from scattered point values, labelled, with optional filled bands.
+    /// Contour lines interpolated from scattered point values, labeled, with optional filled bands.
     /// </summary>
     public partial class Isolines
     {

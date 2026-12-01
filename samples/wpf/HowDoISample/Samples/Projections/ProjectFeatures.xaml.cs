@@ -46,9 +46,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 ProjectionConverter = new ProjectionConverter(2276, 3857),
             };
 
-            // Nothing is converted by hand: the extent the source reports, like every
-            // feature it reads, is already in web mercator. It is read before the tile
-            // cutter starts reading the same source on its own threads.
+            // Read before the tile cutter starts reading the same source on its own threads.
             subdivisions.Open();
             _subdivisionsBounds = subdivisions.GetBoundingBox();
             subdivisions.Close();
@@ -89,7 +87,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 }
                 else
                 {
-                    // The star the points are drawn with, registered under the name they ask for.
                     style.Images.Add("star", new PointStyle(PointSymbolType.Star, 24, GeoBrushes.MediumPurple, GeoPens.Purple));
                     style.AddDynamic(_projected);
                 }
@@ -181,8 +178,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 ? string.Empty
                 : errors.Count + " line(s) are not WKT and were skipped: " + string.Join("; ", errors);
 
-            // Each feature is added by its kind - the points as stars, the line as a
-            // ribbon, the polygon as a fill - and the Clear and the Adds land as one rebuild.
             _projected.Clear();
             for (var i = 0; i < sphericalMercatorFeatures.Count; i++)
             {

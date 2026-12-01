@@ -8,7 +8,9 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } },
+      "paint": {
+          "background-color": "#1F2226" }
+    },
 
     { "type": "fill",
       "source-layer": "countries",

@@ -95,10 +95,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 if (request != _request) return;
 
-                // The files come from the HowDoI sample repo and the servers are
-                // demodb.thinkgeo.com; without them there is nothing to draw, and
-                // saying so beats an empty window. Drivers wrap the real reason, so
-                // unwrap to it.
+                // Drivers wrap the real reason, so unwrap to it.
                 while (exception.InnerException != null)
                 {
                     exception = exception.InnerException;

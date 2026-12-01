@@ -80,9 +80,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             }
             catch (Exception exception)
             {
-                // The data comes from the HowDoI sample repo; without it there is
-                // nothing to draw, and saying so beats an empty window. Formats read
-                // through a plugin wrap the real reason, so unwrap to it.
+                // Formats read through a plugin wrap the real reason, so unwrap to it.
                 while (exception.InnerException != null)
                 {
                     exception = exception.InnerException;
@@ -111,8 +109,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             if (FmtJpeg2000.IsChecked == true)
                 return new Jpeg2000GdalRasterSource(Data("Jp2", "m_3309650_sw_14_1_20160911_20161121.jp2")) { SourceProjection = new Projection(3857) };
             if (FmtJpeg.IsChecked == true)
-                // Not a GIS format at all: an ordinary .jpg whose .jgw says where it
-                // sits. The base class reads it like any other.
+                // Not a GIS format: an ordinary .jpg whose .jgw says where it sits.
                 return new GdalRasterSource(Data("Jpg", "m_3309650_sw_14_1_20160911_20161121.jpg")) { SourceProjection = new Projection(3857) };
             // No projection in the file; its degree-shaped extent reads as WGS84.
             return new MrSidRasterSource(Data("MrSid", "World.sid"));

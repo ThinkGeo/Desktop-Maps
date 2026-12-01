@@ -45,20 +45,16 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Map.EditOverlay.EditShapesLayer.InternalFeatures.Add(demoLine);
             Map.EditOverlay.CalculateAllControlPoints();
 
-            // Create the layer that will store the drawn shapes
             var featureLayer = new InMemoryFeatureLayer();
 
-            // Add styles for the layer
             featureLayer.ZoomLevelSet.ZoomLevel01.DefaultPointStyle = PointStyle.CreateSimpleCircleStyle(GeoColors.Blue, 8, GeoColors.Black);
             featureLayer.ZoomLevelSet.ZoomLevel01.DefaultLineStyle = LineStyle.CreateSimpleLineStyle(GeoColors.Blue, 4, true);
             featureLayer.ZoomLevelSet.ZoomLevel01.DefaultAreaStyle = AreaStyle.CreateSimpleAreaStyle(GeoColors.Blue, GeoColors.Black);
             featureLayer.ZoomLevelSet.ZoomLevel01.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
 
-            // Add the layer to a LayerOverlay
             _layerOverlay = new LayerOverlay();
             _layerOverlay.Layers.Add("featureLayer", featureLayer);
 
-            // Add the LayerOverlay to the map
             Map.Overlays.Add("layerOverlay", _layerOverlay);
             Map.TrackOverlay.MouseMoved += TrackOverlay_MouseMoved;
             Map.EditOverlay.VertexMoved += EditOverlay_VertexMoved;
@@ -107,12 +103,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             switch (shape)
             {
                 case AreaBaseShape polygon:
-                    // pass in the projection to get the accurate area
                     measureResult = polygon.GetArea(currentProjection, AreaUnit.SquareMiles).ToString("N2");
                     measureResult += " square miles";
                     break;
                 case LineBaseShape line:
-                    // pass in the projection to get the accurate length
                     measureResult = line.GetLength(currentProjection, DistanceUnit.Mile).ToString("N2");
                     measureResult += " miles";
                     break;
@@ -127,17 +121,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         {
             var featureLayer = (InMemoryFeatureLayer)_layerOverlay.Layers["featureLayer"];
 
-            // Move all TrackOverlay features to LayerOverlay
             foreach (var feature in Map.TrackOverlay.TrackShapeLayer.InternalFeatures)
                 featureLayer.InternalFeatures.Add(feature.Id, feature);
             Map.TrackOverlay.TrackShapeLayer.InternalFeatures.Clear();
 
-            // Move all EditOverlay features to LayerOverlay and clear EditOverlay
             foreach (var feature in Map.EditOverlay.EditShapesLayer.InternalFeatures)
                 featureLayer.InternalFeatures.Add(feature.Id, feature);
             Map.EditOverlay.EditShapesLayer.InternalFeatures.Clear();
 
-            // Set TrackMode to None, so that the user will no longer draw shapes and will be able to navigate the map normally
             Map.TrackOverlay.TrackMode = TrackMode.None;
 
             _ = Map.RefreshAsync(new Overlay[] { Map.TrackOverlay, Map.EditOverlay, _layerOverlay });
@@ -148,7 +139,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         /// </summary>
         private void DrawPoint_Click(object sender, RoutedEventArgs e)
         {
-            // Set TrackMode to Point, which draws a new point on the map on mouse click
             Map.TrackOverlay.TrackMode = TrackMode.Point;
         }
 
@@ -157,7 +147,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         /// </summary>
         private void DrawLine_Click(object sender, RoutedEventArgs e)
         {
-            // Set TrackMode to Line, which draws a new line on the map on mouse click. Double click to finish drawing the line.
             Map.TrackOverlay.TrackMode = TrackMode.Line;
         }
 
@@ -166,7 +155,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         /// </summary>
         private void DrawPolygon_Click(object sender, RoutedEventArgs e)
         {
-            // Set TrackMode to Polygon, which draws a new polygon on the map on mouse click. Double click to finish drawing the polygon.
             Map.TrackOverlay.TrackMode = TrackMode.Polygon;
         }
 
@@ -175,24 +163,19 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             if (!_initialized)
                 return;
 
-            // Move all TrackOverlay features to EditOverlay
             foreach (var feature in Map.TrackOverlay.TrackShapeLayer.InternalFeatures)
                 Map.EditOverlay.EditShapesLayer.InternalFeatures.Add(feature.Id, feature);
             Map.TrackOverlay.TrackShapeLayer.InternalFeatures.Clear();
 
-            // Move all layerOverlay features to EditOverlay
             var featureLayer = (InMemoryFeatureLayer)_layerOverlay.Layers["featureLayer"];
             foreach (var feature in featureLayer.InternalFeatures)
                 Map.EditOverlay.EditShapesLayer.InternalFeatures.Add(feature.Id, feature);
             featureLayer.InternalFeatures.Clear();
 
-            // Set TrackMode to None, so that the user will no longer draw shapes
             Map.TrackOverlay.TrackMode = TrackMode.None;
 
-            // This method draws all the handles and manipulation points on the map to edit. Essentially putting them all in edit mode.
             Map.EditOverlay.CalculateAllControlPoints();
 
-            // Refresh the map so that the features properly show that they are in edit mode
             _ = Map.RefreshAsync(new Overlay[] { Map.TrackOverlay, Map.EditOverlay, _layerOverlay });
         }
 
@@ -200,12 +183,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         {
             var featureLayer = (InMemoryFeatureLayer)_layerOverlay.Layers["featureLayer"];
 
-            // Move all EditOverlay features to LayerOverlay
             foreach (var feature in Map.EditOverlay.EditShapesLayer.InternalFeatures)
                 featureLayer.InternalFeatures.Add(feature.Id, feature);
             Map.EditOverlay.EditShapesLayer.InternalFeatures.Clear();
 
-            // Refresh the overlays to show latest results
             _ = Map.RefreshAsync(new Overlay[] { Map.TrackOverlay, Map.EditOverlay, _layerOverlay });
         }
 
@@ -218,14 +199,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             var featureLayer = (InMemoryFeatureLayer)_layerOverlay.Layers["featureLayer"];
 
-            // Query the layer for the closest feature within 100 meters
             var closestFeatures = featureLayer.QueryTools.GetFeaturesNearestTo(e.WorldLocation, GeographyUnit.Meter, 1, new Collection<string>(), 100, DistanceUnit.Meter);
 
-            // If a feature was found, remove it from the layer
             if (closestFeatures.Count <= 0) return;
             featureLayer.InternalFeatures.Remove(closestFeatures[0]);
 
-            // Refresh the layerOverlay to show the results
             _ = Map.RefreshAsync(_layerOverlay);
         }
     }

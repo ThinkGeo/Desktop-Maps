@@ -15,15 +15,21 @@
 
     { "type": "fill",
       "source-layer": "drivable",
-      "paint": { "fill-color": "#1b1f24" } },
+      "paint": {
+          "fill-color": "#1b1f24" }
+    },
 
     { "type": "fill",
       "source-layer": "lane",
-      "paint": { "fill-color": "#23282e" } },
+      "paint": {
+          "fill-color": "#23282e" }
+    },
 
     { "type": "fill",
       "source-layer": "route_lane",
-      "paint": { "fill-color": "#28395c" } },
+      "paint": {
+          "fill-color": "#28395c" }
+    },
 
     { "type": "line",
       "source-layer": "lane_edge",

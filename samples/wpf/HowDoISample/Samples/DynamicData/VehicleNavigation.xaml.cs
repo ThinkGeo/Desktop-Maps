@@ -62,7 +62,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _gpsPoints = CollectGpsData();
             _paths.SetLine("route", new Feature(new LineShape(_gpsPoints)), GeoColor.FromHtml("#FFD400"), 6f);
 
-            // A translucent circle around the destination.
             var end = _gpsPoints[_gpsPoints.Count - 1];
             var ring = new List<Vertex>();
             for (var i = 0; i < 36; i++)

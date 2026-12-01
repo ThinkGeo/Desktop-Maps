@@ -86,9 +86,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 if (request != _request) return;
 
-                // The data comes from the HowDoI sample repo; without it there is
-                // nothing to draw, and saying so beats an empty window. Formats read
-                // through a plugin wrap the real reason, so unwrap to it.
+                // Formats read through a plugin wrap the real reason, so unwrap to it.
                 while (exception.InnerException != null)
                 {
                     exception = exception.InnerException;

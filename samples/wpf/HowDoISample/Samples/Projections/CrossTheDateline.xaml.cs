@@ -97,8 +97,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             await Map.RefreshAsync();
             ShowSeam();
 
-            // Anything the user does - a button, a drag, the wheel - is more interesting
-            // than the opening, so it ends the moment one of them arrives.
             Map.PreviewMouseDown += CancelIntro;
             Map.PreviewMouseWheel += CancelIntro;
             await PlayIntroAsync();
@@ -145,7 +143,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 ProjMercator.IsChecked = true;   // the same path the button takes
                 _introSwitching = false;
 
-                // Once the map is flat the flight takes off by itself.
                 await Task.Delay(MorphDuration + IntroHold, cancel);
                 StartFlight();
             }
