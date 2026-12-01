@@ -13,7 +13,7 @@ namespace ThinkGeo.UI.Wpf.Serialization.HowDoITest;
 /// Reflection-driven fixed-point sweep over every sample in the HowDoI assembly.
 /// Each UserControl becomes one Theory row. Outcomes:
 ///
-///   <c>Passed</c>              — <c>ToJson == ApplyJson∘ToJson</c>. Snapshot coverage verified.
+///   <c>Passed</c>              — <c>Serialize == Serialize∘Deserialize∘Serialize</c>. Snapshot coverage verified.
 ///   <c>SkippedNoMapView</c>    — the UserControl isn't a map sample (reusable subcontrol etc.).
 ///   <c>SkippedNoBootstrap</c>  — the sample adds overlays only on a button click; can't drive
 ///                                 without simulating user input. Not a snapshot bug.

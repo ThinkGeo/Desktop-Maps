@@ -8,7 +8,7 @@ namespace ThinkGeo.UI.WinForms.Serialization.UnitTest;
 /// <summary>
 /// Minimal sanity coverage for the WinForms snapshot package. Intentionally narrow: just enough
 /// to confirm the MapView-level round-trip works, plus a representative overlay-through-MapView
-/// path. The deep property-by-property checking is already done by the 78-test WPF unit suite,
+/// path. The deep property-by-property checking is already done by the 79-test WPF unit suite,
 /// and the mappers here are copy-paste of the WPF ones with namespace swaps only — any regression
 /// there shows up in the WPF suite too.
 ///
@@ -95,7 +95,7 @@ public class MapViewSnapshotTests
     {
         StaRunner.Run(async () =>
         {
-            // Fixed-point: ToJson(mv) == ToJson(ApplyJson(fresh, ToJson(mv))). If any mapper
+            // Fixed-point: Serialize(mv) == Serialize(fresh) after Deserialize(fresh, Serialize(mv)). If any mapper
             // drops info asymmetrically the two JSON strings diverge. Same check the WPF
             // integration sweep uses against every HowDoI sample.
             using var src = new MapViewHost();

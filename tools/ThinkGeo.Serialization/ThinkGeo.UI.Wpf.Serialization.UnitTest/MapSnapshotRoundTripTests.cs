@@ -13,8 +13,8 @@ namespace ThinkGeo.UI.Wpf.Serialization.UnitTest;
 /// <summary>
 /// End-to-end round-trip tests for <see cref="MapSerializer"/>. Each test:
 ///   1. builds a source MapView in a known state,
-///   2. serializes it to JSON via <see cref="MapSerializer.ToJson"/>,
-///   3. applies the JSON to a fresh MapView via <see cref="MapSerializer.ApplyJson"/>,
+///   2. serializes it to JSON via <see cref="MapSerializer.Serialize"/>,
+///   3. applies the JSON to a fresh MapView via <see cref="MapSerializer.Deserialize"/>,
 ///   4. asserts the two are structurally equivalent.
 /// </summary>
 public class MapSnapshotRoundTripTests

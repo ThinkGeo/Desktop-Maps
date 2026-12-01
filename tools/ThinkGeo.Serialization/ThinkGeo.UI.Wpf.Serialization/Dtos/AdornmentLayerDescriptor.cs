@@ -54,7 +54,7 @@ public sealed record ScaleTextAdornmentLayerDescriptor : AdornmentLayerDescripto
 {
     /// <summary><c>"Inch" | "Centimeter"</c>.</summary>
     public string ScreenUnit { get; init; } = "Inch";
-    /// <summary>Any <see cref="DistanceUnit"/> enum name.</summary>
+    /// <summary>Any <see cref="ThinkGeo.Core.DistanceUnit"/> enum name.</summary>
     public string WorldUnit { get; init; } = "Feet";
     public string FontFamily { get; init; } = "Arial";
     public float FontSize { get; init; } = 10f;
@@ -108,7 +108,7 @@ public sealed record MagneticDeclinationAdornmentLayerDescriptor : AdornmentLaye
 {
     public string? MagneticFieldPathFilename { get; init; }
     public double Elevation { get; init; }
-    /// <summary>Any <see cref="DistanceUnit"/> enum name.</summary>
+    /// <summary>Any <see cref="ThinkGeo.Core.DistanceUnit"/> enum name.</summary>
     public string ElevationUnit { get; init; } = "Meter";
     /// <summary>Must fall within the SDK's supported range (1900–2015).</summary>
     public DateTime SampleDateTime { get; init; } = new DateTime(2015, 1, 1, 0, 0, 0, DateTimeKind.Utc);

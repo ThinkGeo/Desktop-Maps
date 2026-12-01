@@ -1,14 +1,21 @@
-# ThinkGeo Snapshot Tool
+# ThinkGeo.Serialization
 
 JSON-based serialization for `ThinkGeo.UI.Wpf` and `ThinkGeo.UI.WinForms` `MapView` state. Captures overlays, layers, styles,
 features, projections, and adornments to a portable string that can be persisted and later
 re-applied to a fresh `MapView`.
 
+**`MapView.Basemap` is not captured.** The ThinkGeo 15 style-document basemap that the quick starts
+teach (`mapView.Basemap = new GpuBasemap(new MapStyle(...))`) is not part of the snapshot, and
+restoring a snapshot leaves it untouched — set it again in code. What round-trips is the classic
+overlay model: `MapView.Overlays`, `BackgroundOverlay`, `AdornmentOverlay`, plus `CenterPoint`,
+`CurrentScale`, `MapUnit`, `RotationAngle` and `ZoomScales`.
+
 Two scenarios motivated the tool:
 
-- **Replace the deprecated `[Serializable]` / `BinaryFormatter` workflow** that older ThinkGeo code
-  used for map-state persistence. `BinaryFormatter` is disabled in .NET 8+, and the ThinkGeo team
-  is removing `[Serializable]` attributes from their types over the 14.x → 15.x transition.
+- **Replace the `[Serializable]` / `BinaryFormatter` workflow** that older ThinkGeo code used for
+  map-state persistence. In .NET 8 `BinaryFormatter` is disabled by default except in WinForms and
+  WPF apps, and .NET 9 removed its implementation (it always throws), so `[Serializable]` on
+  ThinkGeo types is no longer a usable persistence path on modern .NET.
 - **Ship a map state** (server-side rendering, bug-repro kits, "save my workspace" UIs) without
   pulling in an opinionated domain model.
 
@@ -34,7 +41,8 @@ var json = MapSerializer.Serialize(mapView);
 File.WriteAllText("workspace.json", json);
 
 // Restore into a fresh MapView — overlays, adornments, layers, styles,
-// projection converters, extent, rotation, zoom scales all come back.
+// projection converters, extent, rotation, zoom scales all come back
+// (MapView.Basemap does not; set it again in code).
 var restored = new MapView();
 MapSerializer.Deserialize(restored, File.ReadAllText("workspace.json"));
 ```
@@ -99,6 +107,7 @@ updates).
 
 ### Not supported
 
+- `MapView.Basemap` (`GpuBasemap` / `MapStyle`) — see the note at the top.
 - `MapPrinterLayer` + print workflow.
 - `RasterStyle`.
 - Unusual CRS: only SRID-addressable coordinate systems and PROJ4 strings are captured; custom
@@ -140,8 +149,9 @@ dotnet test tools/ThinkGeo.Serialization/ThinkGeo.UI.Wpf.Serialization.HowDoITes
 dotnet test tools/ThinkGeo.Serialization/ThinkGeo.UI.WinForms.Serialization.HowDoITest
 ```
 
-The WPF HowDoI test targets `net10.0-windows` to match `samples/wpf/HowDoISample.Classic`; the
-other test projects target `net8.0-windows`. All need STA and only run on Windows.
+Both HowDoI test projects target `net10.0-windows` to match the galleries they load
+(`samples/wpf/HowDoISample.Classic` and `samples/winforms/HowDoISample`); the unit test projects
+target `net8.0-windows`. All need STA and only run on Windows.
 
 ## Porting to other ThinkGeo UI flavors
 
@@ -155,7 +165,7 @@ Concretely, as of ThinkGeo 15.1.0-beta041:
 | Type category | Lives in | Shareable? |
 |---|---|---|
 | All `AdornmentLayer` subtypes (Logo, ScaleBar, MagneticDeclination, …) | `ThinkGeo.Core` | ✅ types are shared |
-| All 15 concrete `Overlay` subtypes (Cloud, WMS, Bing, OSM, Google, Azure, Here, MapBox, WMTS, LayerOverlay, SimpleMarkerOverlay, PopupOverlay, Edit/Track/Extent Interactive) | `ThinkGeo.UI.Wpf` — and a **parallel set of same-named, different-type** classes in `ThinkGeo.UI.WinForms` | ❌ |
+| All 18 concrete `Overlay` subtypes the mapper handles (ThinkGeoVectorTile, ThinkGeoCloud Vector/Raster, OSM, WMS, WMTS, Bing, Google, Azure, Here, MapBox, Popup, Background, SimpleMarker, LayerOverlay, Edit/Track/Extent Interactive) | `ThinkGeo.UI.Wpf` — and a **parallel set of same-named, different-type** classes in `ThinkGeo.UI.WinForms` | ❌ |
 | `Marker`, `Popup`, `MapView`, `AdornmentOverlay` container | UI assembly | ❌ |
 
 The hard wall is the overlay dispatch. `OverlayMapper` is fundamentally a runtime type switch:
@@ -164,7 +174,7 @@ The hard wall is the overlay dispatch. `OverlayMapper` is fundamentally a runtim
 overlay switch {
     WmsOverlay wms => new WmsOverlayDescriptor { ServerUri = wms.Uri.ToString(), ... },
     ThinkGeoCloudVectorMapsOverlay cv => ...,
-    // 15 branches
+    // 18 branches
 }
 ```
 
@@ -178,7 +188,7 @@ Three ways to force sharing and why each is worse than duplication:
    harder to debug, slower.
 2. **Generic adapter interfaces** — each flavor still implements the adapter per overlay type, so
    the duplication just moves. Adds indirection without saving lines.
-3. **Source generator** — over-engineered for 15 types that change once per SDK major.
+3. **Source generator** — over-engineered for 18 types that change once per SDK major.
 
 ### What a port actually involves
 
@@ -193,7 +203,7 @@ Blazor) means creating a sibling package like it that contains:
 3. A `MapViewSnapshotExtensions.cs` that owns the in-place apply pattern: clear `Overlays`,
    mutate `BackgroundOverlay` and `AdornmentOverlay` in place (their instances belong to the
    `MapView`).
-4. A `MapSerializer.cs` facade — the WPF one is ~30 lines; copy and retype the MapView
+4. A `MapSerializer.cs` facade — the WPF one is ~80 lines; copy and retype the MapView
    parameter.
 5. An integration sweep against that flavor's HowDoI sample project (same fixed-point pattern —
    byte-compare JSON across a snapshot → restore → snapshot cycle).
