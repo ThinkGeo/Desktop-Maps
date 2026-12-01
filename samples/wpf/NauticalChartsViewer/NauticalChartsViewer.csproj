@@ -27,6 +27,7 @@
     <None Remove="Resource\Image\daywhiteback.png" />
     <None Remove="Resource\Image\dusk.png" />
     <None Remove="Resource\Image\graticule.png" />
+    <None Remove="Resource\Image\metaobjects.png" />
     <None Remove="Resource\Image\hybird.png" />
     <None Remove="Resource\Image\Hydrography.ico" />
     <None Remove="Resource\Image\identify.png" />
@@ -71,6 +72,7 @@
     <Resource Include="Resource\Image\daywhiteback.png" />
     <Resource Include="Resource\Image\dusk.png" />
     <Resource Include="Resource\Image\graticule.png" />
+    <Resource Include="Resource\Image\metaobjects.png" />
     <Resource Include="Resource\Image\hybird.png" />
     <Resource Include="Resource\Image\Hydrography.ico" />
     <Resource Include="Resource\Image\identify.png" />
