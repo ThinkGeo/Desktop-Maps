@@ -76,7 +76,7 @@
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.NOAAWeatherStations",
         "title": "NOAA Weather Stations",
-        "description": "This sample shows how to display NOAA weather stations current readings to your map.",
+        "description": "This sample shows how to display NOAA weather stations' current readings on your map.",
         "source": "Samples/MapOnlineData/NOAAWeatherStations"
       },
       {
@@ -87,14 +87,14 @@
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.OGCAPIFeatureSever",
-        "title": "OGC API Feature Sever",
-        "description": "This sample shows how to display a OGC API Feature layer.",
+        "title": "OGC API Feature Server",
+        "description": "This sample shows how to display an OGC API Feature layer.",
         "source": "Samples/MapOnlineData/OGCAPIFeatureSever"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.OpenStreetMap",
         "title": "Open Street Map",
-        "description": "This sample shows how to display a Open Street Maps layer.",
+        "description": "This sample shows how to display an OpenStreetMap layer.",
         "source": "Samples/MapOnlineData/OpenStreetMap"
       },
       {
@@ -159,13 +159,13 @@
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayCommonRasterFile",
         "title": "Display Common Raster File",
-        "description": "This sample shows how to display common images types such as PNG, JPEG, Bitmap etc.",
+        "description": "This sample shows how to display common image types such as PNG, JPEG, Bitmap etc.",
         "source": "Samples/MapOfflineData/Raster/DisplayCommonRasterFile"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayESRIGridFile",
-        "title": "Display a ESRI Grid File",
-        "description": "This sample shows how to display a ESRI grid layer.",
+        "title": "Display an ESRI Grid File",
+        "description": "This sample shows how to display an ESRI grid layer.",
         "source": "Samples/MapOfflineData/Raster/DisplayESRIGridFile"
       },
       {
@@ -189,7 +189,7 @@
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayMrSidFile",
         "title": "Display a MrSid File",
-        "description": "This sample shows how to display a MrSids layer.",
+        "description": "This sample shows how to display a MrSID layer.",
         "source": "Samples/MapOfflineData/Raster/DisplayMrSidFile"
       },
       {
@@ -242,7 +242,7 @@
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayShapefileFile",
-        "title": "Display a Shapefile File",
+        "title": "Display a Shapefile",
         "description": "This sample shows how to display a shapefile layer.",
         "source": "Samples/MapOfflineData/Vector/DisplayShapefileFile"
       },
@@ -301,7 +301,7 @@
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.RasterXYZServer",
-        "title": "Display Raster from XYZ Server",
+        "title": "Raster Map from XYZ Server",
         "description": "This sample shows how to display the tiles from a raster XYZ server. This demo server has 20 zoom levels (zoom 0~19)",
         "source": "Samples/MapOnlineData/RasterXYZServer"
       },
@@ -378,7 +378,7 @@
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.ScaleLine",
         "title": "Scale Line",
-        "description": "Learn to render a ScaleLine on the map in a variety of different of styles.",
+        "description": "Learn to render a ScaleLine on the map in a variety of different styles.",
         "source": "Samples/MapTools/ScaleLine"
       }
     ]
@@ -808,7 +808,7 @@
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.PerfTestRefreshShapes",
         "title": "Perf Test: Refresh shapes",
-        "description": "Learn how to use overlays to display dynamically refreshing data. This sample will shows how to refresh 20,000 polygons every seconds.",
+        "description": "Learn how to use overlays to display dynamically refreshing data. This sample shows how to refresh 20,000 polygons every second.",
         "source": "Samples/Miscellaneous/PerfTestRefreshShapes"
       },
       {

@@ -96,7 +96,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.displayScaleLine.Name = "displayScaleLine";
             this.displayScaleLine.Size = new System.Drawing.Size(134, 21);
             this.displayScaleLine.TabIndex = 1;
-            this.displayScaleLine.Text = "Display ScaleBar";
+            this.displayScaleLine.Text = "Display ScaleLine";
             this.displayScaleLine.UseVisualStyleBackColor = true;
             this.displayScaleLine.Checked = true;
             this.displayScaleLine.CheckedChanged += new System.EventHandler(this.DisplayScaleLine_CheckedChanged);
@@ -110,7 +110,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(141, 20);
             this.label1.TabIndex = 0;
-            this.label1.Text = "ScaleBar Controls:";
+            this.label1.Text = "ScaleLine Controls:";
             // 
             // ScaleLine
             // 

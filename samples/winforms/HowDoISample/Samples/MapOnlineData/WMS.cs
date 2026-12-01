@@ -16,8 +16,8 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private WmsAsyncLayer wms;
         private ThinkGeoRasterMapsAsyncLayer _thinkGeoRasterMapsAsyncLayer;
-        private PointShape australiaCenterPoint = new PointShape(15253160, 4318830);
-        private double australiaCurrentScale = 9266220;
+        private PointShape japanCenterPoint = new PointShape(15253160, 4318830);
+        private double japanCurrentScale = 9266220;
 
         private async void Form_Load(object sender, EventArgs e)
         {
@@ -46,9 +46,9 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             wms.Crs = "EPSG:3857";  // Coordinate system, typically EPSG:3857 for WMS with Spherical Mercator
             //wms.Transparency = 100;
 
-            // Extent of Australia 
-            mapView.CenterPoint = australiaCenterPoint;
-            mapView.CurrentScale = australiaCurrentScale;
+            // Extent of Japan
+            mapView.CenterPoint = japanCenterPoint;
+            mapView.CurrentScale = japanCurrentScale;
 
             var layerOverlay2 = new LayerOverlay();
             layerOverlay2.Opacity = 0.5;
@@ -78,16 +78,16 @@ namespace ThinkGeo.UI.WinForms.HowDoI
                     case "3857":
                         wms.ProjectionConverter = null;
                         _thinkGeoRasterMapsAsyncLayer.ProjectionConverter = null;
-                        mapView.CenterPoint = australiaCenterPoint;
-                        mapView.CurrentScale = australiaCurrentScale;
+                        mapView.CenterPoint = japanCenterPoint;
+                        mapView.CurrentScale = japanCurrentScale;
                         break;
 
-                    case "3112":
-                        wms.ProjectionConverter = new GdalProjectionConverter(3857, 6669);
-                        _thinkGeoRasterMapsAsyncLayer.ProjectionConverter = new GdalProjectionConverter(3857, 6669);
-                        var projectedCenter = ProjectionConverter.Convert(3857, 6669, australiaCenterPoint);
+                    case "6675":
+                        wms.ProjectionConverter = new GdalProjectionConverter(3857, 6675);
+                        _thinkGeoRasterMapsAsyncLayer.ProjectionConverter = new GdalProjectionConverter(3857, 6675);
+                        var projectedCenter = ProjectionConverter.Convert(3857, 6675, japanCenterPoint);
                         mapView.CenterPoint = projectedCenter;
-                        mapView.CurrentScale = australiaCurrentScale;
+                        mapView.CurrentScale = japanCurrentScale;
                         break;
 
                     default:
@@ -180,10 +180,10 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             radioButton2.ForeColor = System.Drawing.Color.White;
             radioButton2.Location = new System.Drawing.Point(20, 85);
             radioButton2.Name = "radioButton2";
-            radioButton2.Tag = "3112";
+            radioButton2.Tag = "6675";
             radioButton2.Size = new System.Drawing.Size(196, 24);
             radioButton2.TabIndex = 2;
-            radioButton2.Text = "EPSG 3112";
+            radioButton2.Text = "EPSG 6675";
             radioButton2.UseVisualStyleBackColor = true;
             radioButton2.CheckedChanged += new EventHandler(Projection_CheckedChanged);
             // 

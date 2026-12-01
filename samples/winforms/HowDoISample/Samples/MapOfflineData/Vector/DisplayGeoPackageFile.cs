@@ -34,7 +34,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             projectionConverter.Open();
 
             // Create the gdalFeatureLayers
-            var gdalFeatureLayer = new GdalFeatureLayer(@"../../../Data/GeoPackage/mora_surficial_geology.gpkg");
+            var gdalFeatureLayer = new GdalFeatureLayer(@"./Data/GeoPackage/mora_surficial_geology.gpkg");
             gdalFeatureLayer.FeatureSource.ProjectionConverter = projectionConverter;
             gdalFeatureLayer.ZoomLevelSet.ZoomLevel01.DefaultPointStyle = PointStyle.CreateSimplePointStyle(PointSymbolType.Circle, GeoColors.LightRed, 4);
             gdalFeatureLayer.ZoomLevelSet.ZoomLevel01.DefaultLineStyle = LineStyle.CreateSimpleLineStyle(GeoColor.FromArgb(128, GeoColors.LightSteelBlue), 2F, GeoColors.Black, 2F, false);

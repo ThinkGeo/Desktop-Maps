@@ -123,7 +123,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
                         colors = await GetTetradColors(numberOfColors);
                         break;
                     case "Triad":
-                        // Get a family of colors based on a harmonious tried of hues
+                        // Get a family of colors based on a harmonious triad of hues
                         colors = await GetTriadColors(numberOfColors);
                         break;
                 }
@@ -422,7 +422,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         }
 
         /// <summary>
-        /// Get a family of colors based on a harmonious tried of hues
+        /// Get a family of colors based on a harmonious triad of hues
         /// </summary>
         private async Task<Collection<GeoColor>> GetTriadColors(int numberOfColors)
         {
@@ -553,7 +553,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
                         txtColorCategoryDescription.Text = "Get a family of colors\r\nbased on a harmonious tetrad of hues";
                         break;
                     case "Triad":
-                        txtColorCategoryDescription.Text = "Get a family of colors\r\nbased on a harmonious tried of hues";
+                        txtColorCategoryDescription.Text = "Get a family of colors\r\nbased on a harmonious triad of hues";
                         break;
                 }
             }

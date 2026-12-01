@@ -136,38 +136,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             return dynamicIsoLineLayer;
         }
 
-        #region Create Sample Data
-        // ========================================================
-        // Code for creating the grid file from a point shapefile
-        // ========================================================
-        //var mos = new ShapeFileFeatureSource(@"./Data/Frisco_Mosquitos.shp");
-        //mos.ProjectionConverter = new ProjectionConverter(2276, 3857);
-        //mos.Open();
-        //var features = mos.GetAllFeatures(ReturningColumnsType.AllColumns);
-
-        //Dictionary<PointShape, double> points = new Dictionary<PointShape, double>();
-
-        //StringBuilder builder = new StringBuilder();
-
-        //foreach (var feature in features)
-        //{
-        //    if (feature.ColumnValues["DateCollec"] == "20190806")
-        //    {
-        //        int male = 0;
-        //        int female = 0;
-
-        //        if (feature.ColumnValues["Male"] != "")
-        //            male = int.Parse(feature.ColumnValues["Male"]);
-
-        //        if (feature.ColumnValues["Female"] != "")
-        //            female = int.Parse(feature.ColumnValues["Female"]);
-
-        //        builder.AppendLine($"{feature.GetBoundingBox().GetCenterPoint().X},{feature.GetBoundingBox().GetCenterPoint().Y},{male + female}");
-        //    }
-        //}
-        //File.WriteAllText(@"./Data/Frisco_Mosquitos.csv", builder.ToString());
-        #endregion
-
         #region Component Designer generated code
 
         private MapView mapView;

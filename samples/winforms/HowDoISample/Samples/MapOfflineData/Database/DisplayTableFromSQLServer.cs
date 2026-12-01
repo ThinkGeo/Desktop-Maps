@@ -50,45 +50,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             await mapView.RefreshAsync();
         }
 
-        #region Create sample data
-
-        // ========================================================
-        // Code for creating the sample data in SQL Server
-        // ========================================================
-
-        //Collection<FeatureSourceColumn> columns = new Collection<FeatureSourceColumn>();
-        //columns.Add(new FeatureSourceColumn("comment", "varchar", 255));
-
-        //SqlServerFeatureSource.CreateTable("Server={server};Database={db};User Id={username};Password={password};", "frisco_coyote_sightings", MsSqlSpatialDataType.Geometry, columns);
-
-        //SqlServerFeatureSource target = new SqlServerFeatureSource("Server={server};Database={db};User Id={username};Password={password};", "frisco_coyote_sightings", "id");
-        //target.Open();
-
-        //ShapeFileFeatureSource source = new ShapeFileFeatureSource(@"./Data/Frisco_Coyote_Sightings.shp");
-        //source.Open();
-
-        //var sourceFeatures = source.GetAllFeatures(ReturningColumnsType.AllColumns);
-
-        //target.BeginTransaction();
-
-        //foreach (var feature in sourceFeatures)
-        //{
-        //    var dict = new Dictionary<string, string>();
-        //    dict.Add("comment", feature.ColumnValues["Comments"].ToString().Replace('"', ' ').Replace("'", ""));
-
-        //    var newFeature = new Feature(feature.GetWellKnownBinary(), feature.ColumnValues["OBJECTID"], dict);
-
-        //    target.AddFeature(newFeature);
-        //}
-
-        //var results = target.CommitTransaction();
-        //target.Close();
-
-        //target.Open();
-        //var features = target.GetAllFeatures(ReturningColumnsType.AllColumns);
-        //target.Close();        
-        #endregion
-
         #region Component Designer generated code
 
         private MapView mapView;

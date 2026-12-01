@@ -98,14 +98,20 @@
   <ItemGroup>
     <Resource Include="Resources\AQUA.png" />
     <Resource Include="Resources\AQUABLANK.png" />
-    <Resource Include="Resources\coyote_paw.png" />
-    <Resource Include="Resources\drugs_icon.png" />
+    <Content Include="Resources\coyote_paw.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\drugs_icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Resource Include="Resources\East.gif" />
     <Resource Include="Resources\empire_state_building.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Resources\generic-logo.png" />
-    <Resource Include="Resources\hotel_icon.png" />
+    <Content Include="Resources\hotel_icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Resources\icon_globe_black.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -120,11 +126,15 @@
     <Resource Include="Resources\North.gif" />
     <Resource Include="Resources\South.gif" />
     <Resource Include="Resources\ThinkGeoLogo.png" />
-    <Resource Include="Resources\vandalism_icon.png" />
+    <Content Include="Resources\vandalism_icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Resource Include="Resources\vehicle_location.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Resources\weapon_icon.png" />
+    <Content Include="Resources\weapon_icon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Resource Include="Resources\West.gif" />
     <Resource Include="Resources\ZoomIn.png" />
     <Resource Include="Resources\ZoomOut.png" />
@@ -170,12 +180,6 @@
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Update="Samples\MapProjection\ProjectTheWorld.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Update="Samples\MapTools\Compass.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Update="Samples\MapTools\MagneticNorth.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Update="Samples\Miscellaneous\CustomBackground.cs">

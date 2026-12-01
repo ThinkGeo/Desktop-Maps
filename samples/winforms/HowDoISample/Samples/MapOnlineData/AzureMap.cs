@@ -21,9 +21,9 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         }
 
 
-        private void TxtApplicationID_TextChanged(object sender, EventArgs e)
+        private void TxtApiKey_TextChanged(object sender, EventArgs e)
         {
-            btnActivate.Enabled = txtApplicationID.Text.Length > 0;
+            btnActivate.Enabled = txtApiKey.Text.Length > 0;
         }
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
@@ -33,7 +33,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async void btnActivate_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txtApplicationID.Text) || mapView.Overlays.Contains("Azure Map")) return;
+            if (string.IsNullOrEmpty(txtApiKey.Text) || mapView.Overlays.Contains("Azure Map")) return;
             btnActivate.Enabled = false;
 
             // Create the layer overlay with some additional settings and add to the map.
@@ -45,7 +45,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             mapView.Overlays.Add("Azure Map", layerOverlay);
 
             // Create the bing map layer and add it to the map.
-            var azureMapsLayer = new AzureMapsRasterAsyncLayer(txtApplicationID.Text, AzureMapsRasterTileSet.Imagery)
+            var azureMapsLayer = new AzureMapsRasterAsyncLayer(txtApiKey.Text, AzureMapsRasterTileSet.Imagery)
             {
                 TileCache = new FileRasterTileCache(@".\cache", "azureMapsImagery")
             };
@@ -59,7 +59,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         private Panel panel1;
         private LinkLabel linkLabel1;
         private Button btnActivate;
-        private TextBox txtApplicationID;
+        private TextBox txtApiKey;
         private Label label3;
         private Label label1;
 
@@ -71,7 +71,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             panel1 = new Panel();
             linkLabel1 = new LinkLabel();
             btnActivate = new Button();
-            txtApplicationID = new TextBox();
+            txtApiKey = new TextBox();
             label3 = new Label();
             label1 = new Label();
             panel1.SuspendLayout();
@@ -101,7 +101,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             panel1.BackColor = System.Drawing.Color.Gray;
             panel1.Controls.Add(linkLabel1);
             panel1.Controls.Add(btnActivate);
-            panel1.Controls.Add(txtApplicationID);
+            panel1.Controls.Add(txtApiKey);
             panel1.Controls.Add(label3);
             panel1.Controls.Add(label1);
             panel1.Location = new System.Drawing.Point(983, 10);
@@ -135,14 +135,14 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             btnActivate.UseVisualStyleBackColor = true;
             btnActivate.Click += new EventHandler(btnActivate_Click);
             // 
-            // txtApplicationID
+            // txtApiKey
             // 
-            txtApplicationID.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            txtApplicationID.Location = new System.Drawing.Point(3, 110);
-            txtApplicationID.Name = "txtApplicationID";
-            txtApplicationID.Size = new System.Drawing.Size(297, 27);
-            txtApplicationID.TextChanged += TxtApplicationID_TextChanged;
-            txtApplicationID.TabIndex = 3;
+            txtApiKey.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            txtApiKey.Location = new System.Drawing.Point(3, 110);
+            txtApiKey.Name = "txtApiKey";
+            txtApiKey.Size = new System.Drawing.Size(297, 27);
+            txtApiKey.TextChanged += TxtApiKey_TextChanged;
+            txtApiKey.TabIndex = 3;
             // 
             // label3
             // 
@@ -153,7 +153,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             label3.Name = "label3";
             label3.Size = new System.Drawing.Size(113, 20);
             label3.TabIndex = 2;
-            label3.Text = "Application ID";
+            label3.Text = "API Key";
             // 
             // label1
             // 

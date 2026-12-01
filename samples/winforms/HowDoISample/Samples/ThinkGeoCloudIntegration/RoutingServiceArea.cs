@@ -252,7 +252,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(256, 40);
             this.label2.TabIndex = 1;
-            this.label2.Text = "Click On Map To Caculate A new\r\nService Area";
+            this.label2.Text = "Click On Map To Calculate A new\r\nService Area";
             // 
             // label1
             // 

@@ -21,7 +21,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             var thinkGeoVectorTileOverlay = new ThinkGeoVectorTileOverlay(SampleKeys.ApiKey);
             mapView.Overlays.Add(thinkGeoVectorTileOverlay);
 
-            var worldCapitalsLayer = new ShapeFileFeatureLayer(@"..\..\..\Data\Shapefile\WorldCapitals.shp")
+            var worldCapitalsLayer = new ShapeFileFeatureLayer(@"./Data/Shapefile/WorldCapitals.shp")
             {
                 FeatureSource =
                     {
@@ -120,7 +120,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(220, 20);
             this.label2.TabIndex = 2;
-            this.label2.Text = "Capitol Population Point Style:";
+            this.label2.Text = "Capital Population Point Style:";
             // 
             // TimeBasedPointStyle
             // 
@@ -189,7 +189,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
     }
 
-    // This style draws points on the capitols with their color based on the current time and if
+    // This style draws points on the capitals with their color based on the current time and if
     // we think it's daylight there or not.
     class TimeBasedPointStyle : ThinkGeo.Core.Style
     {
@@ -283,7 +283,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         }
     }
 
-    // This style draws a point sized with the population of the capitol.  It uses the DrawCore of the style
+    // This style draws a point sized with the population of the capital.  It uses the DrawCore of the style
     // to draw directly on the canvas.  It can also leverage other styles to draw on the canvas as well.
     class SizedPointStyle : Style
     {

@@ -22,7 +22,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             mapView.Overlays.Add(thinkGeoVectorTileOverlay);
 
             // Load the grid file; the data is in srid 2276 and our background is srid 3857 (spherical mercator).
-            var gridSource = new AscGridSource(@"..\..\..\data\GridFile\Mosquitos.grd", new Projection(2276));
+            var gridSource = new AscGridSource(@"./Data/GridFile/Mosquitos.grd", new Projection(2276));
 
             // Create an overlay that draws the grid in srid 3857 and add it to the map.
             var gridOverlay = new GridOverlay(gridSource, GridStyle(), new Projection(3857))
@@ -60,35 +60,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
                 new ColorStop(72, GeoColor.FromArgb(255, 255, 0, 0)),
             },
         };
-
-        #region Create Sample Data
-
-        //var mos = new ShapeFileFeatureSource(@"./Data/Frisco_Mosquitos.shp");
-        //mos.Open();
-        //var features = mos.GetAllFeatures(ReturningColumnsType.AllColumns);
-
-        //Dictionary<PointShape, double> points = new Dictionary<PointShape, double>();
-
-        //foreach (var feature in features)
-        //{
-        //    if (feature.ColumnValues["DateCollec"] == "20190806")
-        //    {
-        //        int male = 0;
-        //        int female = 0;
-
-        //        if (feature.ColumnValues["Male"] != "")
-        //            male = int.Parse(feature.ColumnValues["Male"]);
-
-        //        if (feature.ColumnValues["Female"] != "")
-        //            female = int.Parse(feature.ColumnValues["Female"]);
-
-        //        points.Add((PointShape)feature.GetShape(), male + female);
-        //    }
-        //}
-        //FileStream stream = new FileStream(@"C:\temp\Mosquitos.grd", FileMode.Create, FileAccess.ReadWrite);
-        //GridFeatureSource.GenerateGrid(new GridDefinition(RectangleShape.ScaleUp(mos.GetBoundingBox(),30).GetBoundingBox(), 300, -999, points), new InverseDistanceWeightedGridInterpolationModel(), stream);
-        //stream.Close();
-        #endregion
 
         #region Component Designer generated code
 

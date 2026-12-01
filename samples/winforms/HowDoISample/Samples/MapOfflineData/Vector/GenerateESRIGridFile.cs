@@ -56,7 +56,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             classBreakStyle.ClassBreaks.Add(new ClassBreak(7.54, new PointStyle(PointSymbolType.Circle, symbolSize, new GeoSolidBrush(GeoColor.FromArgb(alpha, 0, 255, 0)))));
 
             //load the point shapefile containing ph values in different points of a field.
-            var samplesLayer = new ShapeFileFeatureLayer(@"../../../Data/Shapefile/sample_ph_2.shp");
+            var samplesLayer = new ShapeFileFeatureLayer(@"./Data/Shapefile/sample_ph_2.shp");
             samplesLayer.ZoomLevelSet.ZoomLevel01.CustomStyles.Add(classBreakStyle);
             samplesLayer.ZoomLevelSet.ZoomLevel01.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
 
@@ -81,7 +81,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         private async void generateGridFile_Click(object sender, EventArgs e)
         {
             // call the functions to generate the grid file and render it.
-            const string filename = @"../../../Data/GridFile/generated.grd";
+            const string filename = @"./Data/GridFile/generated.grd";
             GenerateGrid(filename);
             await LoadGridAsync(filename);
         }
@@ -89,7 +89,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         private static void GenerateGrid(string filename)
         {
             //Point based shapefile used to create the GRID (sample points of pH level of a field)
-            var pointLayer = new ShapeFileFeatureLayer(@"../../../Data/Shapefile/sample_ph_2.shp");
+            var pointLayer = new ShapeFileFeatureLayer(@"./Data/Shapefile/sample_ph_2.shp");
 
             //Sets the extent of the grid based on the extent of the sample points shapefile and slightly larger.
             pointLayer.Open();

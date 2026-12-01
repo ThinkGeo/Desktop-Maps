@@ -64,7 +64,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             var unclusteredPointStyle = PointStyle.CreateSimplePointStyle(PointSymbolType.Circle, GeoColors.Orange, 10);
 
             // Setup the clustered point style (paw icon).
-            var clusteredPointStyle = new PointStyle(new GeoImage(@"../../../Resources/coyote_paw.png"))
+            var clusteredPointStyle = new PointStyle(new GeoImage(@"./Resources/coyote_paw.png"))
             {
                 ImageScale = .25,
                 Mask = new AreaStyle(GeoPens.Black, GeoBrushes.White),

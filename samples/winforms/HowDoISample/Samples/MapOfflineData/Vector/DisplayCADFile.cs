@@ -33,7 +33,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             mapView.Overlays.Add("CAD overlay", cadOverlay);
 
             // Create the new cad layer
-            _cadLayer = new CadFeatureLayer(@"../../../Data/CAD/Zipcodes.DWG");
+            _cadLayer = new CadFeatureLayer(@"./Data/CAD/Zipcodes.DWG");
 
             // Create a new ProjectionConverter to convert between Lambert Conformal Conic and Spherical Mercator (3857)
             var projectionConverter = new ProjectionConverter(103376, 3857);
@@ -136,7 +136,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             radioButton1.Size = new System.Drawing.Size(161, 24);
             radioButton1.TabIndex = 1;
             radioButton1.TabStop = true;
-            radioButton1.Text = "DWG-Embeded Styling";
+            radioButton1.Text = "DWG-Embedded Styling";
             radioButton1.UseVisualStyleBackColor = true;
             radioButton1.CheckedChanged += new EventHandler(rbEmbeddedStyling_CheckedChanged);// 
             // 

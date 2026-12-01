@@ -140,7 +140,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(210, 25);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Buffer Shape Contorls:";
+            this.label1.Text = "Buffer Shape Controls:";
             // 
             // lblbufferDistance
             // 
