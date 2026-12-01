@@ -7,9 +7,9 @@ using ThinkGeo.Core;
 
 namespace ThinkGeo.UI.WinForms.HowDoI
 {
-    public class DisplayISOLine : UserControl
+    public class DisplayIsoLine : UserControl
     {
-        public DisplayISOLine()
+        public DisplayIsoLine()
         {
             InitializeComponent();
         }
@@ -162,10 +162,10 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.mapView.Size = new System.Drawing.Size(1193, 618);
             this.mapView.TabIndex = 0;
             // 
-            // DisplayISOLine
+            // DisplayIsoLine
             // 
             this.Controls.Add(this.mapView);
-            this.Name = "DisplayISOLine";
+            this.Name = "DisplayIsoLine";
             this.Size = new System.Drawing.Size(1193, 618);
             this.Load += new System.EventHandler(this.Form_Load);
             this.ResumeLayout(false);

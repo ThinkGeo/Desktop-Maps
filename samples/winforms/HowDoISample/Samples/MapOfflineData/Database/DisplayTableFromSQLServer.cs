@@ -4,9 +4,9 @@ using ThinkGeo.Core;
 
 namespace ThinkGeo.UI.WinForms.HowDoI
 {
-    public class DisplayTableFromSQLServer : UserControl
+    public class DisplayTableFromSqlServer : UserControl
     {
-        public DisplayTableFromSQLServer()
+        public DisplayTableFromSqlServer()
         {
             InitializeComponent();
         }
@@ -76,10 +76,10 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.mapView.Size = new System.Drawing.Size(1108, 644);
             this.mapView.TabIndex = 0;
             // 
-            // DisplayTableFromSQLServer
+            // DisplayTableFromSqlServer
             // 
             this.Controls.Add(this.mapView);
-            this.Name = "DisplayTableFromSQLServer";
+            this.Name = "DisplayTableFromSqlServer";
             this.Size = new System.Drawing.Size(1108, 644);
             this.Load += new System.EventHandler(this.Form_Load);
             this.ResumeLayout(false);

@@ -4,9 +4,9 @@ using ThinkGeo.Core;
 
 namespace ThinkGeo.UI.WinForms.HowDoI
 {
-    public class DisplayJPEG2000File : UserControl
+    public class DisplayJpeg2000File : UserControl
     {
-        public DisplayJPEG2000File()
+        public DisplayJpeg2000File()
         {
             InitializeComponent();
         }
@@ -62,10 +62,10 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.mapView.Size = new System.Drawing.Size(958, 552);
             this.mapView.TabIndex = 0;
             // 
-            // DisplayJPEG2000File
+            // DisplayJpeg2000File
             // 
             this.Controls.Add(this.mapView);
-            this.Name = "DisplayJPEG2000File";
+            this.Name = "DisplayJpeg2000File";
             this.Size = new System.Drawing.Size(958, 552);
             this.Load += new System.EventHandler(this.Form_Load);
             this.ResumeLayout(false);

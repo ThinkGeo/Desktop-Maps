@@ -12,13 +12,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI
     /// <summary>
     /// Interpolate soil pH sample points into an ESRI ASCII grid file and show the grid.
     /// </summary>
-    public partial class GenerateESRIGridFile : IDisposable
+    public partial class GenerateEsriGridFile : IDisposable
     {
         private bool _initialized;
         private LayerOverlay _pointsOverlay;
         private GridOverlay _gridOverlay;
 
-        public GenerateESRIGridFile()
+        public GenerateEsriGridFile()
         {
             InitializeComponent();
         }

@@ -5,9 +5,9 @@ using ThinkGeo.Core.Styling;
 
 namespace ThinkGeo.UI.WinForms.HowDoI
 {
-    public class DisplayESRIGridFile : UserControl
+    public class DisplayEsriGridFile : UserControl
     {
-        public DisplayESRIGridFile()
+        public DisplayEsriGridFile()
         {
             InitializeComponent();
         }
@@ -87,10 +87,10 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.mapView.Size = new System.Drawing.Size(1047, 568);
             this.mapView.TabIndex = 0;
             // 
-            // DisplayESRIGridFile
+            // DisplayEsriGridFile
             // 
             this.Controls.Add(this.mapView);
-            this.Name = "DisplayESRIGridFile";
+            this.Name = "DisplayEsriGridFile";
             this.Size = new System.Drawing.Size(1047, 568);
             this.Load += new System.EventHandler(this.Form_Load);
             this.ResumeLayout(false);

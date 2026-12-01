@@ -14,13 +14,13 @@ namespace ThinkGeo.UI.WinForms.HowDoI
     /// Clicking the Generate button will build a .grd file using an Inverse Distance Weighted (IDW) interpolation model and then displays the grid.
     /// Although this sample is a soil map, this same technique can be used to translate any other point-based data to a grid
     /// </summary>
-    public partial class GenerateESRIGridFile : UserControl
+    public partial class GenerateEsriGridFile : UserControl
     {
         private const string SamplePointsOverlayName = "SamplePointsOverlay";
         private const string GeneratedGridOverlayName = "GeneratedGridOverlay";
         private GridOverlay generatedGridOverlay;
 
-        public GenerateESRIGridFile()
+        public GenerateEsriGridFile()
         {
             InitializeComponent();
         }
@@ -236,11 +236,11 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             label1.TabIndex = 0;
             label1.Text = "Generate Grid File:";
             // 
-            // GenerateESRIGridFile
+            // GenerateEsriGridFile
             // 
             Controls.Add(panel1);
             Controls.Add(mapView);
-            Name = "GenerateESRIGridFile";
+            Name = "GenerateEsriGridFile";
             Size = new System.Drawing.Size(1194, 560);
             Load += new EventHandler(Form_Load);
             panel1.ResumeLayout(false);

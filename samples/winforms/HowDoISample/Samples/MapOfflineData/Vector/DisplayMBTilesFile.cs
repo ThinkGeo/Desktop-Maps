@@ -9,12 +9,12 @@ namespace ThinkGeo.UI.WinForms.HowDoI
     /// <summary>
     /// Show the Standard MBTiles File (v1.3)
     /// </summary>
-    public partial class DisplayMBTilesFile : UserControl
+    public partial class DisplayMbTilesFile : UserControl
     {
         private bool _initialized;
         private VectorMbTilesAsyncLayer _mvtLayer;
 
-        public DisplayMBTilesFile()
+        public DisplayMbTilesFile()
         {
             InitializeComponent();
         }
@@ -270,11 +270,11 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             withStyleJsonRadioButton.CheckedChanged += SwitchStyleJson_OnCheckedChanged;
             withStyleJsonRadioButton.TabIndex = 7;
             // 
-            // DisplayMBTilesFile
+            // DisplayMbTilesFile
             // 
             Controls.Add(consolePanel);
             Controls.Add(mapView);
-            Name = "DisplayMBTilesFile";
+            Name = "DisplayMbTilesFile";
             Size = new System.Drawing.Size(1250, 611);
             Load += new EventHandler(Form_Load);
             consolePanel.ResumeLayout(false);

@@ -9,14 +9,14 @@ namespace ThinkGeo.UI.WinForms.HowDoI
     /// <summary>
     /// Learn how to display a WMTS Layer on the map
     /// </summary>
-    public partial class WMTSAsXYZLayer : UserControl
+    public partial class WmtsAsXyzLayer : UserControl
     {
         public ObservableCollection<string> LogMessages { get; } = new ObservableCollection<string>();
         private WmtsAsyncLayer wmtsAsyncLayer;
         private int _logIndex = 0;
         private bool _initialized;
 
-        public WMTSAsXYZLayer()
+        public WmtsAsXyzLayer()
         {
             InitializeComponent();
         }
@@ -326,11 +326,11 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             logMessagesListBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             logMessagesListBox.TabIndex = 7;
             // 
-            // WMTSAsXYZLayer
+            // WmtsAsXyzLayer
             // 
             Controls.Add(mapView);
             Controls.Add(consolePanel);
-            Name = "WMTSAsXYZLayer";
+            Name = "WmtsAsXyzLayer";
             Size = new Size(1255, 634);
             Load += Form_Load;
             consolePanel.ResumeLayout(false);

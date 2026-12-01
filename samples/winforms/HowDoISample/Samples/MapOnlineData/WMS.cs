@@ -5,11 +5,11 @@ using ThinkGeo.Core;
 
 namespace ThinkGeo.UI.WinForms.HowDoI
 {
-    public class WMS : UserControl
+    public class Wms : UserControl
     {
         private bool _initialized;
 
-        public WMS()
+        public Wms()
         {
             InitializeComponent();
         }
@@ -197,11 +197,11 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             label1.TabIndex = 0;
             label1.Text = "Projection";
             // 
-            // WMS
+            // Wms
             // 
             Controls.Add(panel1);
             Controls.Add(mapView);
-            Name = "WMS";
+            Name = "Wms";
             Size = new System.Drawing.Size(1250, 611);
             Load += new EventHandler(Form_Load);
             panel1.ResumeLayout(false);

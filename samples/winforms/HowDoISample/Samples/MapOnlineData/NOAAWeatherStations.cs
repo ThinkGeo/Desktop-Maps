@@ -4,10 +4,10 @@ using ThinkGeo.Core;
 
 namespace ThinkGeo.UI.WinForms.HowDoI
 {
-    public class NOAAWeatherStations : UserControl
+    public class NoaaWeatherStations : UserControl
     {
         public delegate void InvokeDelegate();
-        public NOAAWeatherStations()
+        public NoaaWeatherStations()
         {
             InitializeComponent();
         }
@@ -77,10 +77,10 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             mapView.Size = new System.Drawing.Size(1202, 611);
             mapView.TabIndex = 0;
             // 
-            // NOAAWeatherStations
+            // NoaaWeatherStations
             // 
             Controls.Add(mapView);
-            Name = "NOAAWeatherStations";
+            Name = "NoaaWeatherStations";
             Size = new System.Drawing.Size(1202, 611);
             Load += new EventHandler(Form_Load);
             ResumeLayout(false);

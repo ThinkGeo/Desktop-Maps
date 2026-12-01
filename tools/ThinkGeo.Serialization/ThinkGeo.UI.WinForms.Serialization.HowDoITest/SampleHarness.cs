@@ -76,7 +76,7 @@ internal static class SampleHarness
             // the message loop until the sample's Form_Load runs the user's setup code.
             // Any exception here comes from the SAMPLE'S own code — e.g. layer.GetBoundingBox
             // before Open, SQLite failing to open its data file at a relative path, or disposal
-            // side-effects from the sample's component model (observed on DisplayRasterMBTilesFile
+            // side-effects from the sample's component model (observed on DisplayRasterMbTilesFile
             // where Controls.Add triggers a Dispose cascade through MapViewBase). Treat as
             // environmental/skip, not as a snapshot regression.
             try
@@ -152,8 +152,8 @@ internal static class SampleHarness
         }
         finally
         {
-            // Teardown NREs from MapViewBase disposal (observed on DisplayRasterMBTilesFile,
-            // RasterXYZServer) originate inside the SDK's own Dispose path, not ours. Swallow —
+            // Teardown NREs from MapViewBase disposal (observed on DisplayRasterMbTilesFile,
+            // RasterXyzServer) originate inside the SDK's own Dispose path, not ours. Swallow —
             // the fixed-point result is already captured by this point.
             try { TryFindMapView(sample)?.Dispose(); } catch { }
             try { ctx.Pump(TimeSpan.FromMilliseconds(500)); } catch { }

@@ -8,9 +8,9 @@ namespace ThinkGeo.UI.WinForms.HowDoI
     /// <summary>
     /// Learn how to display a WMTS Layer on the map
     /// </summary>
-    public partial class WMTS : UserControl
+    public partial class Wmts : UserControl
     {
-        public WMTS()
+        public Wmts()
         {
             InitializeComponent();
         }
@@ -130,11 +130,11 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             checkBox1.Text = "Show Debug Info";
             checkBox1.CheckedChanged += DisplayTileIdCheckBox_Checked;
             // 
-            // WMTS
+            // Wmts
             // 
             Controls.Add(panel1);
             Controls.Add(mapView);
-            Name = "WMTS";
+            Name = "Wmts";
             Size = new System.Drawing.Size(1250, 611);
             Load += new EventHandler(Form_Load);
             panel1.ResumeLayout(false);

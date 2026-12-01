@@ -80,7 +80,7 @@ public class SampleBatchTests
         }
         catch (Exception ex) when (IsEnvironmental(ex))
         {
-            // Some samples (DisplayCADFile with missing OdSwig native DLL, SQL / FileGDB samples
+            // Some samples (DisplayCadFile with missing OdSwig native DLL, SQL / FileGDB samples
             // without their server / data files) throw synchronously during bootstrap. These
             // escape the dispatcher-level handler because they happen on the test body's stack
             // directly. Not a snapshot tool bug; catch here and skip.

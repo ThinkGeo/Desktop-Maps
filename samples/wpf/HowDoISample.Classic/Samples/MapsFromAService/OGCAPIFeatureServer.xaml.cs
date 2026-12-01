@@ -7,11 +7,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI
     /// <summary>
     /// Show the features of an OGC API - Features server: named places from the Spanish national geographic institute (IGN).
     /// </summary>
-    public partial class OGCAPIFeatureServer : IDisposable
+    public partial class OgcApiFeatureServer : IDisposable
     {
         private bool _initialized;
 
-        public OGCAPIFeatureServer()
+        public OgcApiFeatureServer()
         {
             InitializeComponent();
         }

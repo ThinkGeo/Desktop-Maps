@@ -62,7 +62,7 @@ internal static class DispatcherStaRunner
                     if (e.Exception is ObjectDisposedException) { e.Handled = true; return; }
 
                     // Some samples touch native dependencies from their dispatcher-driven bootstrap
-                    // (e.g. DisplayCADFile hits ODA's OdSwig_TD_RootIntegrated_Mgd only after the
+                    // (e.g. DisplayCadFile hits ODA's OdSwig_TD_RootIntegrated_Mgd only after the
                     // layer is opened during Map_SizeChanged). On dev boxes without the native DLL
                     // installed that throws FileNotFoundException / DllNotFoundException into
                     // Dispatcher.UnhandledException rather than synchronously at construction.

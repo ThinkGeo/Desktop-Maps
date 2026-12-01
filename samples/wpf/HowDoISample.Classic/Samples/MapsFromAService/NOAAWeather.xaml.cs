@@ -9,7 +9,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
     /// <summary>
     /// Show the live NOAA weather feeds: the weather stations, or the weather warnings in effect.
     /// </summary>
-    public partial class NOAAWeather : IDisposable
+    public partial class NoaaWeather : IDisposable
     {
         private bool _initialized;
         private int _request;
@@ -17,7 +17,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
         private PopupOverlay _popupOverlay;
         private NoaaWeatherWarningsFeatureLayer _warningsLayer;
 
-        public NOAAWeather()
+        public NoaaWeather()
         {
             InitializeComponent();
         }

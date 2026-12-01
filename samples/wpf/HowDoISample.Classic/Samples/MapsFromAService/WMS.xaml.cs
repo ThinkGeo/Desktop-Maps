@@ -7,11 +7,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI
     /// <summary>
     /// Show a Web Map Service, as a layer over a basemap or as an overlay of its own.
     /// </summary>
-    public partial class WMS : IDisposable
+    public partial class Wms : IDisposable
     {
         private bool _initialized;
 
-        public WMS()
+        public Wms()
         {
             InitializeComponent();
         }

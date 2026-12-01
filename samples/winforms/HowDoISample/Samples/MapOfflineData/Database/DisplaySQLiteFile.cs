@@ -5,9 +5,9 @@ using ThinkGeo.Core;
 
 namespace ThinkGeo.UI.WinForms.HowDoI
 {
-    public class DisplaySQLiteFile : UserControl
+    public class DisplaySqliteFile : UserControl
     {
-        public DisplaySQLiteFile()
+        public DisplaySqliteFile()
         {
             InitializeComponent();
         }
@@ -86,10 +86,10 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.mapView.Size = new System.Drawing.Size(950, 575);
             this.mapView.TabIndex = 0;
             // 
-            // DisplaySQLiteFile
+            // DisplaySqliteFile
             // 
             this.Controls.Add(this.mapView);
-            this.Name = "DisplaySQLiteFile";
+            this.Name = "DisplaySqliteFile";
             this.Size = new System.Drawing.Size(950, 575);
             this.Load += new System.EventHandler(this.Form_Load);
             this.ResumeLayout(false);

@@ -7,11 +7,11 @@ namespace ThinkGeo.UI.WinForms.HowDoI
     /// <summary>
     /// Learn how to display a Shapefile Layer on the map
     /// </summary>
-    public partial class DisplayCADFile : UserControl
+    public partial class DisplayCadFile : UserControl
     {
         private CadFeatureLayer _cadLayer;
 
-        public DisplayCADFile()
+        public DisplayCadFile()
         {
             InitializeComponent();
         }
@@ -164,11 +164,11 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             label1.TabIndex = 0;
             label1.Text = "Display a CAD File:";
             // 
-            // DisplayCADFile
+            // DisplayCadFile
             // 
             Controls.Add(panel1);
             Controls.Add(mapView);
-            Name = "DisplayCADFile";
+            Name = "DisplayCadFile";
             Size = new System.Drawing.Size(1250, 611);
             Load += new EventHandler(Form_Load);
             panel1.ResumeLayout(false);

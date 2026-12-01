@@ -4,9 +4,9 @@ using ThinkGeo.Core;
 
 namespace ThinkGeo.UI.WinForms.HowDoI
 {
-    public partial class OGCAPIFeatureServer : UserControl
+    public partial class OgcApiFeatureServer : UserControl
     {
-        public OGCAPIFeatureServer()
+        public OgcApiFeatureServer()
         {
             InitializeComponent();
         }
@@ -87,10 +87,10 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             mapView.Size = new System.Drawing.Size(1377, 743);
             mapView.TabIndex = 0;            
             // 
-            // NOAAWeatherWarnings
+            // OgcApiFeatureServer
             // 
             Controls.Add(mapView);
-            Name = "OGCAPIFeatureServer";
+            Name = "OgcApiFeatureServer";
             Size = new System.Drawing.Size(1377, 743);
             Load += new EventHandler(Form_Load);
             ResumeLayout(false);

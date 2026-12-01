@@ -4,9 +4,9 @@ using ThinkGeo.Core;
 
 namespace ThinkGeo.UI.WinForms.HowDoI
 {
-    public partial class WFS : UserControl
+    public partial class Wfs : UserControl
     {
-        public WFS()
+        public Wfs()
         {
             InitializeComponent();
         }
@@ -170,11 +170,11 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             layerOverlayRadioButton.CheckedChanged += new EventHandler(rbOverlayType_CheckedChanged);
             layerOverlayRadioButton.TabIndex = 4;
             // 
-            // WFS
+            // Wfs
             // 
             Controls.Add(mapView);
             Controls.Add(controlPanel);
-            Name = "WFS";
+            Name = "Wfs";
             Size = new System.Drawing.Size(1377, 743);
             Load += new EventHandler(Form_Load);
             controlPanel.ResumeLayout(false);

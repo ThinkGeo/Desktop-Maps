@@ -7,16 +7,16 @@ using ThinkGeo.Core;
 namespace ThinkGeo.UI.WinForms.HowDoI
 {
     /// <summary>
-    /// Logic for RasterXYZServer WinForms sample
+    /// Logic for RasterXyzServer WinForms sample
     /// </summary>
-    public partial class RasterXYZServer : UserControl
+    public partial class RasterXyzServer : UserControl
     {
         private ThinkGeoRasterMapsAsyncLayer _thinkGeoRasterMapsAsyncLayer;
         private int _logIndex;
         private bool _initialized;
         private bool _disposed;
 
-        public RasterXYZServer()
+        public RasterXyzServer()
         {
             InitializeComponent();
 
@@ -314,12 +314,12 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             logMessagesListBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             logMessagesListBox.TabIndex = 7;
             // 
-            // RasterXYZServer
+            // RasterXyzServer
             // 
             AutoSize = true;
             Controls.Add(mapView);
             Controls.Add(consolePanel);
-            Name = "RasterXYZServer";
+            Name = "RasterXyzServer";
             Size = new Size(1255, 634);
             Load += Form_Load;
             consolePanel.ResumeLayout(false);

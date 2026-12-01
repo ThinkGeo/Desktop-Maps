@@ -10,11 +10,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI
     /// <summary>
     /// Draw lines of equal mosquito counts, interpolated from sample points, with a DynamicIsoLineLayer.
     /// </summary>
-    public partial class DisplayISOLine : IDisposable
+    public partial class DisplayIsoLine : IDisposable
     {
         private bool _initialized;
 
-        public DisplayISOLine()
+        public DisplayIsoLine()
         {
             InitializeComponent();
         }

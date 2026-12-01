@@ -4,9 +4,9 @@ using ThinkGeo.Core;
 
 namespace ThinkGeo.UI.WinForms.HowDoI
 {
-    public class DisplayKMLFile : UserControl
+    public class DisplayKmlFile : UserControl
     {
-        public DisplayKMLFile()
+        public DisplayKmlFile()
         {
             InitializeComponent();
         }
@@ -72,10 +72,10 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.mapView.Size = new System.Drawing.Size(1227, 723);
             this.mapView.TabIndex = 0;
             // 
-            // DisplayKMLFile
+            // DisplayKmlFile
             // 
             this.Controls.Add(this.mapView);
-            this.Name = "DisplayKMLFile";
+            this.Name = "DisplayKmlFile";
             this.Size = new System.Drawing.Size(1227, 723);
             this.Load += new System.EventHandler(this.Form_Load);
             this.ResumeLayout(false);

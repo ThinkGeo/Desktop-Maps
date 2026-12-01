@@ -4,9 +4,9 @@ using ThinkGeo.Core;
 
 namespace ThinkGeo.UI.WinForms.HowDoI
 {
-    public class DisplayGPXFile : UserControl
+    public class DisplayGpxFile : UserControl
     {
-        public DisplayGPXFile()
+        public DisplayGpxFile()
         {
             InitializeComponent();
         }
@@ -74,10 +74,10 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.mapView.Size = new System.Drawing.Size(1112, 719);
             this.mapView.TabIndex = 0;
             // 
-            // DisplayGPXFile
+            // DisplayGpxFile
             // 
             this.Controls.Add(this.mapView);
-            this.Name = "DisplayGPXFile";
+            this.Name = "DisplayGpxFile";
             this.Size = new System.Drawing.Size(1112, 719);
             this.Load += new System.EventHandler(this.Form_Load);
             this.ResumeLayout(false);

@@ -50,10 +50,10 @@
         "source": "Samples/MapOnlineData/ThinkGeoRasterMap"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.RasterXYZServer",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.RasterXyzServer",
         "title": "Display Raster from XYZ Server",
         "description": "This sample shows how to display the tiles from a raster XYZ server. This demo server has 20 zoom levels (zoom 0~19)",
-        "source": "Samples/MapOnlineData/RasterXYZServer"
+        "source": "Samples/MapOnlineData/RasterXyzServer"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.ThinkGeoVectorMap",
@@ -74,22 +74,22 @@
         "source": "Samples/MapOnlineData/GoogleMap"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.NOAAWeatherStations",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.NoaaWeatherStations",
         "title": "NOAA Weather Stations",
         "description": "This sample shows how to display NOAA weather stations' current readings on your map.",
-        "source": "Samples/MapOnlineData/NOAAWeatherStations"
+        "source": "Samples/MapOnlineData/NoaaWeatherStations"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.NOAAWeatherWarnings",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.NoaaWeatherWarnings",
         "title": "NOAA Weather Warnings",
         "description": "This sample shows how to display NOAA weather warnings to your map.",
-        "source": "Samples/MapOnlineData/NOAAWeatherWarnings"
+        "source": "Samples/MapOnlineData/NoaaWeatherWarnings"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.OGCAPIFeatureServer",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.OgcApiFeatureServer",
         "title": "OGC API Feature Server",
         "description": "This sample shows how to display an OGC API Feature layer.",
-        "source": "Samples/MapOnlineData/OGCAPIFeatureServer"
+        "source": "Samples/MapOnlineData/OgcApiFeatureServer"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.OpenStreetMap",
@@ -98,22 +98,22 @@
         "source": "Samples/MapOnlineData/OpenStreetMap"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.WFS",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.Wfs",
         "title": "WFS",
         "description": "This sample shows how to display a WFS V2 Feature layer. (This WFSV2 server may be slow)",
-        "source": "Samples/MapOnlineData/WFS"
+        "source": "Samples/MapOnlineData/Wfs"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.WMS",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.Wms",
         "title": "WMS",
         "description": "This sample shows how to display a WMS layer. (This sample may be slow as we use a public WMS server)",
-        "source": "Samples/MapOnlineData/WMS"
+        "source": "Samples/MapOnlineData/Wms"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.WMTS",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.Wmts",
         "title": "WMTS",
         "description": "This sample shows how to display a WMTS layer. (This sample may be slow as we use a public WMTS server)",
-        "source": "Samples/MapOnlineData/WMTS"
+        "source": "Samples/MapOnlineData/Wmts"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.CachingMapTiles",
@@ -133,10 +133,10 @@
         "source": "Samples/MapOfflineData/Vector/DisplayGeoPackageFile"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayRasterMBTilesFile",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayRasterMbTilesFile",
         "title": "Display Raster from MBTiles",
         "description": "This sample shows how to display a raster MBTiles file. The demo file has 6 zoom levels (zoom 0–5)",
-        "source": "Samples/MapOfflineData/Raster/DisplayRasterMBTilesFile"
+        "source": "Samples/MapOfflineData/Raster/DisplayRasterMbTilesFile"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayRasterFileTiles",
@@ -145,16 +145,16 @@
         "source": "Samples/MapOfflineData/Raster/DisplayRasterFileTiles"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayMBTilesFile",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayMbTilesFile",
         "title": "Display Vector from MBTiles",
         "description": "This sample shows how to display an MBTiles file. The demo mbtile/json come from https://github.com/maplibre/demotiles?tab=readme-ov-file",
-        "source": "Samples/MapOfflineData/Vector/DisplayMBTilesFile"
+        "source": "Samples/MapOfflineData/Vector/DisplayMbTilesFile"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplaySQLiteFile",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplaySqliteFile",
         "title": "Display a SQLite File",
         "description": "This sample shows how to display a SQLite layer.",
-        "source": "Samples/MapOfflineData/Database/DisplaySQLiteFile"
+        "source": "Samples/MapOfflineData/Database/DisplaySqliteFile"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayCommonRasterFile",
@@ -163,10 +163,10 @@
         "source": "Samples/MapOfflineData/Raster/DisplayCommonRasterFile"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayESRIGridFile",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayEsriGridFile",
         "title": "Display an ESRI Grid File",
         "description": "This sample shows how to display an ESRI grid layer.",
-        "source": "Samples/MapOfflineData/Raster/DisplayESRIGridFile"
+        "source": "Samples/MapOfflineData/Raster/DisplayEsriGridFile"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayGdalFile",
@@ -181,10 +181,10 @@
         "source": "Samples/MapOfflineData/Raster/DisplayGeoTiffFile"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayJPEG2000File",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayJpeg2000File",
         "title": "Display a JPEG2000 File",
         "description": "This sample shows how to display a JPEG2000 image.",
-        "source": "Samples/MapOfflineData/Raster/DisplayJPEG2000File"
+        "source": "Samples/MapOfflineData/Raster/DisplayJpeg2000File"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayMrSidFile",
@@ -193,10 +193,10 @@
         "source": "Samples/MapOfflineData/Raster/DisplayMrSidFile"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayCADFile",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayCadFile",
         "title": "Display a CAD File",
         "description": "This sample shows how to display a CAD layer using data from a .dwg file.",
-        "source": "Samples/MapOfflineData/Vector/DisplayCADFile"
+        "source": "Samples/MapOfflineData/Vector/DisplayCadFile"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayFileGeoDatabase",
@@ -211,10 +211,10 @@
         "source": "Samples/MapOfflineData/Vector/DisplayGeoPdfFile"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayGPXFile",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayGpxFile",
         "title": "Display a GPX File",
         "description": "This sample shows how to display a GPX layer.",
-        "source": "Samples/MapOfflineData/Vector/DisplayGPXFile"
+        "source": "Samples/MapOfflineData/Vector/DisplayGpxFile"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayGraticuleFile",
@@ -229,10 +229,10 @@
         "source": "Samples/MapOfflineData/Vector/DisplayInMemoryFile"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayKMLFile",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayKmlFile",
         "title": "Display a KML File",
         "description": "This sample shows how to display a KML file.",
-        "source": "Samples/MapOfflineData/Vector/DisplayKMLFile"
+        "source": "Samples/MapOfflineData/Vector/DisplayKmlFile"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayS57File",
@@ -247,10 +247,10 @@
         "source": "Samples/MapOfflineData/Vector/DisplayShapefileFile"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayTABFile",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayTabFile",
         "title": "Display a TAB File",
         "description": "This sample shows how to display a TAB layer.",
-        "source": "Samples/MapOfflineData/Vector/DisplayTABFile"
+        "source": "Samples/MapOfflineData/Vector/DisplayTabFile"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayTinyGeoFile",
@@ -265,16 +265,16 @@
         "source": "Samples/MapOfflineData/Database/DisplayTableFromPostgres"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayTableFromSQLServer",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayTableFromSqlServer",
         "title": "Display a table from SQL Server",
         "description": "This sample shows how to display a SQL Server layer.",
-        "source": "Samples/MapOfflineData/Database/DisplayTableFromSQLServer"
+        "source": "Samples/MapOfflineData/Database/DisplayTableFromSqlServer"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.GenerateESRIGridFile",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.GenerateEsriGridFile",
         "title": "Generate an ESRI Grid File",
         "description": "This sample shows how to generate an ESRI Grid layer.",
-        "source": "Samples/MapOfflineData/Vector/GenerateESRIGridFile"
+        "source": "Samples/MapOfflineData/Vector/GenerateEsriGridFile"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.GroupingLayersUsingLayerOverlay",
@@ -288,10 +288,10 @@
     "title": "XYZ Based Layers",
     "children": [
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayRasterMBTilesFile",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayRasterMbTilesFile",
         "title": "Display Raster from MBTiles",
         "description": "This sample shows how to display a raster MBTiles file. The demo file has 6 zoom levels (zoom 0–5)",
-        "source": "Samples/MapOfflineData/Raster/DisplayRasterMBTilesFile"
+        "source": "Samples/MapOfflineData/Raster/DisplayRasterMbTilesFile"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayRasterFileTiles",
@@ -300,22 +300,22 @@
         "source": "Samples/MapOfflineData/Raster/DisplayRasterFileTiles"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.RasterXYZServer",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.RasterXyzServer",
         "title": "Display Raster from XYZ Server",
         "description": "This sample shows how to display the tiles from a raster XYZ server. This demo server has 20 zoom levels (zoom 0~19)",
-        "source": "Samples/MapOnlineData/RasterXYZServer"
+        "source": "Samples/MapOnlineData/RasterXyzServer"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.WMTSAsXYZLayer",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.WmtsAsXyzLayer",
         "title": "Display Raster from WMTS Server",
         "description": "This sample shows how to display the tiles from a WMTS server.  This demo server has 27 zoom levels (zoom 0~26).",
-        "source": "Samples/XYZBasedLayers/WMTSAsXYZLayer"
+        "source": "Samples/XYZBasedLayers/WmtsAsXyzLayer"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayMBTilesFile",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayMbTilesFile",
         "title": "Display Vector from MBTiles",
         "description": "This sample shows how to display an MBTiles file. The demo mbtile/json come from https://github.com/maplibre/demotiles?tab=readme-ov-file",
-        "source": "Samples/MapOfflineData/Vector/DisplayMBTilesFile"
+        "source": "Samples/MapOfflineData/Vector/DisplayMbTilesFile"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.CacheXyzTiles",
@@ -476,10 +476,10 @@
         "source": "Samples/VectorDataStyling/DisplayHeatMap"
       },
       {
-        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayISOLine",
+        "id": "ThinkGeo.UI.WinForms.HowDoI.DisplayIsoLine",
         "title": "Display ISOLine",
         "description": "This sample shows how to display an ISOLine layer.",
-        "source": "Samples/VectorDataStyling/DisplayISOLine"
+        "source": "Samples/VectorDataStyling/DisplayIsoLine"
       },
       {
         "id": "ThinkGeo.UI.WinForms.HowDoI.CustomStyles",

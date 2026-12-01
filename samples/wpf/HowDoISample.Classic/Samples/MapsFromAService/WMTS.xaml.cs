@@ -9,7 +9,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
     /// <summary>
     /// Show a Web Map Tile Service with its own tile matrix set, as an overlay or as a layer.
     /// </summary>
-    public partial class WMTS : IDisposable
+    public partial class Wmts : IDisposable
     {
         private const string ServiceUrl = "https://wmts.geo.admin.ch/1.0.0";
         private const string LayerName = "ch.swisstopo.pixelkarte-farbe-pk25.noscale";
@@ -18,7 +18,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
         private bool _initialized;
         private int _request;
 
-        public WMTS()
+        public Wmts()
         {
             InitializeComponent();
         }

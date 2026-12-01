@@ -7,11 +7,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI
     /// <summary>
     /// Show the features of a Web Feature Service: Helsinki land parcels from the Finnish cadastre.
     /// </summary>
-    public partial class WFS : IDisposable
+    public partial class Wfs : IDisposable
     {
         private bool _initialized;
 
-        public WFS()
+        public Wfs()
         {
             InitializeComponent();
         }

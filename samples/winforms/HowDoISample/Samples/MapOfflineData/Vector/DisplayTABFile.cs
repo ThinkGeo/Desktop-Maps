@@ -4,9 +4,9 @@ using ThinkGeo.Core;
 
 namespace ThinkGeo.UI.WinForms.HowDoI
 {
-    public class DisplayTABFile : UserControl
+    public class DisplayTabFile : UserControl
     {
-        public DisplayTABFile()
+        public DisplayTabFile()
         {
             InitializeComponent();
         }
@@ -81,10 +81,10 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.mapView.Size = new System.Drawing.Size(1187, 624);
             this.mapView.TabIndex = 0;
             // 
-            // DisplayTABFile
+            // DisplayTabFile
             // 
             this.Controls.Add(this.mapView);
-            this.Name = "DisplayTABFile";
+            this.Name = "DisplayTabFile";
             this.Size = new System.Drawing.Size(1187, 624);
             this.Load += new System.EventHandler(this.Form_Load);
             this.ResumeLayout(false);

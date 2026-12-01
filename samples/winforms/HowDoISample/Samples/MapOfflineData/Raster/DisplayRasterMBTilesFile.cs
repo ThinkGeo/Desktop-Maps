@@ -6,16 +6,16 @@ using ThinkGeo.Core;
 namespace ThinkGeo.UI.WinForms.HowDoI
 {
     /// <summary>
-    /// Logic for DisplayRasterMBTilesFile WinForms sample
+    /// Logic for DisplayRasterMbTilesFile WinForms sample
     /// </summary>
-    public partial class DisplayRasterMBTilesFile : UserControl
+    public partial class DisplayRasterMbTilesFile : UserControl
     {
         private RasterMbTilesAsyncLayer rasterMbTilesLayer;
         private int _logIndex = 0;
         private bool _initialized;
         private bool _disposed;
 
-        public DisplayRasterMBTilesFile()
+        public DisplayRasterMbTilesFile()
         {
             InitializeComponent();
 
