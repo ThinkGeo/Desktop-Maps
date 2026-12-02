@@ -64,22 +64,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI
 #endif
         }
 
-        internal void NavigateToSample(string sampleId)
-        {
-            if (string.IsNullOrWhiteSpace(sampleId))
-            {
-                return;
-            }
-
-            var name = sampleId.Substring(sampleId.LastIndexOf('.') + 1);
-            var index = _samples.FindIndex(s => string.Equals(
-                s.SourceFile.Substring(0, s.SourceFile.IndexOf('.')), name, StringComparison.OrdinalIgnoreCase));
-            if (index >= 0)
-            {
-                SampleList.SelectedIndex = index;
-            }
-        }
-
         /// <summary>
         /// Menu position of a sample by title, which survives reordering the menu
         /// where a fixed index would not.
