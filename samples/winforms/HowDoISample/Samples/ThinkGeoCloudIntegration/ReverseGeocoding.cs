@@ -256,13 +256,20 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async void mapView_MapClick(object sender, MapClickMapViewEventArgs e)
         {
-            if (e.MouseButton == MapMouseButton.Left)
+            try
             {
-                // Set the coordinates in the UI
-                txtCoordinates.Text = string.Format("{0},{1}", e.WorldLocation.Y.ToString("0.000000"), e.WorldLocation.X.ToString("0.000000"));
+                if (e.MouseButton == MapMouseButton.Left)
+                {
+                    // Set the coordinates in the UI
+                    txtCoordinates.Text = string.Format("{0},{1}", e.WorldLocation.Y.ToString("0.000000"), e.WorldLocation.X.ToString("0.000000"));
 
-                // Run the reverse geocode
-                await PerformReverseGeocodeAsync();
+                    // Run the reverse geocode
+                    await PerformReverseGeocodeAsync();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
             }
         }
 

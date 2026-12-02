@@ -18,6 +18,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            Application.ThreadException += (sender, e) => MessageBox.Show(e.Exception.Message, "Error");
             Application.Run(new Samples());
         }
     }

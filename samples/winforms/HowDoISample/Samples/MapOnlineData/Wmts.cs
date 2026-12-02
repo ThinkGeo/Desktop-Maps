@@ -20,21 +20,28 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         /// </summary>
         private async void Form_Load(object sender, EventArgs e)
         {
-            // It is important to set the map unit first to either feet, meters or decimal degrees.
-            mapView.MapUnit = GeographyUnit.Meter;
-            var layerOverlay = new WmtsOverlay(new Uri("https://wmts.geo.admin.ch/1.0.0"));
-            layerOverlay.DrawingExceptionMode = DrawingExceptionMode.ThrowException;
-            layerOverlay.ActiveLayerName = "ch.swisstopo.pixelkarte-farbe-pk25.noscale";
-            layerOverlay.ActiveStyleName = "default";
-            layerOverlay.OutputFormat = "image/png";
-            layerOverlay.TileMatrixSetName = "21781_26";
-            mapView.Overlays.Add(layerOverlay);
+            try
+            {
+                // It is important to set the map unit first to either feet, meters or decimal degrees.
+                mapView.MapUnit = GeographyUnit.Meter;
+                var layerOverlay = new WmtsOverlay(new Uri("https://wmts.geo.admin.ch/1.0.0"));
+                layerOverlay.DrawingExceptionMode = DrawingExceptionMode.ThrowException;
+                layerOverlay.ActiveLayerName = "ch.swisstopo.pixelkarte-farbe-pk25.noscale";
+                layerOverlay.ActiveStyleName = "default";
+                layerOverlay.OutputFormat = "image/png";
+                layerOverlay.TileMatrixSetName = "21781_26";
+                mapView.Overlays.Add(layerOverlay);
 
-            await layerOverlay.OpenAsync();
-            var zoomLevelSet = GetZoomLevelSetFromWmtsServer(layerOverlay);
-            mapView.ZoomScales = zoomLevelSet.GetScales();
-            mapView.CurrentExtent = layerOverlay.GetBoundingBox();
-            await mapView.RefreshAsync();
+                await layerOverlay.OpenAsync();
+                var zoomLevelSet = GetZoomLevelSetFromWmtsServer(layerOverlay);
+                mapView.ZoomScales = zoomLevelSet.GetScales();
+                mapView.CurrentExtent = layerOverlay.GetBoundingBox();
+                await mapView.RefreshAsync();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         private ZoomLevelSet GetZoomLevelSetFromWmtsServer(WmtsOverlay wmtsOverlay)

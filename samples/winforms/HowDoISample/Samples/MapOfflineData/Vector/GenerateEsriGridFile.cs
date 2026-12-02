@@ -80,10 +80,17 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async void generateGridFile_Click(object sender, EventArgs e)
         {
-            // call the functions to generate the grid file and render it.
-            const string filename = @"./Data/GridFile/generated.grd";
-            GenerateGrid(filename);
-            await LoadGridAsync(filename);
+            try
+            {
+                // call the functions to generate the grid file and render it.
+                const string filename = @"./Data/GridFile/generated.grd";
+                GenerateGrid(filename);
+                await LoadGridAsync(filename);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         private static void GenerateGrid(string filename)

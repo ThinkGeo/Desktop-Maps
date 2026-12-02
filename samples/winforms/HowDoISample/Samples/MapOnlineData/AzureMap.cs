@@ -33,26 +33,33 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async void btnActivate_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txtApiKey.Text) || mapView.Overlays.Contains("Azure Map")) return;
-            btnActivate.Enabled = false;
-
-            // Create the layer overlay with some additional settings and add to the map.
-            var layerOverlay = new LayerOverlay()
+            try
             {
-                TileHeight = 256,
-                TileWidth = 256,
-            };
-            mapView.Overlays.Add("Azure Map", layerOverlay);
+                if (string.IsNullOrEmpty(txtApiKey.Text) || mapView.Overlays.Contains("Azure Map")) return;
+                btnActivate.Enabled = false;
 
-            // Create the Azure Maps layer and add it to the map.
-            var azureMapsLayer = new AzureMapsRasterAsyncLayer(txtApiKey.Text, AzureMapsRasterTileSet.Imagery)
+                // Create the layer overlay with some additional settings and add to the map.
+                var layerOverlay = new LayerOverlay()
+                {
+                    TileHeight = 256,
+                    TileWidth = 256,
+                };
+                mapView.Overlays.Add("Azure Map", layerOverlay);
+
+                // Create the Azure Maps layer and add it to the map.
+                var azureMapsLayer = new AzureMapsRasterAsyncLayer(txtApiKey.Text, AzureMapsRasterTileSet.Imagery)
+                {
+                    TileCache = new FileRasterTileCache(@".\cache", "azureMapsImagery")
+                };
+                layerOverlay.Layers.Add(azureMapsLayer);
+
+                // Refresh the map.
+                await mapView.RefreshAsync();
+            }
+            catch (Exception ex)
             {
-                TileCache = new FileRasterTileCache(@".\cache", "azureMapsImagery")
-            };
-            layerOverlay.Layers.Add(azureMapsLayer);
-
-            // Refresh the map.
-            await mapView.RefreshAsync();
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         #region Component Designer generated code

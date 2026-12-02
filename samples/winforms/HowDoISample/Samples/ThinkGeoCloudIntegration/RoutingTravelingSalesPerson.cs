@@ -19,62 +19,69 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async void Form_Load(object sender, EventArgs e)
         {
-            // Create the background world maps using vector tiles requested from the ThinkGeo Cloud Service. 
-            var thinkGeoVectorTileOverlay = new ThinkGeoVectorTileOverlay(SampleKeys.ApiKey);
-            mapView.Overlays.Add(thinkGeoVectorTileOverlay);
-
-            // Set the map's unit of measurement to meters (Spherical Mercator)
-            mapView.MapUnit = GeographyUnit.Meter;
-
-            // Create a new feature layer to display the route
-            var routingLayer = new InMemoryFeatureLayer();
-
-            // Add point, line, and text styles to display the waypoints, route, and labels for the route
-            routingLayer.ZoomLevelSet.ZoomLevel01.DefaultPointStyle = new PointStyle(PointSymbolType.Star, 24, GeoBrushes.MediumPurple, GeoPens.Purple);
-            routingLayer.ZoomLevelSet.ZoomLevel01.DefaultLineStyle = LineStyle.CreateSimpleLineStyle(GeoColors.MediumPurple, 3, false);
-            routingLayer.ZoomLevelSet.ZoomLevel01.DefaultTextStyle = TextStyle.CreateMaskTextStyle("SequenceNumber", new GeoFont("Verdana", 20), GeoBrushes.White, AreaStyle.CreateSimpleAreaStyle(GeoColor.FromArgb(90, GeoColors.Black), GeoColors.Black, 2), 0, 0);
-            routingLayer.ZoomLevelSet.ZoomLevel01.DefaultTextStyle.TextPlacement = TextPlacement.Upper;
-            routingLayer.ZoomLevelSet.ZoomLevel01.DefaultTextStyle.YOffsetInPixel = -8;
-            routingLayer.ZoomLevelSet.ZoomLevel01.DefaultTextStyle.OverlappingRule = LabelOverlappingRule.AllowOverlapping;
-            routingLayer.ZoomLevelSet.ZoomLevel01.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
-
-            // Create a feature layer to highlight selected features
-            var highlightLayer = new InMemoryFeatureLayer();
-
-            // Add styles to display the highlighted route features
-            highlightLayer.ZoomLevelSet.ZoomLevel01.DefaultLineStyle = LineStyle.CreateSimpleLineStyle(GeoColors.BrightYellow, 6, GeoColors.Black, 2, false);
-            highlightLayer.ZoomLevelSet.ZoomLevel01.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
-
-            // Add the layer to an overlay, and add the overlay to the mapview
-            var routingOverlay = new LayerOverlay();
-            routingOverlay.Layers.Add("Routing Layer", routingLayer);
-            routingOverlay.Layers.Add("Highlight Layer", highlightLayer);
-            mapView.Overlays.Add("Routing Overlay", routingOverlay);
-
-            // Create a set of preset waypoints to route through
-            routingWaypoints = new Collection<PointShape>()
+            try
             {
-                new PointShape(-10776986.85, 3908680.24),
-                new PointShape(-10776836.12, 3912348.04),
-                new PointShape(-10778917.01, 3909965.17),
-                new PointShape(-10779631.80, 3915721.82),
-                new PointShape(-10774900.61, 3912552.36)
-            };
+                // Create the background world maps using vector tiles requested from the ThinkGeo Cloud Service. 
+                var thinkGeoVectorTileOverlay = new ThinkGeoVectorTileOverlay(SampleKeys.ApiKey);
+                mapView.Overlays.Add(thinkGeoVectorTileOverlay);
 
-            // Add the waypoints to the map to be displayed
-            foreach (var routingWaypoint in routingWaypoints)
-            {
-                routingLayer.InternalFeatures.Add(new Feature(routingWaypoint));
+                // Set the map's unit of measurement to meters (Spherical Mercator)
+                mapView.MapUnit = GeographyUnit.Meter;
+
+                // Create a new feature layer to display the route
+                var routingLayer = new InMemoryFeatureLayer();
+
+                // Add point, line, and text styles to display the waypoints, route, and labels for the route
+                routingLayer.ZoomLevelSet.ZoomLevel01.DefaultPointStyle = new PointStyle(PointSymbolType.Star, 24, GeoBrushes.MediumPurple, GeoPens.Purple);
+                routingLayer.ZoomLevelSet.ZoomLevel01.DefaultLineStyle = LineStyle.CreateSimpleLineStyle(GeoColors.MediumPurple, 3, false);
+                routingLayer.ZoomLevelSet.ZoomLevel01.DefaultTextStyle = TextStyle.CreateMaskTextStyle("SequenceNumber", new GeoFont("Verdana", 20), GeoBrushes.White, AreaStyle.CreateSimpleAreaStyle(GeoColor.FromArgb(90, GeoColors.Black), GeoColors.Black, 2), 0, 0);
+                routingLayer.ZoomLevelSet.ZoomLevel01.DefaultTextStyle.TextPlacement = TextPlacement.Upper;
+                routingLayer.ZoomLevelSet.ZoomLevel01.DefaultTextStyle.YOffsetInPixel = -8;
+                routingLayer.ZoomLevelSet.ZoomLevel01.DefaultTextStyle.OverlappingRule = LabelOverlappingRule.AllowOverlapping;
+                routingLayer.ZoomLevelSet.ZoomLevel01.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
+
+                // Create a feature layer to highlight selected features
+                var highlightLayer = new InMemoryFeatureLayer();
+
+                // Add styles to display the highlighted route features
+                highlightLayer.ZoomLevelSet.ZoomLevel01.DefaultLineStyle = LineStyle.CreateSimpleLineStyle(GeoColors.BrightYellow, 6, GeoColors.Black, 2, false);
+                highlightLayer.ZoomLevelSet.ZoomLevel01.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
+
+                // Add the layer to an overlay, and add the overlay to the mapview
+                var routingOverlay = new LayerOverlay();
+                routingOverlay.Layers.Add("Routing Layer", routingLayer);
+                routingOverlay.Layers.Add("Highlight Layer", highlightLayer);
+                mapView.Overlays.Add("Routing Overlay", routingOverlay);
+
+                // Create a set of preset waypoints to route through
+                routingWaypoints = new Collection<PointShape>()
+                {
+                    new PointShape(-10776986.85, 3908680.24),
+                    new PointShape(-10776836.12, 3912348.04),
+                    new PointShape(-10778917.01, 3909965.17),
+                    new PointShape(-10779631.80, 3915721.82),
+                    new PointShape(-10774900.61, 3912552.36)
+                };
+
+                // Add the waypoints to the map to be displayed
+                foreach (var routingWaypoint in routingWaypoints)
+                {
+                    routingLayer.InternalFeatures.Add(new Feature(routingWaypoint));
+                }
+
+                // Set the map extent to Frisco, TX
+                mapView.CurrentExtent = new RectangleShape(-10798419.605087, 3934270.12359632, -10759021.6785336, 3896039.57306867);
+
+                // Initialize the RoutingCloudClient with our ThinkGeo Cloud Client credentials
+                routingCloudClient = new RoutingCloudClient(SampleKeys.ClientId2, SampleKeys.ClientSecret2);
+
+                // Run the routing request
+                await RouteWaypointsAsync();
             }
-
-            // Set the map extent to Frisco, TX
-            mapView.CurrentExtent = new RectangleShape(-10798419.605087, 3934270.12359632, -10759021.6785336, 3896039.57306867);
-
-            // Initialize the RoutingCloudClient with our ThinkGeo Cloud Client credentials
-            routingCloudClient = new RoutingCloudClient(SampleKeys.ClientId2, SampleKeys.ClientSecret2);
-
-            // Run the routing request
-            await RouteWaypointsAsync();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
         private async Task<CloudRoutingOptimizationResult> GetOptimizedRoute()
         {

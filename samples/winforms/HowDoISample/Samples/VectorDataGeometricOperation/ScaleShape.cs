@@ -59,27 +59,34 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async void scaleShape_Click(object sender, EventArgs e)
         {
-            var layerOverlay = (LayerOverlay)mapView.Overlays["layerOverlay"];
+            try
+            {
+                var layerOverlay = (LayerOverlay)mapView.Overlays["layerOverlay"];
 
-            var cityLimits = (ShapeFileFeatureLayer)layerOverlay.Layers["cityLimits"];
-            var scaledLayer = (InMemoryFeatureLayer)layerOverlay.Layers["scaledLayer"];
+                var cityLimits = (ShapeFileFeatureLayer)layerOverlay.Layers["cityLimits"];
+                var scaledLayer = (InMemoryFeatureLayer)layerOverlay.Layers["scaledLayer"];
 
-            // Query the cityLimits layer to get all the features
-            cityLimits.Open();
-            var features = cityLimits.QueryTools.GetAllFeatures(ReturningColumnsType.NoColumns);
-            cityLimits.Close();
+                // Query the cityLimits layer to get all the features
+                cityLimits.Open();
+                var features = cityLimits.QueryTools.GetAllFeatures(ReturningColumnsType.NoColumns);
+                cityLimits.Close();
 
-            // Scale the first feature by the scaleFactor TextBox on the UI
-            var scale = BaseShape.ScaleTo(features[0].GetShape(), Convert.ToSingle(scaleFactor.Text));
+                // Scale the first feature by the scaleFactor TextBox on the UI
+                var scale = BaseShape.ScaleTo(features[0].GetShape(), Convert.ToSingle(scaleFactor.Text));
 
-            // Add the scaled shape into scaledLayer to display the result.
-            // If this were to be a permanent change to the cityLimits FeatureSource, you would modify the
-            // underlying data using BeginTransaction and CommitTransaction instead.
-            scaledLayer.InternalFeatures.Clear();
-            scaledLayer.InternalFeatures.Add(new Feature(scale));
+                // Add the scaled shape into scaledLayer to display the result.
+                // If this were to be a permanent change to the cityLimits FeatureSource, you would modify the
+                // underlying data using BeginTransaction and CommitTransaction instead.
+                scaledLayer.InternalFeatures.Clear();
+                scaledLayer.InternalFeatures.Add(new Feature(scale));
 
-            // Redraw the layerOverlay to see the scaled feature on the map
-            await layerOverlay.RefreshAsync();
+                // Redraw the layerOverlay to see the scaled feature on the map
+                await layerOverlay.RefreshAsync();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         #region Component Designer generated code

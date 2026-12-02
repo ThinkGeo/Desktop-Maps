@@ -150,32 +150,39 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async void OnShapeDrawn(object sender, TrackEndedTrackInteractiveOverlayEventArgs e)
         {
-            // Disable drawing mode and clear the drawing layer
-            mapView.TrackOverlay.TrackMode = TrackMode.None;
-            mapView.TrackOverlay.TrackShapeLayer.InternalFeatures.Clear();
-
-            // Validate shape size to avoid queries that are too large
-            // Maximum length of a line is 5km and maximum area of a polygon is 5km^2, measured on the ground
-            // (3857 is the projection of the drawn shapes)
-            if (e.TrackShape.GetWellKnownType() == WellKnownType.Polygon)
+            try
             {
-                if (((PolygonShape)e.TrackShape).GetArea(new Projection(3857), AreaUnit.SquareKilometers) > 5)
-                {
-                    MessageBox.Show("Please draw a smaller polygon (limit: 5km^2)", "Error");
-                    return;
-                }
-            }
-            else if (e.TrackShape.GetWellKnownType() == WellKnownType.Line)
-            {
-                if (((LineShape)e.TrackShape).GetLength(new Projection(3857), DistanceUnit.Kilometer) > 5)
-                {
-                    MessageBox.Show("Please draw a shorter line (limit: 5km)", "Error");
-                    return;
-                }
-            }
+                // Disable drawing mode and clear the drawing layer
+                mapView.TrackOverlay.TrackMode = TrackMode.None;
+                mapView.TrackOverlay.TrackShapeLayer.InternalFeatures.Clear();
 
-            // Get elevation data for the drawn shape and update the UI
-            await PerformElevationQueryAsync(e.TrackShape);
+                // Validate shape size to avoid queries that are too large
+                // Maximum length of a line is 5km and maximum area of a polygon is 5km^2, measured on the ground
+                // (3857 is the projection of the drawn shapes)
+                if (e.TrackShape.GetWellKnownType() == WellKnownType.Polygon)
+                {
+                    if (((PolygonShape)e.TrackShape).GetArea(new Projection(3857), AreaUnit.SquareKilometers) > 5)
+                    {
+                        MessageBox.Show("Please draw a smaller polygon (limit: 5km^2)", "Error");
+                        return;
+                    }
+                }
+                else if (e.TrackShape.GetWellKnownType() == WellKnownType.Line)
+                {
+                    if (((LineShape)e.TrackShape).GetLength(new Projection(3857), DistanceUnit.Kilometer) > 5)
+                    {
+                        MessageBox.Show("Please draw a shorter line (limit: 5km)", "Error");
+                        return;
+                    }
+                }
+
+                // Get elevation data for the drawn shape and update the UI
+                await PerformElevationQueryAsync(e.TrackShape);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         private void btnDrawANewPoint_Click(object sender, EventArgs e)

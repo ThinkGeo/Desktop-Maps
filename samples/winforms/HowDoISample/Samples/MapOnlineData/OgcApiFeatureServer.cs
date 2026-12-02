@@ -13,52 +13,59 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async void Form_Load(object sender, EventArgs e)
         {
-            // It is important to set the map unit first to either feet, meters or decimal degrees.
-            mapView.MapUnit = GeographyUnit.Meter;
-
-            // Create background world map with vector tile requested from ThinkGeo Cloud Service. 
-            var thinkGeoVectorTileOverlay = new ThinkGeoVectorTileOverlay(SampleKeys.ApiKey)
+            try
             {
-                // Set up the tile cache for the ThinkGeoVectorTileOverlay, passing in the location and an ID to distinguish the cache. 
-                TileCache = new FileRasterTileCache(@".\cache", "thinkgeo_vector_tile_light")
-            };
-            mapView.Overlays.Add(thinkGeoVectorTileOverlay);
+                // It is important to set the map unit first to either feet, meters or decimal degrees.
+                mapView.MapUnit = GeographyUnit.Meter;
 
-            var ignProjectionConverter = new ProjectionConverter(4326, 3857);
-            ignProjectionConverter.Open();
-
-            var ignLayer = new OgcApiAsyncLayer("https://api-features.ign.es", "namedplace")
-            {
-                FeatureSource =
+                // Create background world map with vector tile requested from ThinkGeo Cloud Service. 
+                var thinkGeoVectorTileOverlay = new ThinkGeoVectorTileOverlay(SampleKeys.ApiKey)
                 {
-                    ProjectionConverter = ignProjectionConverter
-                }
-            };
+                    // Set up the tile cache for the ThinkGeoVectorTileOverlay, passing in the location and an ID to distinguish the cache. 
+                    TileCache = new FileRasterTileCache(@".\cache", "thinkgeo_vector_tile_light")
+                };
+                mapView.Overlays.Add(thinkGeoVectorTileOverlay);
 
-            // Create a new text style and set various settings to make it look good.
-            var ignNamedPlacesTextStyle = new TextStyle("etiqueta", new GeoFont("Arial", 14), GeoBrushes.DarkRed)
+                var ignProjectionConverter = new ProjectionConverter(4326, 3857);
+                ignProjectionConverter.Open();
+
+                var ignLayer = new OgcApiAsyncLayer("https://api-features.ign.es", "namedplace")
+                {
+                    FeatureSource =
+                    {
+                        ProjectionConverter = ignProjectionConverter
+                    }
+                };
+
+                // Create a new text style and set various settings to make it look good.
+                var ignNamedPlacesTextStyle = new TextStyle("etiqueta", new GeoFont("Arial", 14), GeoBrushes.DarkRed)
+                {
+                    MaskType = MaskType.RoundedCorners,
+                    OverlappingRule = LabelOverlappingRule.NoOverlapping,
+                    Mask = new AreaStyle(GeoBrushes.WhiteSmoke),
+                    SuppressPartialLabels = true,
+                    YOffsetInPixel = -12
+                };
+
+                ignLayer.ZoomLevelSet.ZoomLevel13.DefaultPointStyle = PointStyle.CreateSimplePointStyle(PointSymbolType.Circle, GeoColors.Black, 10);
+                ignLayer.ZoomLevelSet.ZoomLevel13.DefaultTextStyle = ignNamedPlacesTextStyle;
+                ignLayer.ZoomLevelSet.ZoomLevel13.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
+
+                var overlay = new OgcApiFeaturesOverlay()
+                {
+                    AsyncLayer = ignLayer,
+                    DrawingBulkCount = 100
+                };
+
+                mapView.CurrentExtent = new RectangleShape(237159, 5069993, 247529, 5062228);
+                mapView.Overlays.Add("LayerOverlay", overlay);
+
+                await mapView.RefreshAsync();
+            }
+            catch (Exception ex)
             {
-                MaskType = MaskType.RoundedCorners,
-                OverlappingRule = LabelOverlappingRule.NoOverlapping,
-                Mask = new AreaStyle(GeoBrushes.WhiteSmoke),
-                SuppressPartialLabels = true,
-                YOffsetInPixel = -12
-            };
-
-            ignLayer.ZoomLevelSet.ZoomLevel13.DefaultPointStyle = PointStyle.CreateSimplePointStyle(PointSymbolType.Circle, GeoColors.Black, 10);
-            ignLayer.ZoomLevelSet.ZoomLevel13.DefaultTextStyle = ignNamedPlacesTextStyle;
-            ignLayer.ZoomLevelSet.ZoomLevel13.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
-
-            var overlay = new OgcApiFeaturesOverlay()
-            {
-                AsyncLayer = ignLayer,
-                DrawingBulkCount = 100
-            };
-
-            mapView.CurrentExtent = new RectangleShape(237159, 5069993, 247529, 5062228);
-            mapView.Overlays.Add("LayerOverlay", overlay);
-
-            await mapView.RefreshAsync();
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         #region Component Designer generated code

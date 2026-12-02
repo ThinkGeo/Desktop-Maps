@@ -96,14 +96,21 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async void btnReprojectFeature_Click(object sender, EventArgs e)
         {
-            // Create a feature with coordinates in Decimal Degrees (4326)
-            var decimalDegreeFeature = new Feature(-96.834516, 33.150083);
+            try
+            {
+                // Create a feature with coordinates in Decimal Degrees (4326)
+                var decimalDegreeFeature = new Feature(-96.834516, 33.150083);
 
-            // Use the ProjectionCloudClient to convert between Decimal Degrees (4326) and Spherical Mercator (3857)
-            var sphericalMercatorFeature = await ReprojectAFeature(decimalDegreeFeature);
+                // Use the ProjectionCloudClient to convert between Decimal Degrees (4326) and Spherical Mercator (3857)
+                var sphericalMercatorFeature = await ReprojectAFeature(decimalDegreeFeature);
 
-            // Add the reprojected features to the map
-            await ClearMapAndAddFeaturesAsync(new Collection<Feature>() { sphericalMercatorFeature });
+                // Add the reprojected features to the map
+                await ClearMapAndAddFeaturesAsync(new Collection<Feature>() { sphericalMercatorFeature });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         private async void btnReprojectFeatures_Click(object sender, EventArgs e)
