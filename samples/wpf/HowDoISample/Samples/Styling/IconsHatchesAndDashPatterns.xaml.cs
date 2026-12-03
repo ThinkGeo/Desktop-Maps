@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -14,17 +15,18 @@ using ThinkGeo.UI.Wpf;
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// The classic GeoHatchStyle catalog as fill patterns: the picked hatch brush is registered
-    /// with MapStyle.Images under the name the document's fill-pattern uses.
+    /// Everything beyond a plain color: fill patterns from the classic GeoHatchStyle catalog, dashed and dash-dot lines,
+    /// and icons from a classic point style and from a PNG file - each image registered with MapStyle.Images under the
+    /// name the document uses.
     /// </summary>
-    public partial class HatchStyles
+    public partial class IconsHatchesAndDashPatterns
     {
         private readonly DispatcherTimer _applyTimer;
         private GeoHatchStyle _hatch = GeoHatchStyle.Cross;
         // Every restyle passes this same source: a document on its own has no data to draw.
-        private FeatureSourceVectorTileSource _parks;
+        private FeatureSourceVectorTileSource _frisco;
 
-        public HatchStyles()
+        public IconsHatchesAndDashPatterns()
         {
             InitializeComponent();
 
@@ -40,14 +42,18 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private void Map_Loaded(object sender, RoutedEventArgs e)
         {
             Map.MapUnit = GeographyUnit.Meter;
-            Map.CenterPoint = new PointShape(-10777610, 3909120);
-            Map.CurrentScale = 2260;
+            Map.CenterPoint = new PointShape(-10780000, 3912000);
+            Map.CurrentScale = 30000;
 
-            _parks = new FeatureSourceVectorTileSource();
-            _parks.FeatureSources.Add(new ShapeFileFeatureSource(SampleShared.Shapefile("Parks.shp"))
+            // Each shapefile is a source layer, named after its file.
+            _frisco = new FeatureSourceVectorTileSource();
+            foreach (var file in new[] { "Streets", "Parks", "Hike_Bike", "FriscoCityLimits", "Schools", "Hotels" })
             {
-                ProjectionConverter = new ProjectionConverter(2276, 3857),
-            });
+                _frisco.FeatureSources.Add(new ShapeFileFeatureSource(SampleShared.Shapefile(file + ".shp"))
+                {
+                    ProjectionConverter = new ProjectionConverter(2276, 3857),
+                });
+            }
 
             Map.Basemap = new GpuBasemap(ComposeStyle());
             _ = Map.RefreshAsync();
@@ -114,33 +120,36 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         }
 
         /// <summary>
-        /// The document plus the one image it names: the picked hatch, stroked into a pattern
-        /// image and registered as "hatch". The swatch shows that image, tiled at the size the
-        /// map draws it.
+        /// The document plus the three images it names. Together they are its sprite: a hatch
+        /// brush stroked into a pattern tile, a classic point style drawn once, and a PNG file.
         /// </summary>
         private MapStyle ComposeStyle()
         {
-            var style = new MapStyle(Editor.Text, _parks);
+            var style = new MapStyle(Editor.Text, _frisco);
             style.Images.Add("hatch", new GeoHatchBrush(_hatch, GeoColors.LightGray));
-
-            if (style.Images.TryGetImage("hatch", out var image, out _))
-            {
-                var preview = new BitmapImage();
-                preview.BeginInit();
-                preview.StreamSource = new System.IO.MemoryStream(image.GetImageBytes());
-                preview.CacheOption = BitmapCacheOption.OnLoad;
-                preview.CreateOptions = BitmapCreateOptions.PreservePixelFormat;
-                preview.EndInit();
-                Swatch.Background = new ImageBrush(preview)
-                {
-                    TileMode = TileMode.Tile,
-                    ViewportUnits = BrushMappingMode.Absolute,
-                    Viewport = new Rect(0, 0, preview.PixelWidth, preview.PixelHeight),
-                    Stretch = Stretch.Fill,
-                };
-            }
-
+            style.Images.Add("school", new PointStyle(PointSymbolType.Star, 18, GeoBrushes.Gold, new GeoPen(GeoColors.Black, 1)));
+            style.Images.Add("hotel", new GeoImage(Path.Combine(AppContext.BaseDirectory, "Resources", "marker.png")));
+            ShowSwatch(style);
             return style;
+        }
+
+        private void ShowSwatch(MapStyle style)
+        {
+            if (!style.Images.TryGetImage("hatch", out var image, out _)) return;
+
+            var preview = new BitmapImage();
+            preview.BeginInit();
+            preview.StreamSource = new MemoryStream(image.GetImageBytes());
+            preview.CacheOption = BitmapCacheOption.OnLoad;
+            preview.CreateOptions = BitmapCreateOptions.PreservePixelFormat;
+            preview.EndInit();
+            Swatch.Background = new ImageBrush(preview)
+            {
+                TileMode = TileMode.Tile,
+                ViewportUnits = BrushMappingMode.Absolute,
+                Viewport = new Rect(0, 0, preview.PixelWidth, preview.PixelHeight),
+                Stretch = Stretch.Fill,
+            };
         }
     }
 }

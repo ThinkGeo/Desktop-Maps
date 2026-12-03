@@ -1,4 +1,4 @@
-<UserControl x:Class="ThinkGeo.UI.Wpf.HowDoI.Samples.HatchStyles"
+<UserControl x:Class="ThinkGeo.UI.Wpf.HowDoI.Samples.IconsHatchesAndDashPatterns"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -18,9 +18,9 @@
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top" Margin="0,6,0,6">
                     <TextBlock FontSize="11" TextWrapping="Wrap"
-                               Text="The picked GeoHatchStyle is stroked into a small image and registered with MapStyle.Images as &quot;hatch&quot;, the name the document's fill-pattern uses. The swatch is that image, tiled at the size the map draws it. Hover a row to preview it."/>
+                               Text="Everything beyond a plain color. The document names three images - hatch, school and hotel - and the code registers them with MapStyle.Images, which is the document's sprite: a hatch brush, a classic point style drawn once, and a PNG file. The dashes are line-dasharray: one layer per kind of trail, and a dash-dot city limit."/>
                     <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                        <TextBlock Text="Hatch pattern:" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Text="Park hatch:" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,10,0"/>
                         <ComboBox x:Name="HatchPicker" Width="190" VerticalAlignment="Center"
                                   SelectionChanged="HatchPicker_SelectionChanged" DropDownClosed="HatchPicker_DropDownClosed">
                             <ComboBox.ItemContainerStyle>
@@ -32,7 +32,10 @@
                         <Border x:Name="Swatch" Width="44" Height="26" Margin="10,0,0,0" VerticalAlignment="Center"
                                 BorderBrush="#AAAAAA" BorderThickness="1"/>
                     </StackPanel>
+                    <TextBlock FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0"
+                               Text="The swatch is the hatch image, tiled at the size the map draws it. Hover a row to preview it."/>
                 </StackPanel>
+
                 <TextBlock DockPanel.Dock="Top" Text="style.json - edit it and the map follows"
                            FontWeight="SemiBold" FontSize="11.5" Margin="0,6,0,4"/>
                 <TextBlock x:Name="Status" DockPanel.Dock="Bottom" FontSize="11" Margin="0,4,0,6"
@@ -50,6 +53,13 @@
           "background-color": "#1F2226" }
     },
 
+    { "type": "line",
+      "source-layer": "Streets",
+      "paint": {
+          "line-color": "#3A4048",
+          "line-width": 1.5 }
+    },
+
     { "type": "fill",
       "source-layer": "Parks",
       "paint": {
@@ -59,18 +69,75 @@
     { "type": "line",
       "source-layer": "Parks",
       "paint": {
-          "line-color": "#5C8DFF",
+          "line-color": "#8FD19E",
+          "line-width": 1.5 }
+    },
+
+    { "type": "line",
+      "source-layer": "Hike_Bike",
+      "filter": ["==", ["get", "TYPE"], "Existing Sidewalk Max. 6'"],
+      "paint": {
+          "line-color": "#90A4AE",
+          "line-width": 1.5,
+          "line-dasharray": [1, 2] }
+    },
+
+    { "type": "line",
+      "source-layer": "Hike_Bike",
+      "filter": ["in", ["get", "TYPE"], ["literal", ["Existing Trail Min. 6'", "Existing Greenway Trail"]]],
+      "paint": {
+          "line-color": "#FFB74D",
           "line-width": 2.5 }
     },
 
-    { "type": "symbol",
-      "source-layer": "Parks",
-      "layout": {
-          "text-field": ["get", "NAME"],
-          "text-font": ["Noto Sans Bold"],
-          "text-size": 11 },
+    { "type": "line",
+      "source-layer": "Hike_Bike",
+      "filter": ["==", ["get", "TYPE"], "On-Street Bike Route"],
       "paint": {
-          "text-color": "#8FD19E" }
+          "line-color": "#4FC3F7",
+          "line-width": 3,
+          "line-dasharray": [4, 2] }
+    },
+
+    { "type": "line",
+      "source-layer": "Hike_Bike",
+      "filter": ["in", ["get", "TYPE"], ["literal", ["In Design or Under Construction", "Proposed Greenway Trail"]]],
+      "paint": {
+          "line-color": "#E57373",
+          "line-width": 3,
+          "line-dasharray": [0.5, 1.5] }
+    },
+
+    { "type": "line",
+      "source-layer": "FriscoCityLimits",
+      "paint": {
+          "line-color": "#CE93D8",
+          "line-width": 2.5,
+          "line-dasharray": [6, 2, 1, 2] }
+    },
+
+    { "type": "symbol",
+      "source-layer": "Schools",
+      "layout": {
+          "icon-image": "school",
+          "text-field": ["get", "NAME"],
+          "text-font": ["Noto Sans Regular"],
+          "text-size": 11,
+          "text-anchor": "top",
+          "text-offset": [0, 0.9],
+          "text-optional": true },
+      "paint": {
+          "text-color": "#FFE082",
+          "text-halo-color": "#1A1A1A",
+          "text-halo-width": 1.2 }
+    },
+
+    { "type": "symbol",
+      "source-layer": "Hotels",
+      "layout": {
+          "icon-image": "hotel",
+          "icon-anchor": "bottom",
+          "icon-allow-overlap": true }
     }
   ]
 }</TextBox>

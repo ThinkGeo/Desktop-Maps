@@ -173,10 +173,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "One world map styled five ways - by value, by range, by filter, by condition and by zoom level - each document editable while the map runs",
                 "SetStyleAsync", SampleDraws.Style, typeof(Samples.RenderBasedOnRules), () => new Samples.RenderBasedOnRules(),
                 aliases: "ValueStyle, ClassBreakStyle, FilterStyle, match, step, filter, case, zoom, minzoom, maxzoom, interpolate, render based on zoom level, ZoomLevelSet"),
-            new SampleEntry("Styling", "Hatch Styles", "HatchStyles.xaml.cs",
-                "Parks filled with any classic GeoHatchStyle pattern - the picked brush is registered through MapStyle.Images under the name the document's fill-pattern uses; hover a row to preview it",
-                "MapStyle.Images", SampleDraws.Style, typeof(Samples.HatchStyles), () => new Samples.HatchStyles(),
-                aliases: "GeoHatchStyle, GeoHatchBrush, HatchStyle, fill-pattern"),
+            new SampleEntry("Styling", "Icons, Hatches and Dash Patterns", "IconsHatchesAndDashPatterns.xaml.cs",
+                "Frisco drawn with everything beyond a plain color: hatched parks, trails dashed by kind, a dash-dot city limit, and icons from a classic point style and a PNG file",
+                "MapStyle.Images", SampleDraws.Style, typeof(Samples.IconsHatchesAndDashPatterns), () => new Samples.IconsHatchesAndDashPatterns(),
+                aliases: "Hatch Styles, HatchStyles, GeoHatchStyle, GeoHatchBrush, HatchStyle, fill-pattern, line-pattern, line-dasharray, dash, dashed line, icon-image, sprite, icon, PNG icon, PointStyle icon, symbol"),
             // Labels as the subject: each behavior set up on data crafted to show it, and
             // where the letters come from when there is no network.
             new SampleEntry("Styling", "Labels and Fonts", "LabelsAndFonts.xaml.cs",

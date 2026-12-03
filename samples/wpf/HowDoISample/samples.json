@@ -173,12 +173,12 @@
         "service": ""
       },
       {
-        "id": "HatchStyles",
-        "title": "Hatch Styles",
-        "description": "Parks filled with any classic GeoHatchStyle pattern - the picked brush is registered through MapStyle.Images under the name the document's fill-pattern uses; hover a row to preview it",
-        "source": "Samples/Styling/HatchStyles",
+        "id": "IconsHatchesAndDashPatterns",
+        "title": "Icons, Hatches and Dash Patterns",
+        "description": "Frisco drawn with everything beyond a plain color: hatched parks, trails dashed by kind, a dash-dot city limit, and icons from a classic point style and a PNG file",
+        "source": "Samples/Styling/IconsHatchesAndDashPatterns",
         "keyApi": "MapStyle.Images",
-        "aliases": "GeoHatchStyle, GeoHatchBrush, HatchStyle, fill-pattern",
+        "aliases": "Hatch Styles, HatchStyles, GeoHatchStyle, GeoHatchBrush, HatchStyle, fill-pattern, line-pattern, line-dasharray, dash, dashed line, icon-image, sprite, icon, PNG icon, PointStyle icon, symbol",
         "draws": "Style",
         "service": ""
       },
