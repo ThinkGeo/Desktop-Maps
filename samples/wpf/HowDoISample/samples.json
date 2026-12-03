@@ -568,12 +568,12 @@
     "title": "Cloud Services",
     "children": [
       {
-        "id": "Geocoding",
-        "title": "Geocoding",
-        "description": "Type an address to see the matches listed and drawn on the map, or click the map to list the addresses and places around that point",
-        "source": "Samples/CloudServices/Geocoding",
+        "id": "GeocodingAndTimeZones",
+        "title": "Geocoding and Time Zones",
+        "description": "Type an address to see the matches on the map, or click the map for the addresses and places around that point and the time zone it is in, with the local time",
+        "source": "Samples/CloudServices/GeocodingAndTimeZones",
         "keyApi": "GeocodingCloudClient",
-        "aliases": "Reverse Geocoding, ReverseGeocoding, ReverseGeocodingCloudClient, SearchPointAsync, CloudGeocodingOptions, CloudReverseGeocodingOptions, address search, geocode, reverse geocode",
+        "aliases": "Geocoding, Reverse Geocoding, ReverseGeocoding, ReverseGeocodingCloudClient, SearchPointAsync, CloudGeocodingOptions, CloudReverseGeocodingOptions, address search, geocode, reverse geocode, Time Zone, Timezone, TimeZoneCloudClient, GetTimeZoneByCoordinateAsync, local time, daylight saving time",
         "draws": "Style",
         "service": ""
       },
@@ -594,16 +594,6 @@
         "source": "Samples/CloudServices/Elevation",
         "keyApi": "ElevationCloudClient",
         "aliases": "GetElevationOfLineAsync, GetElevationOfAreaAsync, GetElevationOfPointAsync, height, elevation profile",
-        "draws": "Style + overlay",
-        "service": ""
-      },
-      {
-        "id": "Timezone",
-        "title": "Time Zone",
-        "description": "Click anywhere to see its time zone drawn on the map, with the local time and whether daylight saving time is on",
-        "source": "Samples/CloudServices/Timezone",
-        "keyApi": "TimeZoneCloudClient",
-        "aliases": "Timezone, GetTimeZoneByCoordinateAsync, local time",
         "draws": "Style + overlay",
         "service": ""
       }

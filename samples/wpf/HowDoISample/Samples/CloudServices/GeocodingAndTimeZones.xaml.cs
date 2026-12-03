@@ -12,20 +12,23 @@ using ThinkGeo.UI.Wpf;
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// Find addresses and places by name, or click the map to find the addresses and places around a point.
+    /// Find addresses and places by name, or click the map to find the addresses and places around a point
+    /// and the time zone it is in, with the local time there.
     /// </summary>
-    public partial class Geocoding
+    public partial class GeocodingAndTimeZones
     {
         private bool _reverse;
         private GeocodingCloudClient _geocodingCloudClient;
         private ReverseGeocodingCloudClient _reverseGeocodingCloudClient;
+        private TimeZoneCloudClient _timeZoneCloudClient;
+        private readonly DynamicSource _timeZoneArea = new DynamicSource();
         private readonly DynamicSource _searchedArea = new DynamicSource();
         private readonly DynamicSource _selectedResult = new DynamicSource();
 
         // The map is in Spherical Mercator (3857); people read and type latitude and longitude (4326).
         private readonly ProjectionConverter _latLon = new ProjectionConverter(3857, 4326);
 
-        public Geocoding()
+        public GeocodingAndTimeZones()
         {
             InitializeComponent();
         }
@@ -37,6 +40,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var style = new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) });
             style.Images.Add("center", new PointStyle(PointSymbolType.Cross, 20, GeoBrushes.Red));
             style.Images.Add("match", new PointStyle(PointSymbolType.Star, 24, GeoBrushes.MediumPurple, GeoPens.Purple));
+            style.AddDynamic(_timeZoneArea);
             style.AddDynamic(_searchedArea);
             style.AddDynamic(_selectedResult);
             Map.Basemap = new GpuBasemap(style);
@@ -50,6 +54,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 ClientSecret = SampleShared.ClientSecret,
             };
             _reverseGeocodingCloudClient = new ReverseGeocodingCloudClient
+            {
+                ClientId = SampleShared.ClientId,
+                ClientSecret = SampleShared.ClientSecret,
+            };
+            _timeZoneCloudClient = new TimeZoneCloudClient
             {
                 ClientId = SampleShared.ClientId,
                 ClientSecret = SampleShared.ClientSecret,
@@ -69,6 +78,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Status.Text = _reverse ? "Click the map, or type a location and search." : string.Empty;
 
             Results.ItemsSource = null;
+            TimeZoneText.Visibility = Visibility.Collapsed;
+            _timeZoneArea.Clear();
             _searchedArea.Clear();
             _selectedResult.Clear();
         }
@@ -100,7 +111,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 }
 
                 var point = _latLon.ConvertToInternalProjection(longitude, latitude);
-                await ReverseGeocodeAsync(new PointShape(point.X, point.Y));
+                await DescribePointAsync(new PointShape(point.X, point.Y));
             }
             catch (Exception ex)
             {
@@ -117,7 +128,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 var latLon = _latLon.ConvertToExternalProjection(e.WorldLocation.X, e.WorldLocation.Y);
                 TxtCoordinates.Text = FormattableString.Invariant($"{latLon.Y:0.000000}, {latLon.X:0.000000}");
-                await ReverseGeocodeAsync(e.WorldLocation);
+                await DescribePointAsync(e.WorldLocation);
             }
             catch (Exception ex)
             {
@@ -181,6 +192,30 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             }
         }
 
+        // The two services are asked at once: what is around the point, and its time zone.
+        private Task DescribePointAsync(PointShape point)
+        {
+            return Task.WhenAll(ReverseGeocodeAsync(point), ShowTimeZoneAsync(point));
+        }
+
+        /// <summary>
+        /// The time zone at the point: its name, the local time there, and the area it covers.
+        /// </summary>
+        private async Task ShowTimeZoneAsync(PointShape point)
+        {
+            TimeZoneText.Visibility = Visibility.Visible;
+            TimeZoneText.Text = "Time zone: asking...";
+            _timeZoneArea.Clear();
+
+            // The point is in the map's Spherical Mercator (3857), so the service is told so.
+            var result = await _timeZoneCloudClient.GetTimeZoneByCoordinateAsync(point.X, point.Y, 3857);
+            TimeZoneText.Text = $"Time zone: {result.TimeZone}\nLocal time: {result.CurrentLocalTime}\nDaylight saving time: {(result.DaylightSavingsActive ? "yes" : "no")}";
+
+            // The zone's shape comes back in latitude and longitude (4326).
+            _timeZoneArea.SetArea("zone", new Feature(_latLon.ConvertToInternalProjection(result.Shape)),
+                new GeoColor(20, GeoColors.Gold), new GeoColor(160, GeoColors.Gold), 2f);
+        }
+
         private async Task ReverseGeocodeAsync(PointShape point)
         {
             if (!int.TryParse(TxtSearchRadius.Text, out var searchRadius) || searchRadius <= 0)
@@ -229,9 +264,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 location.Address = location.LocationName;
             }
 
-            Status.Text = result.BestMatchLocation == null
+            var best = result.BestMatchLocation;
+            Status.Text = best == null
                 ? "No address or place was found within the search radius."
-                : "Best match: " + result.BestMatchLocation.Address;
+                : "Best match: " + (string.IsNullOrWhiteSpace(best.Address) ? best.LocationName : best.Address);
             Results.ItemsSource = nearby;
 
             await FitAsync(searched.GetBoundingBox());

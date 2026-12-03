@@ -1,6 +1,6 @@
 # The How Do I Gallery for WPF
 
-One WPF app with a menu of 59 samples, each covering one kind of task a ThinkGeo map can do, with its
+One WPF app with a menu of 58 samples, each covering one kind of task a ThinkGeo map can do, with its
 source beside the map. Every sample draws its map on the GPU, from a style document, through
 `GpuBasemap` - `ThinkGeo.UI.Wpf` and `ThinkGeo.Gpu` **15.1.0**.
 
@@ -64,10 +64,9 @@ source beside the map. Every sample draws its map on the GPU, from a style docum
 |  | [Cross the Dateline](Samples/Projections/CrossTheDateline.xaml.cs) | A flight from Los Angeles to Shanghai over the antimeridian: route, corridor and aircraft stored with continuous longitudes, whole on the globe and whole on both sides of the seam in Web Mercator | `DisplayProjection.Globe` |
 |  | [Measure in the Right Projection](Samples/Projections/MeasureInTheRightProjection.xaml.cs) | Drag Greenland toward the equator: the ground it covers never changes, the area Web Mercator gives it falls from several times too big to the truth | `ProjectionConverter` |
 |  | [CPU vs GPU Projection](Samples/Projections/CpuVsGpuProjection.xaml.cs) | The same world shapefile projected by the CPU as it is read on the left and by the GPU as it is drawn on the right, with what each switch costs | `ProjectionConverter` |
-| Cloud Services | [Geocoding](Samples/CloudServices/Geocoding.xaml.cs) | Type an address to see the matches listed and drawn on the map, or click the map to list the addresses and places around that point | `GeocodingCloudClient` |
+| Cloud Services | [Geocoding and Time Zones](Samples/CloudServices/GeocodingAndTimeZones.xaml.cs) | Type an address to see the matches on the map, or click the map for the addresses and places around that point and the time zone it is in, with the local time | `GeocodingCloudClient` |
 |  | [Routing and Drive-Time Areas](Samples/CloudServices/Routing.xaml.cs) | Driving directions through five stops, in the order given or in the shortest order, or the areas you can reach in 15 to 60 minutes from a point you click | `RoutingCloudClient` |
 |  | [Elevation](Samples/CloudServices/Elevation.xaml.cs) | Draw a point, a line or an area and see the elevation along it, with the average, highest and lowest | `ElevationCloudClient` |
-|  | [Time Zone](Samples/CloudServices/Timezone.xaml.cs) | Click anywhere to see its time zone drawn on the map, with the local time and whether daylight saving time is on | `TimeZoneCloudClient` |
 | Printing & Export | [Print the Map](Samples/PrintingAndExport/PrintTheMap.xaml.cs) | A page of map, legend, scale bar, title and table you can rearrange on screen, then save as a PDF; the map can come from feature layers or from a style document | `PrinterLayoutDocument` |
 |  | [Export an Image](Samples/PrintingAndExport/ExportAnImage.xaml.cs) | Save the map as a PNG - a snapshot of what is on screen, or layers drawn off screen into an image - with a world file if you want it placed in a GIS | `GetSnapshot` |
 | Extending the SDK | [Custom Feature Source](Samples/ExtendingTheSdk/CustomFeatureSources.xaml.cs) | Points read from a CSV file by a FeatureSource subclass, drawn by the style document like any built-in source | `GetAllFeaturesCore` |

@@ -383,10 +383,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 aliases: "CPU vs GPU projection, side by side, CpuVsGpuProjection, DisplayProjection, datum"),
 
             // ---- Cloud Services ----
-            new SampleEntry("Cloud Services", "Geocoding", "Geocoding.xaml.cs",
-                "Type an address to see the matches listed and drawn on the map, or click the map to list the addresses and places around that point",
-                "GeocodingCloudClient", SampleDraws.Style, typeof(Samples.Geocoding), () => new Samples.Geocoding(),
-                aliases: "Reverse Geocoding, ReverseGeocoding, ReverseGeocodingCloudClient, SearchPointAsync, CloudGeocodingOptions, CloudReverseGeocodingOptions, address search, geocode, reverse geocode"),
+            new SampleEntry("Cloud Services", "Geocoding and Time Zones", "GeocodingAndTimeZones.xaml.cs",
+                "Type an address to see the matches on the map, or click the map for the addresses and places around that point and the time zone it is in, with the local time",
+                "GeocodingCloudClient", SampleDraws.Style, typeof(Samples.GeocodingAndTimeZones), () => new Samples.GeocodingAndTimeZones(),
+                aliases: "Geocoding, Reverse Geocoding, ReverseGeocoding, ReverseGeocodingCloudClient, SearchPointAsync, CloudGeocodingOptions, CloudReverseGeocodingOptions, address search, geocode, reverse geocode, " +
+                    "Time Zone, Timezone, TimeZoneCloudClient, GetTimeZoneByCoordinateAsync, local time, daylight saving time"),
             new SampleEntry("Cloud Services", "Routing and Drive-Time Areas", "Routing.xaml.cs",
                 "Driving directions through five stops, in the order given or in the shortest order, or the areas you can reach in 15 to 60 minutes from a point you click",
                 "RoutingCloudClient", SampleDraws.Style, typeof(Samples.Routing), () => new Samples.Routing(),
@@ -395,10 +396,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "Draw a point, a line or an area and see the elevation along it, with the average, highest and lowest",
                 "ElevationCloudClient", SampleDraws.StyleAndOverlay, typeof(Samples.Elevation), () => new Samples.Elevation(),
                 aliases: "GetElevationOfLineAsync, GetElevationOfAreaAsync, GetElevationOfPointAsync, height, elevation profile"),
-            new SampleEntry("Cloud Services", "Time Zone", "Timezone.xaml.cs",
-                "Click anywhere to see its time zone drawn on the map, with the local time and whether daylight saving time is on",
-                "TimeZoneCloudClient", SampleDraws.StyleAndOverlay, typeof(Samples.Timezone), () => new Samples.Timezone(),
-                aliases: "Timezone, GetTimeZoneByCoordinateAsync, local time"),
 
             // ---- Printing & Export ----
             new SampleEntry("Printing & Export", "Print the Map", "PrintTheMap.xaml.cs",
