@@ -1,6 +1,6 @@
 # The How Do I Gallery for WPF
 
-One WPF app with a menu of 60 samples, each covering one kind of task a ThinkGeo map can do, with its
+One WPF app with a menu of 61 samples, each covering one kind of task a ThinkGeo map can do, with its
 source beside the map. Every sample draws its map on the GPU, from a style document, through
 `GpuBasemap` - `ThinkGeo.UI.Wpf` and `ThinkGeo.Gpu` **15.1.0**.
 
@@ -72,6 +72,7 @@ source beside the map. Every sample draws its map on the GPU, from a style docum
 | Printing & Export | [Print the Map](Samples/PrintingAndExport/PrintTheMap.xaml.cs) | A page of map, legend, scale bar, title and table you can rearrange on screen, then save as a PDF; the map can come from feature layers or from a style document | `PrinterLayoutDocument` |
 |  | [Export an Image](Samples/PrintingAndExport/ExportAnImage.xaml.cs) | Save the map as a PNG - a snapshot of what is on screen, or layers drawn off screen into an image - with a world file if you want it placed in a GIS | `GetSnapshot` |
 | Extending the SDK | [Custom Feature Source](Samples/ExtendingTheSdk/CustomFeatureSources.xaml.cs) | Points read from a CSV file by a FeatureSource subclass, drawn by the style document like any built-in source | `GetAllFeaturesCore` |
+|  | [Custom Tile Source](Samples/ExtendingTheSdk/CustomTileSource.xaml.cs) | Raster tiles made in code by a RasterTileSource subclass: the tile grid with each tile's z/x/y address over the basemap, or the Mandelbrot set computed for each tile | `RasterTileSource` |
 |  | [Handle Tile Failures](Samples/ExtendingTheSdk/HandleTileFailures.xaml.cs) | An aerial layer whose key is wrong fails every tile; TileLoadFailed reports each failure, raster and vector tiles alike (e.Kind), and the handler chooses what is drawn in its place and whether it is asked for again | `TileLoadFailed` |
 |  | [Custom Adornment Layer](Samples/ExtendingTheSdk/CustomAdornmentLayer.xaml.cs) | Range rings around the center of the view, drawn over the map by an AdornmentLayer subclass that paints straight onto the canvas | `AdornmentLayer` |
 

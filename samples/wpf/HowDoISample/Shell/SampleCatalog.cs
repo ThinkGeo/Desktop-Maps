@@ -422,6 +422,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 aliases: "Custom Feature Sources, SimpleCsvFeatureSource, FeatureSource, FeatureSourceVectorTileSource, CSV, custom data source"),
             // Deciding what happens when a tile fails is a hook into the SDK's own
             // loop, the same kind of thing as the custom source and layer around it.
+            new SampleEntry("Extending the SDK", "Custom Tile Source", "CustomTileSource.xaml.cs",
+                "Raster tiles made in code by a RasterTileSource subclass: the tile grid with each tile's z/x/y address over the basemap, or the Mandelbrot set computed for each tile",
+                "RasterTileSource", SampleDraws.Style, typeof(Samples.CustomTileSource), () => new Samples.CustomTileSource(),
+                aliases: "GetTileImageAsyncCore, custom raster source, generated tiles, procedural tiles, tile grid, z/x/y, debug tiles, Mandelbrot, GeoCanvas, GeoImage, AddRaster"),
             new SampleEntry("Extending the SDK", "Handle Tile Failures", "HandleTileFailures.xaml.cs",
                 "An aerial layer whose key is wrong fails every tile; TileLoadFailed reports each failure, raster and vector tiles alike (e.Kind), and the handler chooses what is drawn in its place and whether it is asked for again",
                 "TileLoadFailed", SampleDraws.Style, typeof(Samples.HandleTileFailures), () => new Samples.HandleTileFailures(),

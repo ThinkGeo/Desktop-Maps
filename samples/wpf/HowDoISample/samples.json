@@ -658,6 +658,16 @@
         "service": ""
       },
       {
+        "id": "CustomTileSource",
+        "title": "Custom Tile Source",
+        "description": "Raster tiles made in code by a RasterTileSource subclass: the tile grid with each tile's z/x/y address over the basemap, or the Mandelbrot set computed for each tile",
+        "source": "Samples/ExtendingTheSdk/CustomTileSource",
+        "keyApi": "RasterTileSource",
+        "aliases": "GetTileImageAsyncCore, custom raster source, generated tiles, procedural tiles, tile grid, z/x/y, debug tiles, Mandelbrot, GeoCanvas, GeoImage, AddRaster",
+        "draws": "Style",
+        "service": ""
+      },
+      {
         "id": "HandleTileFailures",
         "title": "Handle Tile Failures",
         "description": "An aerial layer whose key is wrong fails every tile; TileLoadFailed reports each failure, raster and vector tiles alike (e.Kind), and the handler chooses what is drawn in its place and whether it is asked for again",
