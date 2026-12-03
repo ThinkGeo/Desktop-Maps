@@ -86,9 +86,9 @@
 <Run FontWeight="SemiBold">Fields</Run> - a grid of values, wind, readings at points: GridSource, VectorFieldSource, PointValueSource. (Weather Radar, Grids and Alerts; Isolines.)</TextBlock>
 
             <TextBlock Style="{StaticResource H2}" Text="Where the classic overlays still belong"/>
-            <TextBlock Style="{StaticResource Body}" xml:space="preserve"><Run FontWeight="SemiBold">Content made from the whole view</Run> - graticule lines, whose spacing and edge labels follow the viewport. (Graticule Lines and Legend.)
+            <TextBlock Style="{StaticResource Body}" xml:space="preserve"><Run FontWeight="SemiBold">Content made from the whole view</Run> - graticule lines, whose spacing and edge labels follow the viewport. (Graticule Lines.)
 <Run FontWeight="SemiBold">WPF elements and interaction</Run> - markers (any WPF content; tens of them, not thousands), popups, drawing and editing shapes, measuring, scale bars, legends and north arrows. (Markers &amp; Popups, Draw &amp; Edit, Map Tools &amp; Adornments.)
-<Run FontWeight="SemiBold">Drawing only the classic layers do</Run> - S-52 nautical charts, raster tiles reprojected as they are read, and the keyed commercial raster providers. (Nautical Charts, Reproject a Raster.)
+<Run FontWeight="SemiBold">Drawing only the classic layers do</Run> - S-52 nautical charts, raster tiles reprojected as they are read, and the keyed commercial raster providers. (Nautical Charts (S-57), Reproject a Raster.)
 Printing is not on this list: MapStyleAsyncLayer draws a style document wherever a classic layer can be drawn, a printed page included. (Print the Map.)</TextBlock>
 
             <TextBlock Style="{StaticResource H2}" Text="When the map tilts"/>
