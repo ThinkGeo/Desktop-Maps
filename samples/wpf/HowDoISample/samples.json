@@ -488,12 +488,12 @@
     "title": "Shapes & Spatial Queries",
     "children": [
       {
-        "id": "GetDataFromFeatures",
-        "title": "Get Data from Features",
-        "description": "Click a Frisco park to read its column values in a popup, or list every park's columns and pick one",
-        "source": "Samples/ShapesAndSpatialQueries/GetDataFromFeatures",
-        "keyApi": "ColumnValues",
-        "aliases": "identify feature on click, Get Data from One Feature, GetDataFromOneFeature, Get Data from All Features, GetDataFromAllFeatures, GetFeaturesContaining, SpatialQuery, GetAllFeatures, PopupOverlay, attributes",
+        "id": "IdentifyAndQueryFeatures",
+        "title": "Identify and Query Features",
+        "description": "Select Frisco's parks by a click, a box or their attributes, see them highlighted, and read their columns in a table that flies the map to each",
+        "source": "Samples/ShapesAndSpatialQueries/IdentifyAndQueryFeatures",
+        "keyApi": "GetFeaturesByColumnValue",
+        "aliases": "Get Data from Features, GetDataFromFeatures, identify feature on click, Get Data from One Feature, GetDataFromOneFeature, Get Data from All Features, GetDataFromAllFeatures, select, selection, highlight, attribute query, ColumnValues, SpatialQuery, GetAllFeatures, TrackOverlay, TrackMode.Rectangle, box select, DynamicSource.SetArea, DataGrid",
         "draws": "Style + overlay",
         "service": ""
       },

@@ -19,7 +19,7 @@
         <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"/>
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">
-            <DockPanel Width="270">
+            <DockPanel>
                 <StackPanel DockPanel.Dock="Top">
                     <TextBlock Text="Service" FontWeight="SemiBold" Margin="0,8,0,4"/>
                     <RadioButton x:Name="WmsService" Content="WMS - NASA GIBS, the Earth by day" GroupName="service" IsChecked="True" Margin="0,2" Checked="Service_Checked"/>

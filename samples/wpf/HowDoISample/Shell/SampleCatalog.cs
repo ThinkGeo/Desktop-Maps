@@ -332,10 +332,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 aliases: "Edit Features with Snapping, EditWithSnapping, Edit with Constraints, EditWithConstraints, VertexAddingEditInteractiveOverlayEventArgs, snap, snapping, VertexMoving, VertexAdding, VertexMoved, Cancel, tolerance, minimum vertex spacing, rectangle constraint, exact coordinates"),
 
             // ---- Shapes & Spatial Queries ----
-            new SampleEntry("Shapes & Spatial Queries", "Get Data from Features", "GetDataFromFeatures.xaml.cs",
-                "Click a Frisco park to read its column values in a popup, or list every park's columns and pick one",
-                "ColumnValues", SampleDraws.StyleAndOverlay, typeof(Samples.GetDataFromFeatures), () => new Samples.GetDataFromFeatures(),
-                aliases: "identify feature on click, Get Data from One Feature, GetDataFromOneFeature, Get Data from All Features, GetDataFromAllFeatures, GetFeaturesContaining, SpatialQuery, GetAllFeatures, PopupOverlay, attributes"),
+            // Extends "Get Data from Features": reading a feature's columns is half of it; selecting
+            // by click, box or attributes, and showing the selection, is the other half.
+            new SampleEntry("Shapes & Spatial Queries", "Identify and Query Features", "IdentifyAndQueryFeatures.xaml.cs",
+                "Select Frisco's parks by a click, a box or their attributes, see them highlighted, and read their columns in a table that flies the map to each",
+                "GetFeaturesByColumnValue", SampleDraws.StyleAndOverlay, typeof(Samples.IdentifyAndQueryFeatures), () => new Samples.IdentifyAndQueryFeatures(),
+                aliases: "Get Data from Features, GetDataFromFeatures, identify feature on click, Get Data from One Feature, GetDataFromOneFeature, Get Data from All Features, GetDataFromAllFeatures, " +
+                    "select, selection, highlight, attribute query, ColumnValues, SpatialQuery, GetAllFeatures, TrackOverlay, TrackMode.Rectangle, box select, DynamicSource.SetArea, DataGrid"),
             new SampleEntry("Shapes & Spatial Queries", "Find Features by Spatial Relation", "FindFeaturesBySpatialRelation.xaml.cs",
                 "Pick a relation and see which of Frisco's zoning parcels match the point, line or polygon you draw - and, for equal, which subdivision plats were recorded again with the same boundary",
                 "QueryTools", SampleDraws.StyleAndOverlay, typeof(Samples.FindFeaturesBySpatialRelation), () => new Samples.FindFeaturesBySpatialRelation(),

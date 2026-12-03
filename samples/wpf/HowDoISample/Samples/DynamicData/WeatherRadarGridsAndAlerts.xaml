@@ -95,7 +95,7 @@
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel Width="250">
+                <StackPanel>
                     <TextBlock Text="Layers" FontWeight="SemiBold" Margin="0,8,0,4"/>
                     <CheckBox x:Name="RadarLayer" Content="Radar - the last half hour" IsChecked="True" Margin="0,2" Checked="Layer_Changed" Unchecked="Layer_Changed"/>
                     <CheckBox x:Name="SkyLayer" Content="Sky cover forecast" Margin="0,2" Checked="Layer_Changed" Unchecked="Layer_Changed"/>
