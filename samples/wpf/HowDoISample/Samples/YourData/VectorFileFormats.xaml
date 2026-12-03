@@ -9,7 +9,9 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
         <!-- One document draws them all: every format arrives under the same
-             source-layer name, so the rules never mention which file it came from. -->
+             source-layer name, so the rules never mention which file it came from.
+             A GPX file's tracks are its lines; GpxFeatureSource also returns each
+             track point as a point with IsWayPoint "0", and the circles leave those out. -->
         <sys:String x:Key="StyleJson" xml:space="preserve">{
   "layers": [
 
@@ -30,7 +32,9 @@
 
     { "type": "circle",
       "source-layer": "data",
-      "filter": ["==", ["geometry-type"], "Point"],
+      "filter": ["all",
+          ["==", ["geometry-type"], "Point"],
+          ["!=", ["get", "IsWayPoint"], "0"]],
       "paint": {
           "circle-radius": 4,
           "circle-color": "#C0392B",
