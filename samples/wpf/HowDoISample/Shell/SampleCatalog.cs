@@ -95,16 +95,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI
             // From here down the server sends features rather than tiles -
             // geometry and attributes you style yourself, which is why these
             // rows lead straight into Styling.
-            new SampleEntry("Maps from a Service - Vector", "WFS", "Wfs.xaml.cs",
-                "Dutch cadastral parcels from PDOK's WFS V2 service merged into the basemap style, numbered from their own attributes once you zoom in",
-                "WfsV2AsyncFeatureSource", SampleDraws.Style, typeof(Samples.Wfs), () => new Samples.Wfs(),
-                aliases: "Web Feature Service, WfsV2AsyncFeatureSource, WfsV2FeatureSource, MinDataZoom, FeatureSourceVectorTileSource, PDOK, cadastre",
-                service: "PDOK"),
-            new SampleEntry("Maps from a Service - Vector", "OGC API Feature Server", "OgcApiFeatureServer.xaml.cs",
-                "The named places of Spain from IGN's OGC API Features service, merged into the basemap style as dots labeled from their own attributes",
-                "OgcApiAsyncFeatureSource", SampleDraws.Style, typeof(Samples.OgcApiFeatureServer), () => new Samples.OgcApiFeatureServer(),
-                aliases: "OGC API Features, OgcApiAsyncFeatureSource, OgcApiFeatureSource, MinDataZoom, IGN, named places",
-                service: "IGN Spain"),
+            new SampleEntry("Maps from a Service - Vector", "WFS and OGC API Features", "WfsAndOgcApiFeatures.xaml.cs",
+                "Pick a layer from a WFS or an OGC API Features service, read the features in the view or under a click, and filter them by their attributes",
+                "WfsV2AsyncFeatureSource", SampleDraws.Style, typeof(Samples.WfsAndOgcApiFeatures), () => new Samples.WfsAndOgcApiFeatures(),
+                aliases: "WFS, Wfs, Web Feature Service, WfsV2FeatureSource, WfsV2AsyncLayer.GetLayersAsync, GetCapabilities, PDOK, cadastre, " +
+                    "OGC API Feature Server, OgcApiFeatureServer, OGC API Features, OgcApiAsyncFeatureSource, OgcApiFeatureSource, collections, IGN, named places, " +
+                    "MinDataZoom, FeatureSourceVectorTileSource, GetFeaturesInsideBoundingBoxAsync, attribute filter, DataTable",
+                service: "PDOK, IGN Spain"),
 
             // One row for the turn-key providers, where four (ThinkGeo Raster Map, Open
             // Street Map, XYZ Tile Server, and a documentation page for the bring-your-own-key

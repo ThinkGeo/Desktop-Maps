@@ -1,6 +1,6 @@
 # The How Do I Gallery for WPF
 
-One WPF app with a menu of 63 samples, each covering one kind of task a ThinkGeo map can do, with its
+One WPF app with a menu of 62 samples, each covering one kind of task a ThinkGeo map can do, with its
 source beside the map. Every sample draws its map on the GPU, from a style document, through
 `GpuBasemap` - `ThinkGeo.UI.Wpf` and `ThinkGeo.Gpu` **15.1.0**.
 
@@ -19,8 +19,7 @@ source beside the map. Every sample draws its map on the GPU, from a style docum
 |  | [Migrate a Classic Layer](Samples/StartHere/MigrateAClassicLayer.xaml.cs) | Translate FeatureLayers styled on their ZoomLevelSets and add them to a MapStyle, beside the classic renderer drawing the same layers, with what does not translate listed | `AddFeatureLayer` |
 |  | [Frequently Asked Questions](Samples/StartHere/FaqViewer.cs) | Which gallery to open, style document or classic overlays, API keys, tile caches, blank maps, style.json errors, touch, canceling async calls and click events | `MarkdownDocumentViewer` |
 | Maps from a Service - Vector | [Vector Map Providers](Samples/MapsFromAServiceVector/VectorMapProviders.xaml.cs) | ThinkGeo Cloud (light, dark) and OpenFreeMap's free keyless styles, any MVT server by the URL of its style document, and the keyed providers - Mapbox, Esri, TomTom and more - as a page of their style URLs | `ThinkGeoVectorTileSource` |
-|  | [WFS](Samples/MapsFromAServiceVector/Wfs.xaml.cs) | Dutch cadastral parcels from PDOK's WFS V2 service merged into the basemap style, numbered from their own attributes once you zoom in | `WfsV2AsyncFeatureSource` |
-|  | [OGC API Feature Server](Samples/MapsFromAServiceVector/OgcApiFeatureServer.xaml.cs) | The named places of Spain from IGN's OGC API Features service, merged into the basemap style as dots labeled from their own attributes | `OgcApiAsyncFeatureSource` |
+|  | [WFS and OGC API Features](Samples/MapsFromAServiceVector/WfsAndOgcApiFeatures.xaml.cs) | Pick a layer from a WFS or an OGC API Features service, read the features in the view or under a click, and filter them by their attributes | `WfsV2AsyncFeatureSource` |
 | Maps from a Service - Raster | [Raster Map Providers](Samples/MapsFromAServiceRaster/RasterMapProviders.xaml.cs) | ThinkGeo Cloud (light, dark, aerial, hybrid), OpenStreetMap and any {z}/{x}/{y} tile server you type the URL of, one tile source each, and the keyed providers - Azure Maps, Google Maps, HERE and Mapbox - as a page of their classes and one-line usage | `ThinkGeoRasterTileSource` |
 |  | [WMS and WMTS](Samples/MapsFromAServiceRaster/WmsAndWmts.xaml.cs) | A WMS layer picked from the server's capabilities and asked for a day of your choosing, or a WMTS server's tiles as the basemap | `WmsRasterTileSource` |
 | Your Data | [Vector File Formats](Samples/YourData/VectorFileFormats.xaml.cs) | Open a vector file - a shapefile, GeoJSON, KML, GPX, MapInfo TAB, TinyGeo, CAD, a GeoPDF - or features built in code, all drawn by one style; reading the format is the only line that differs | `FeatureSourceVectorTileSource` |

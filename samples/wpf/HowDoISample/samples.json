@@ -58,24 +58,14 @@
         "service": "OpenFreeMap"
       },
       {
-        "id": "Wfs",
-        "title": "WFS",
-        "description": "Dutch cadastral parcels from PDOK's WFS V2 service merged into the basemap style, numbered from their own attributes once you zoom in",
-        "source": "Samples/MapsFromAServiceVector/Wfs",
+        "id": "WfsAndOgcApiFeatures",
+        "title": "WFS and OGC API Features",
+        "description": "Pick a layer from a WFS or an OGC API Features service, read the features in the view or under a click, and filter them by their attributes",
+        "source": "Samples/MapsFromAServiceVector/WfsAndOgcApiFeatures",
         "keyApi": "WfsV2AsyncFeatureSource",
-        "aliases": "Web Feature Service, WfsV2AsyncFeatureSource, WfsV2FeatureSource, MinDataZoom, FeatureSourceVectorTileSource, PDOK, cadastre",
+        "aliases": "WFS, Wfs, Web Feature Service, WfsV2FeatureSource, WfsV2AsyncLayer.GetLayersAsync, GetCapabilities, PDOK, cadastre, OGC API Feature Server, OgcApiFeatureServer, OGC API Features, OgcApiAsyncFeatureSource, OgcApiFeatureSource, collections, IGN, named places, MinDataZoom, FeatureSourceVectorTileSource, GetFeaturesInsideBoundingBoxAsync, attribute filter, DataTable",
         "draws": "Style",
-        "service": "PDOK"
-      },
-      {
-        "id": "OgcApiFeatureServer",
-        "title": "OGC API Feature Server",
-        "description": "The named places of Spain from IGN's OGC API Features service, merged into the basemap style as dots labeled from their own attributes",
-        "source": "Samples/MapsFromAServiceVector/OgcApiFeatureServer",
-        "keyApi": "OgcApiAsyncFeatureSource",
-        "aliases": "OGC API Features, OgcApiAsyncFeatureSource, OgcApiFeatureSource, MinDataZoom, IGN, named places",
-        "draws": "Style",
-        "service": "IGN Spain"
+        "service": "PDOK, IGN Spain"
       }
     ]
   },
