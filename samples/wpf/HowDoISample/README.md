@@ -1,6 +1,6 @@
 # The How Do I Gallery for WPF
 
-One WPF app with a menu of 58 samples, each covering one kind of task a ThinkGeo map can do, with its
+One WPF app with a menu of 59 samples, each covering one kind of task a ThinkGeo map can do, with its
 source beside the map. Every sample draws its map on the GPU, from a style document, through
 `GpuBasemap` - `ThinkGeo.UI.Wpf` and `ThinkGeo.Gpu` **15.1.0**.
 
@@ -41,6 +41,7 @@ source beside the map. Every sample draws its map on the GPU, from a style docum
 |  | [GPS Navigation](Samples/DynamicData/GpsNavigation.xaml.cs) | A car drives a recorded GPS route to the Empire State Building, the camera following and turning with it, or holding still over the whole route | `DynamicSource.SetLine` |
 |  | [Weather Radar, Grids and Alerts](Samples/DynamicData/WeatherRadarGridsAndAlerts.xaml.cs) | US weather as layers that stack: the radar loop, sky cover and wind forecasts, NOAA's warnings and station temperatures | `GeoImageRasterTileSource` |
 | 3D & Camera | [Buildings in 3D](Samples/3DAndCamera/BuildingsIn3D.xaml.cs) | Manhattan's buildings standing up from the basemap style on a map that opens tilted over Fifth Avenue and Central Park; switch between the light and the dark theme | `TiltAngle` |
+|  | [Extrude Your Own Data in 3D](Samples/3DAndCamera/ExtrudeYourOwnDataIn3D.xaml.cs) | US states standing as tall as their population, or Frisco's census blocks as tall as their housing units: a fill-extrusion layer over your own shapefile, on a tilted map | `fill-extrusion` |
 |  | [Terrain and Hillshade](Samples/3DAndCamera/TerrainAndHillshade.xaml.cs) | Aerial imagery draped over Mount Rainier's terrain, or a vector map of the same ground shaded by a hillshade layer; click two points for an elevation profile along the ground | `MapStyle.SetTerrain` |
 |  | [Lane-Level Navigation](Samples/3DAndCamera/LaneLevelNavigation.xaml.cs) | An in-car view driving 3.7 km through the Wolfsburg OpenDRIVE HD map: every surveyed lane and its paint, a follow camera, the basemap's buildings, and a card with the current lane and the distance to the next lane change | `FeatureSourceVectorTileSource` |
 | Map Navigation | [Map Navigation](Samples/MapNavigation/MapNavigation.xaml.cs) | Pan, zoom, rotate and tilt around the Empire State Building with the mouse, touch or code - zoom in and out, to a typed scale, to a layer's extent or to a point, rotate with a slider, make the wheel stop at printed-map scales, choose what a resize keeps - and watch the map's events arrive in a log | `ZoomToAsync` |

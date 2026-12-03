@@ -303,6 +303,16 @@
         "service": ""
       },
       {
+        "id": "ExtrudeYourOwnDataIn3D",
+        "title": "Extrude Your Own Data in 3D",
+        "description": "US states standing as tall as their population, or Frisco's census blocks as tall as their housing units: a fill-extrusion layer over your own shapefile, on a tilted map",
+        "source": "Samples/3DAndCamera/ExtrudeYourOwnDataIn3D",
+        "keyApi": "fill-extrusion",
+        "aliases": "extrude, extrusion, fill-extrusion-height, fill-extrusion-color, 3D columns, 3D bars, prism map, data-driven height, TiltAngle, FeatureSourceVectorTileSource",
+        "draws": "Style",
+        "service": ""
+      },
+      {
         "id": "TerrainAndHillshade",
         "title": "Terrain and Hillshade",
         "description": "Aerial imagery draped over Mount Rainier's terrain, or a vector map of the same ground shaded by a hillshade layer; click two points for an elevation profile along the ground",
