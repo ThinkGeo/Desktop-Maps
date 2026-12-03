@@ -64,7 +64,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 ProjectionConverter = new ProjectionConverter(SourceSrid, 3857),
             });
-            GpuMap.Basemap = new GpuBasemap(new MapStyle((string)Resources["StyleJson"], tiles));
+            // Beyond the projected world the GPU map paints a page grey of its own; with a
+            // transparent background it shows the map's background there instead, the
+            // same color the CPU side has.
+            GpuMap.Basemap = new GpuBasemap(new MapStyle((string)Resources["StyleJson"], tiles))
+            {
+                IsBackgroundTransparent = true,
+            };
+            GpuMap.BackgroundOverlay.BackgroundBrush = new GeoSolidBrush(GeoColor.FromHtml("#1F2226"));
 
             await ApplyAsync(Choices["RdoRobinson"]);
         }
