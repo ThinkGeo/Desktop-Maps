@@ -2,7 +2,7 @@
 
 These are the samples for ThinkGeo Desktop Maps for WPF. Each folder is a separate application with its own solution.
 
-- `HowDoISample` is the ThinkGeo 15 gallery: maps drawn from style documents, with 3D terrain, a tilted camera, vector tile styling and the data displays built on them. It targets .NET 10. Start here.
+- `HowDoISample` is the ThinkGeo 15 gallery: maps drawn from style documents, with 3D terrain, a tilted camera, vector tile styling and the data displays built on them. It targets .NET 10. Start here; its [README](HowDoISample/README.md) shows every sample, with animations.
 - `HowDoISample.Classic` is the gallery for the classic API: `LayerOverlay`, `FeatureLayer`, `ZoomLevelSet` and the `Style` classes. It targets .NET 10 and .NET Framework 4.8, for applications that stay on .NET Framework.
 - `NauticalChartsViewer` is a viewer for S-57 nautical charts drawn with their S-52 styling. It targets .NET 10.
 

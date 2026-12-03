@@ -50,7 +50,9 @@ namespace WpfSample
             style.AddStyle(capitalsJson, capitals);
             mapView.Basemap = new GpuBasemap(style);
 
-            mapView.CurrentExtent = MaxExtents.ThinkGeoMaps;
+            // Open on the whole world: the center of the map and the scale to show it at.
+            mapView.CenterPoint = new PointShape(0, 0);
+            mapView.CurrentScale = 200_000_000;
             await mapView.RefreshAsync();
         }
     }
