@@ -331,6 +331,16 @@
         "aliases": "OpenDRIVE, HD map, lanes, Wolfsburg, follow camera, ZoomToAsync, CurrentExtentChangedInAnimation, StyleLayerType.FillExtrusion, InMemoryFeatureSource",
         "draws": "Style",
         "service": ""
+      },
+      {
+        "id": "CameraFlights",
+        "title": "Camera Flights",
+        "description": "Fly from city to city: up and over the map, then down onto the next place, turning to its heading and tilting to look along its streets - or let it tour them all",
+        "source": "Samples/3DAndCamera/CameraFlights",
+        "keyApi": "ZoomToAsync",
+        "aliases": "fly to, flyTo, camera animation, MapAnimationSettings, DrawWithAnimation, EasingFunction, tour, heading, pitch, TiltAngle, RotationAngle",
+        "draws": "Style",
+        "service": ""
       }
     ]
   },

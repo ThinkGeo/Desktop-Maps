@@ -1,6 +1,6 @@
 # The How Do I Gallery for WPF
 
-One WPF app with a menu of 59 samples, each covering one kind of task a ThinkGeo map can do, with its
+One WPF app with a menu of 60 samples, each covering one kind of task a ThinkGeo map can do, with its
 source beside the map. Every sample draws its map on the GPU, from a style document, through
 `GpuBasemap` - `ThinkGeo.UI.Wpf` and `ThinkGeo.Gpu` **15.1.0**.
 
@@ -44,6 +44,7 @@ source beside the map. Every sample draws its map on the GPU, from a style docum
 |  | [Extrude Your Own Data in 3D](Samples/3DAndCamera/ExtrudeYourOwnDataIn3D.xaml.cs) | US states standing as tall as their population, or Frisco's census blocks as tall as their housing units: a fill-extrusion layer over your own shapefile, on a tilted map | `fill-extrusion` |
 |  | [Terrain and Hillshade](Samples/3DAndCamera/TerrainAndHillshade.xaml.cs) | Aerial imagery draped over Mount Rainier's terrain, or a vector map of the same ground shaded by a hillshade layer; click two points for an elevation profile along the ground | `MapStyle.SetTerrain` |
 |  | [Lane-Level Navigation](Samples/3DAndCamera/LaneLevelNavigation.xaml.cs) | An in-car view driving 3.7 km through the Wolfsburg OpenDRIVE HD map: every surveyed lane and its paint, a follow camera, the basemap's buildings, and a card with the current lane and the distance to the next lane change | `FeatureSourceVectorTileSource` |
+|  | [Camera Flights](Samples/3DAndCamera/CameraFlights.xaml.cs) | Fly from city to city: up and over the map, then down onto the next place, turning to its heading and tilting to look along its streets - or let it tour them all | `ZoomToAsync` |
 | Map Navigation | [Map Navigation](Samples/MapNavigation/MapNavigation.xaml.cs) | Pan, zoom, rotate and tilt around the Empire State Building with the mouse, touch or code - zoom in and out, to a typed scale, to a layer's extent or to a point, rotate with a slider, make the wheel stop at printed-map scales, choose what a resize keeps - and watch the map's events arrive in a log | `ZoomToAsync` |
 |  | [Restrict Map Extent](Samples/MapNavigation/RestrictMapExtent.xaml.cs) | Pan, zoom and tilt inside a red box over downtown Dallas: RestrictExtent keeps the view inside it, MaximumScale and MinimumScale hold the zoom between 1:2,000 and 1:50,000, and each can be switched off | `RestrictExtent` |
 |  | [Overview Map](Samples/MapNavigation/OverviewMap.xaml.cs) | A small overview map whose red frame follows and turns with the main map's view; click the overview to recenter the main map there | `CurrentExtentChanged` |

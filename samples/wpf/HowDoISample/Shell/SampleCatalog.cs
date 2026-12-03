@@ -259,6 +259,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "An in-car view driving 3.7 km through the Wolfsburg OpenDRIVE HD map: every surveyed lane and its paint, a follow camera, the basemap's buildings, and a card with the current lane and the distance to the next lane change",
                 "FeatureSourceVectorTileSource", SampleDraws.Style, typeof(Samples.LaneLevelNavigation), () => new Samples.LaneLevelNavigation(),
                 aliases: "OpenDRIVE, HD map, lanes, Wolfsburg, follow camera, ZoomToAsync, CurrentExtentChangedInAnimation, StyleLayerType.FillExtrusion, InMemoryFeatureSource"),
+            new SampleEntry("3D & Camera", "Camera Flights", "CameraFlights.xaml.cs",
+                "Fly from city to city: up and over the map, then down onto the next place, turning to its heading and tilting to look along its streets - or let it tour them all",
+                "ZoomToAsync", SampleDraws.Style, typeof(Samples.CameraFlights), () => new Samples.CameraFlights(),
+                aliases: "fly to, flyTo, camera animation, MapAnimationSettings, DrawWithAnimation, EasingFunction, tour, heading, pitch, TiltAngle, RotationAngle"),
 
             // ---- Map Navigation ----
             // Zoom to Extents and Scales and Resize the Map folded in as panel controls.
