@@ -1,10 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Navigation;
 using System.Windows.Threading;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
@@ -13,18 +17,25 @@ using ThinkGeo.UI.Wpf;
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// Seven label lessons on data built for each of them, one style document per lesson, editable beside the map.
+    /// Eight label lessons on data built for each of them, one style document per lesson, editable beside the map;
+    /// the last shows where the letters come from: glyph files, a folder of font files, or the installed fonts.
     /// </summary>
-    public partial class AdvancedLabels
+    public partial class LabelsAndFonts
     {
+        private static readonly string FontsFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ThinkGeo", "HowDoI", "Fonts");
+
         private readonly DispatcherTimer _applyTimer;
         private string _lesson = "LessonCurved";
         // Every restyle passes this same source: a document on its own has no data to draw.
         private FeatureSourceVectorTileSource _tiles;
 
-        public AdvancedLabels()
+        public LabelsAndFonts()
         {
             InitializeComponent();
+            FontsFolderText.Text = FontsFolder;
+
+            // The folder is the whole process's: the other samples draw without it.
+            Unloaded += (_, _) => GpuBasemap.LocalFontsDirectory = null;
 
             _applyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
             _applyTimer.Tick += async (_, _) => { _applyTimer.Stop(); await ApplyEditorStyleAsync(); };
@@ -33,12 +44,16 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private void Map_Loaded(object sender, RoutedEventArgs e)
         {
             Map.MapUnit = GeographyUnit.Meter;
+            NewBasemap();
+            FrameLesson();
+        }
 
+        // A basemap that is replaced takes its sources with it, so a new one gets new sources.
+        private void NewBasemap()
+        {
             _tiles = new FeatureSourceVectorTileSource();
             _tiles.FeatureSources.Add("lessons", BuildLessons());
             Map.Basemap = new GpuBasemap(ComposeStyle(Editor.Text, _tiles));
-
-            FrameLesson();
         }
 
         private void Lesson_Checked(object sender, RoutedEventArgs e)
@@ -47,6 +62,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 _lesson = key;
                 Editor.Text = (string)FindResource(key);
+                FontsPanel.Visibility = key == "LessonFonts" ? Visibility.Visible : Visibility.Collapsed;
+                FromFolder.IsChecked = false;
                 if (IsLoaded)
                 {
                     FrameLesson();
@@ -81,6 +98,38 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         }
 
         /// <summary>
+        /// The font folder is read when a basemap is made, so turning it on or off makes a new one.
+        /// </summary>
+        private void FromFolder_Changed(object sender, RoutedEventArgs e)
+        {
+            if (!IsLoaded) return;
+
+            Directory.CreateDirectory(FontsFolder);
+            GpuBasemap.LocalFontsDirectory = FromFolder.IsChecked == true ? FontsFolder : null;
+            NewBasemap();
+            _ = Map.RefreshAsync();
+
+            var fontFiles = Directory.GetFiles(FontsFolder).Count(file => file.EndsWith(".ttf", StringComparison.OrdinalIgnoreCase) || file.EndsWith(".otf", StringComparison.OrdinalIgnoreCase));
+            FontsStatus.Text = FromFolder.IsChecked != true
+                ? string.Empty
+                : fontFiles == 0
+                    ? "The folder has no .ttf or .otf files yet: the installed fonts draw everything the glyphs lack."
+                    : fontFiles + " font files in the folder.";
+        }
+
+        private void OpenFolder_Click(object sender, RoutedEventArgs e)
+        {
+            Directory.CreateDirectory(FontsFolder);
+            Process.Start(new ProcessStartInfo(FontsFolder) { UseShellExecute = true });
+        }
+
+        private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+            e.Handled = true;
+        }
+
+        /// <summary>
         /// The document plus the one image it references: the dot the text-optional
         /// lesson keeps when a name yields. A point style drawn once becomes the icon.
         /// </summary>
@@ -101,7 +150,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 "LessonWrap" => (new PointShape(-10770000, 3904000), 30000d),
                 "LessonOptional" => (new PointShape(-10786000, 3892000), 20000d),
                 "LessonCjk" => (new PointShape(-10770000, 3892000), 45000d),
-                "LessonColumns" => (new PointShape(-10786000, 3880000), 30000d),
+                "LessonColumns" => (new PointShape(-10786000, 3880000), 40000d),
+                "LessonFonts" => (new PointShape(-10770000, 3880000), 60000d),
                 _ => (new PointShape(-10786000, 3916000), 45000d),
             };
 
@@ -184,6 +234,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Add(new PointShape(-10783800, 3881600), "town", "Maple Grove", population: "12750");
             Add(new PointShape(-10788400, 3878400), "town", "Stone Ridge", population: "3900");
             Add(new PointShape(-10784000, 3878800), "town", "Willow Bend", population: "27600");
+
+            // Fonts: city names in six scripts, round the last patch.
+            var names = new[] { "ᐃᖃᓗᐃᑦ", "São Paulo", "Москва", "Αθήνα", "香港", "서울" };
+            for (var i = 0; i < names.Length; i++)
+            {
+                var angle = i * Math.PI / 3;
+                Add(new PointShape(-10770000 + (3000 * Math.Cos(angle)), 3880000 + (2200 * Math.Sin(angle))), "script", names[i]);
+            }
 
             var columns = new[]
             {

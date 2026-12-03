@@ -1,6 +1,6 @@
 # The How Do I Gallery for WPF
 
-One WPF app with a menu of 62 samples, each covering one kind of task a ThinkGeo map can do, with its
+One WPF app with a menu of 61 samples, each covering one kind of task a ThinkGeo map can do, with its
 source beside the map. Every sample draws its map on the GPU, from a style document, through
 `GpuBasemap` - `ThinkGeo.UI.Wpf` and `ThinkGeo.Gpu` **15.1.0**.
 
@@ -30,8 +30,7 @@ source beside the map. Every sample draws its map on the GPU, from a style docum
 | Styling | [Render Points, Lines and Polygons](Samples/Styling/RenderPointsLinesAndPolygons.xaml.cs) | Parks, streets and hotels styled and labeled from the style document beside the map, editable while it runs, and exported from the same document to a vector PDF | `GpuBasemap` |
 |  | [Render Based on Rules](Samples/Styling/RenderBasedOnRules.xaml.cs) | One world map styled five ways - by value, by range, by filter, by condition and by zoom level - each document editable while the map runs | `SetStyleAsync` |
 |  | [Hatch Styles](Samples/Styling/HatchStyles.xaml.cs) | Parks filled with any classic GeoHatchStyle pattern - the picked brush is registered through MapStyle.Images under the name the document's fill-pattern uses; hover a row to preview it | `MapStyle.Images` |
-|  | [Advanced Labels](Samples/Styling/AdvancedLabels.xaml.cs) | Seven label lessons on crafted data: text bends along its line, anchors from its own column, yields to priority, wraps and recases, keeps its icon when crowded, writes CJK vertically, and joins several columns into one label - each document editable while it runs | `SetStyleAsync` |
-|  | [Local Fonts](Samples/Styling/LocalFonts.xaml.cs) | Labels in six scripts drawn offline from glyph files the style points at, from font files in a folder, or from the installed fonts and the built-in Noto Sans - each source drawing what the one before it lacks | `GpuBasemap.LocalFontsDirectory` |
+|  | [Labels and Fonts](Samples/Styling/LabelsAndFonts.xaml.cs) | Eight label lessons, each document editable while it runs: curved text, anchors, priority, wrapping, optional text, vertical CJK, several columns, and where the letters come from offline | `SetStyleAsync` |
 |  | [Render Based on Code](Samples/Styling/RenderBasedOnCode.xaml.cs) | Day and night sweep the world's capitals as the clock switches code-built layers on and off, a C# paint lambda shades the US states by population density, or dots generated as data show owners and renters in each state | `StyleLayer.CreateFill` |
 |  | [Customize the Basemap](Samples/Styling/CustomizeTheBasemap.xaml.cs) | Aerial imagery under the basemap's roads and labels, its colors changed, its layers switched one by one, and your own layer inserted where you choose in its stack | `MapStyle.MoveLayer` |
 |  | [Heatmap](Samples/Styling/Heatmap.xaml.cs) | Render point observations as a heatmap, with radius, intensity, opacity and color ramp on live controls | `SetHeatmapPaint` |

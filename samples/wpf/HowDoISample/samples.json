@@ -183,22 +183,12 @@
         "service": ""
       },
       {
-        "id": "AdvancedLabels",
-        "title": "Advanced Labels",
-        "description": "Seven label lessons on crafted data: text bends along its line, anchors from its own column, yields to priority, wraps and recases, keeps its icon when crowded, writes CJK vertically, and joins several columns into one label - each document editable while it runs",
-        "source": "Samples/Styling/AdvancedLabels",
+        "id": "LabelsAndFonts",
+        "title": "Labels and Fonts",
+        "description": "Eight label lessons, each document editable while it runs: curved text, anchors, priority, wrapping, optional text, vertical CJK, several columns, and where the letters come from offline",
+        "source": "Samples/Styling/LabelsAndFonts",
         "keyApi": "SetStyleAsync",
-        "aliases": "Create a Multi-Column Text Style, CreateAMultiColumnTextStyle, multi-column, TextStyle {COLUMN}, concat, text-field, symbol-placement, text-anchor, symbol-sort-key, text-max-width, text-transform, text-optional",
-        "draws": "Style",
-        "service": ""
-      },
-      {
-        "id": "LocalFonts",
-        "title": "Local Fonts",
-        "description": "Labels in six scripts drawn offline from glyph files the style points at, from font files in a folder, or from the installed fonts and the built-in Noto Sans - each source drawing what the one before it lacks",
-        "source": "Samples/Styling/LocalFonts",
-        "keyApi": "GpuBasemap.LocalFontsDirectory",
-        "aliases": "MVT with Local Fonts, MVTWithLocalFonts, glyphs, offline glyphs, pbf, font folder, CJK, Noto Sans SC, GoNoto, text-font",
+        "aliases": "Advanced Labels, AdvancedLabels, Create a Multi-Column Text Style, CreateAMultiColumnTextStyle, multi-column, TextStyle {COLUMN}, concat, text-field, symbol-placement, text-anchor, symbol-sort-key, text-max-width, text-transform, text-optional, Local Fonts, LocalFonts, MVT with Local Fonts, MVTWithLocalFonts, GpuBasemap.LocalFontsDirectory, glyphs, offline glyphs, pbf, font folder, CJK, Noto Sans SC, GoNoto, text-font",
         "draws": "Style",
         "service": ""
       },

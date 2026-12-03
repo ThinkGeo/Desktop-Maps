@@ -177,16 +177,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "Parks filled with any classic GeoHatchStyle pattern - the picked brush is registered through MapStyle.Images under the name the document's fill-pattern uses; hover a row to preview it",
                 "MapStyle.Images", SampleDraws.Style, typeof(Samples.HatchStyles), () => new Samples.HatchStyles(),
                 aliases: "GeoHatchStyle, GeoHatchBrush, HatchStyle, fill-pattern"),
-            // Labels as the subject: each behavior set up on data crafted to show it.
-            new SampleEntry("Styling", "Advanced Labels", "AdvancedLabels.xaml.cs",
-                "Seven label lessons on crafted data: text bends along its line, anchors from its own column, yields to priority, wraps and recases, keeps its icon when crowded, writes CJK vertically, and joins several columns into one label - each document editable while it runs",
-                "SetStyleAsync", SampleDraws.Style, typeof(Samples.AdvancedLabels), () => new Samples.AdvancedLabels(),
-                aliases: "Create a Multi-Column Text Style, CreateAMultiColumnTextStyle, multi-column, TextStyle {COLUMN}, concat, text-field, symbol-placement, text-anchor, symbol-sort-key, text-max-width, text-transform, text-optional"),
-            // Text with no network: the order the engine looks for glyphs in, one source at a time.
-            new SampleEntry("Styling", "Local Fonts", "LocalFonts.xaml.cs",
-                "Labels in six scripts drawn offline from glyph files the style points at, from font files in a folder, or from the installed fonts and the built-in Noto Sans - each source drawing what the one before it lacks",
-                "GpuBasemap.LocalFontsDirectory", SampleDraws.Style, typeof(Samples.LocalFonts), () => new Samples.LocalFonts(),
-                aliases: "MVT with Local Fonts, MVTWithLocalFonts, glyphs, offline glyphs, pbf, font folder, CJK, Noto Sans SC, GoNoto, text-font"),
+            // Labels as the subject: each behavior set up on data crafted to show it, and
+            // where the letters come from when there is no network.
+            new SampleEntry("Styling", "Labels and Fonts", "LabelsAndFonts.xaml.cs",
+                "Eight label lessons, each document editable while it runs: curved text, anchors, priority, wrapping, optional text, vertical CJK, several columns, and where the letters come from offline",
+                "SetStyleAsync", SampleDraws.Style, typeof(Samples.LabelsAndFonts), () => new Samples.LabelsAndFonts(),
+                aliases: "Advanced Labels, AdvancedLabels, Create a Multi-Column Text Style, CreateAMultiColumnTextStyle, multi-column, TextStyle {COLUMN}, concat, text-field, symbol-placement, text-anchor, symbol-sort-key, text-max-width, text-transform, text-optional, " +
+                    "Local Fonts, LocalFonts, MVT with Local Fonts, MVTWithLocalFonts, GpuBasemap.LocalFontsDirectory, glyphs, offline glyphs, pbf, font folder, CJK, Noto Sans SC, GoNoto, text-font"),
             // What a document cannot hold - the clock, a C# lambda over the feature, data
             // generated in code - is a code-built layer. Replaces "Render Based on Regex" and
             // "Custom Styles"; "Display Dot Density" folded in.
@@ -445,7 +442,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
             typeof(Samples.BuildingsIn3D),
             typeof(Samples.TerrainAndHillshade),
             typeof(Samples.GlobeAndProjections),
-            typeof(Samples.AdvancedLabels),
+            typeof(Samples.LabelsAndFonts),
             typeof(Samples.LiveFlights),
             typeof(Samples.WeatherRadarGridsAndAlerts),
         };
