@@ -13,7 +13,7 @@
       {
         "id": "ThinkGeo.UI.Wpf.HowDoI.FaqViewer",
         "title": "Frequently Asked Questions",
-        "description": "Which gallery to open, Cloud keys, tile caches, tiled or single-image overlays, zoom levels, touch, printing, cancelling async calls and click events.",
+        "description": "Which gallery to open, Cloud keys, tile caches, tiled or single-image overlays, zoom levels, touch, printing, canceling async calls and click events.",
         "source": "Samples/Documentation/FaqViewer",
         "keyApi": "",
         "aliases": "FAQ, SampleKeys, FileRasterTileCache, TileType, ApplyUntilZoomLevel, IsManipulationEnabled, OperationCanceledException, MapClickDoubleClickMode"
@@ -66,7 +66,7 @@
       {
         "id": "ThinkGeo.UI.Wpf.HowDoI.OgcApiFeatureServer",
         "title": "OGC API Feature Server",
-        "description": "Show the named places of the Spanish IGN OGC API - Features server as labelled points.",
+        "description": "Show the named places of the Spanish IGN OGC API - Features server as labeled points.",
         "source": "Samples/MapsFromAService/OgcApiFeatureServer",
         "keyApi": "OgcApiAsyncLayer, OgcApiFeaturesOverlay",
         "aliases": "OGC API Feature Server, OGCAPIFeatureServer, OGC API Features, OgcApiAsyncLayer, OgcApiFeaturesOverlay, IGN Spain"

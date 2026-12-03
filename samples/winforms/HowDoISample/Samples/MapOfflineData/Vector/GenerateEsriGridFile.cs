@@ -158,7 +158,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             await mapView.RefreshAsync();
         }
 
-        // The pH bands, each colour held from its value up to the next; below 6.2 nothing is drawn.
+        // The pH bands, each color held from its value up to the next; below 6.2 nothing is drawn.
         private static GridFillStyle GridStyle() => new GridFillStyle
         {
             RampMode = ColorRampMode.Classes,

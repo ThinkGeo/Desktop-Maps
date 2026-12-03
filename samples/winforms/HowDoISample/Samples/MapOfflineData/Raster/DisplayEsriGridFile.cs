@@ -44,7 +44,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             await mapView.RefreshAsync();
         }
 
-        // The mosquito count bands, each colour held from its value up to the next.
+        // The mosquito count bands, each color held from its value up to the next.
         private static GridFillStyle GridStyle() => new GridFillStyle
         {
             RampMode = ColorRampMode.Classes,

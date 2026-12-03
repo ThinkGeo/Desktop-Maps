@@ -154,7 +154,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
 
         /// <summary>
         /// One page: the title, the map of the extent, its legend and scale bar, and the table of trap sites.
-        /// Positions are in inches from the centre of the sheet.
+        /// Positions are in inches from the center of the sheet.
         /// </summary>
         private static PrinterLayoutPage CreatePage(PagePrinterLayoutAsyncLayer sheet, IEnumerable<LayerBase> mapLayers, RectangleShape mapExtent, string title)
         {

@@ -128,14 +128,22 @@ namespace ThinkGeo.UI.WinForms.HowDoI
                 catch (Exception ex)
                 {
                     MessageBox.Show(ex.Message, "Error");
+                    return;
                 }
             }
 
-            // Use the ProjectionCloudClient to convert between Decimal Degrees (4326) and Spherical Mercator (3857)
-            var sphericalMercatorFeatures = await ReprojectMultipleFeatures(decimalDegreeFeatures);
+            try
+            {
+                // Use the ProjectionCloudClient to convert between Decimal Degrees (4326) and Spherical Mercator (3857)
+                var sphericalMercatorFeatures = await ReprojectMultipleFeatures(decimalDegreeFeatures);
 
-            // Add the reprojected features to the map
-            await ClearMapAndAddFeaturesAsync(sphericalMercatorFeatures);
+                // Add the reprojected features to the map
+                await ClearMapAndAddFeaturesAsync(sphericalMercatorFeatures);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         #region Component Designer generated code

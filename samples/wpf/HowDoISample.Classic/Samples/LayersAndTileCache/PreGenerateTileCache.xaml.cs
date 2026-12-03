@@ -124,7 +124,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
             }
             catch (OperationCanceledException)
             {
-                Status.Text = "Cancelled. The map draws the tiles generated so far.";
+                Status.Text = "Canceled. The map draws the tiles generated so far.";
             }
             catch (Exception exception)
             {
