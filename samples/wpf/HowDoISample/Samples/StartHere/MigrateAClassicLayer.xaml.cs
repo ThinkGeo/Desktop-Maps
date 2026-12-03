@@ -54,6 +54,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             NewMap.CurrentExtentChanged += (_, _) => MirrorView(NewMap, ClassicMap);
             ClassicMap.CurrentExtentChanged += (_, _) => MirrorView(ClassicMap, NewMap);
+
+            // Turning the map (Alt + drag) changes no extent until the next pan or zoom,
+            // so the rotation is mirrored as it changes.
+            NewMap.PropertyChanged += (_, args) => { if (args.PropertyName == nameof(MapView.RotationAngle)) MirrorView(NewMap, ClassicMap); };
+            ClassicMap.PropertyChanged += (_, args) => { if (args.PropertyName == nameof(MapView.RotationAngle)) MirrorView(ClassicMap, NewMap); };
         }
 
         private async void NewMap_Loaded(object sender, RoutedEventArgs e) => await NewMap.RefreshAsync();
