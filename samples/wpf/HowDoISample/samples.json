@@ -50,7 +50,7 @@
       {
         "id": "VectorMapProviders",
         "title": "Vector Map Providers",
-        "description": "ThinkGeo Cloud (light, dark) and OpenFreeMap's free keyless styles, any MVT server by the URL of its style document, and the keyed providers - Mapbox, Esri, TomTom and more - as a page of their style URLs",
+        "description": "ThinkGeo Cloud and OpenFreeMap vector styles, any MVT server by its style URL, and the style URLs of Mapbox, Esri, TomTom and other keyed providers",
         "source": "Samples/MapsFromAServiceVector/VectorMapProviders",
         "keyApi": "ThinkGeoVectorTileSource",
         "aliases": "ThinkGeo Vector Map, MVT Server, MapStyle, style.json, style URL, OpenFreeMap, Mapbox, Esri, TomTom, MapTiler, Stadia, dark, dark theme, light theme, switch style, ThinkGeoVectorStyles, SetStyleAsync",
@@ -75,7 +75,7 @@
       {
         "id": "RasterMapProviders",
         "title": "Raster Map Providers",
-        "description": "ThinkGeo Cloud (light, dark, aerial, hybrid), OpenStreetMap and any {z}/{x}/{y} tile server you type the URL of, one tile source each, and the keyed providers - Azure Maps, Google Maps, HERE and Mapbox - as a page of their classes and one-line usage",
+        "description": "ThinkGeo Cloud raster maps, OpenStreetMap and any {z}/{x}/{y} server, and how to use the keyed providers - Azure Maps, Google Maps, HERE and Mapbox",
         "source": "Samples/MapsFromAServiceRaster/RasterMapProviders",
         "keyApi": "ThinkGeoRasterTileSource",
         "aliases": "XYZ Tile Server, XyzTileServer, XyzRasterTileSource, OpenStreetMapRasterTileSource, custom XYZ URL, tile URL template, UserAgent, AddRaster, ThinkGeo Raster Map, Azure Maps, Google Maps, HERE, Mapbox",
@@ -100,7 +100,7 @@
       {
         "id": "VectorFileFormats",
         "title": "Vector File Formats",
-        "description": "Open a vector file - a shapefile, GeoJSON, KML, GPX, MapInfo TAB, TinyGeo, CAD, a GeoPDF - or features built in code, all drawn by one style; reading the format is the only line that differs",
+        "description": "A shapefile, GeoJSON, KML, GPX, MapInfo TAB, TinyGeo, CAD, GeoPDF or features built in code, all drawn by one style - only the source line differs",
         "source": "Samples/YourData/VectorFileFormats",
         "keyApi": "FeatureSourceVectorTileSource",
         "aliases": "ShapeFileFeatureSource, GeoJsonFeatureSource, KmlGdalFeatureSource, GpxFeatureSource, TabFeatureSource, TinyGeoFeatureSource, CadFeatureSource, DWG, GeoPdfGdalFeatureSource, InMemoryFeatureSource, shapefile, build features in code",
@@ -130,7 +130,7 @@
       {
         "id": "OfflineTiles",
         "title": "Offline Tiles (MBTiles, PMTiles)",
-        "description": "Serve tiles off disk with no network - an MBTiles or PMTiles archive, vector or raster, or a folder of z/x/y images written by QGIS; opening the archive is the only line that differs",
+        "description": "Tiles off disk with no network: MBTiles and PMTiles archives, vector or raster, and a folder of z/x/y images written by QGIS",
         "source": "Samples/YourData/OfflineTiles",
         "keyApi": "MbTilesVectorTileSource",
         "aliases": "Offline Tiles, Offline Basemap from Files, Offline Vector Tiles, Offline Raster Tiles, MbTilesVectorTileSource, PmTilesVectorTileSource, MbTilesRasterTileSource, PmTilesRasterTileSource, MBTiles, PMTiles, z/x/y folder, RasterTileSource",
@@ -140,7 +140,7 @@
       {
         "id": "NauticalCharts",
         "title": "Nautical Charts (S-57)",
-        "description": "Draw an S-57 chart with its embedded S-52 styling, colored for the ship's draft, and ask it at every step of a ship's route about the depth under her keel, the aids to navigation and hazards nearby, and the restricted areas she is in",
+        "description": "An S-57 chart drawn with its S-52 styling for the ship's draft, and asked along a route about the depth, the hazards nearby and the restricted areas",
         "source": "Samples/YourData/NauticalCharts",
         "keyApi": "NauticalChartsFeatureLayer",
         "aliases": "Nautical Charts, NauticalChartsFeatureSource, S-57, S-52, ENC, safety contour, safety depth, draft, under-keel clearance",
@@ -173,6 +173,16 @@
         "service": ""
       },
       {
+        "id": "RenderBasedOnCode",
+        "title": "Render Based on Code",
+        "description": "What a style document cannot hold: layers switched by the clock, a C# paint function over each state, and dot-density points generated as data",
+        "source": "Samples/Styling/RenderBasedOnCode",
+        "keyApi": "StyleLayer.CreateFill",
+        "aliases": "Custom Styles, Render Based on Regex, paint delegate, StyleLayer.CreateCircle, SetLayerVisibility, choropleth, Display Dot Density, DisplayDotDensity, DotDensityStyle, dot density, InMemoryFeatureSource",
+        "draws": "Style",
+        "service": ""
+      },
+      {
         "id": "IconsHatchesAndDashPatterns",
         "title": "Icons, Hatches and Dash Patterns",
         "description": "Frisco drawn with everything beyond a plain color: hatched parks, trails dashed by kind, a dash-dot city limit, and icons from a classic point style and a PNG file",
@@ -185,20 +195,10 @@
       {
         "id": "LabelsAndFonts",
         "title": "Labels and Fonts",
-        "description": "Eight label lessons, each document editable while it runs: curved text, anchors, priority, wrapping, optional text, vertical CJK, several columns, and where the letters come from offline",
+        "description": "Eight label lessons in editable documents: curved text, anchors, priority, wrapping, optional text, vertical CJK, several columns and offline fonts",
         "source": "Samples/Styling/LabelsAndFonts",
         "keyApi": "SetStyleAsync",
         "aliases": "Advanced Labels, AdvancedLabels, Create a Multi-Column Text Style, CreateAMultiColumnTextStyle, multi-column, TextStyle {COLUMN}, concat, text-field, symbol-placement, text-anchor, symbol-sort-key, text-max-width, text-transform, text-optional, Local Fonts, LocalFonts, MVT with Local Fonts, MVTWithLocalFonts, GpuBasemap.LocalFontsDirectory, glyphs, offline glyphs, pbf, font folder, CJK, Noto Sans SC, GoNoto, text-font",
-        "draws": "Style",
-        "service": ""
-      },
-      {
-        "id": "RenderBasedOnCode",
-        "title": "Render Based on Code",
-        "description": "Day and night sweep the world's capitals as the clock switches code-built layers on and off, a C# paint lambda shades the US states by population density, or dots generated as data show owners and renters in each state",
-        "source": "Samples/Styling/RenderBasedOnCode",
-        "keyApi": "StyleLayer.CreateFill",
-        "aliases": "Custom Styles, Render Based on Regex, paint delegate, StyleLayer.CreateCircle, SetLayerVisibility, choropleth, Display Dot Density, DisplayDotDensity, DotDensityStyle, dot density, InMemoryFeatureSource",
         "draws": "Style",
         "service": ""
       },
@@ -315,7 +315,7 @@
       {
         "id": "TerrainAndHillshade",
         "title": "Terrain and Hillshade",
-        "description": "Aerial imagery draped over Mount Rainier's terrain, or a vector map of the same ground shaded by a hillshade layer; click two points for an elevation profile along the ground",
+        "description": "Aerial imagery draped over Mount Rainier's terrain, or a vector map shaded by a hillshade, with an elevation profile between two clicks",
         "source": "Samples/3DAndCamera/TerrainAndHillshade",
         "keyApi": "MapStyle.SetTerrain",
         "aliases": "3D Terrain, Terrain3D, RasterDemSource, DemEncoding.Terrarium, AddHillshade, HillshadePaint, hillshade, SetSky, DEM, elevation profile, GetElevationProfileAsync, GetElevationAsync, SimpleMarkerOverlay, GpuBasemap",
@@ -325,7 +325,7 @@
       {
         "id": "LaneLevelNavigation",
         "title": "Lane-Level Navigation",
-        "description": "An in-car view driving 3.7 km through the Wolfsburg OpenDRIVE HD map: every surveyed lane and its paint, a follow camera, the basemap's buildings, and a card with the current lane and the distance to the next lane change",
+        "description": "An in-car view through the Wolfsburg OpenDRIVE HD map: every lane and its paint, a follow camera, the current lane and the next lane change",
         "source": "Samples/3DAndCamera/LaneLevelNavigation",
         "keyApi": "FeatureSourceVectorTileSource",
         "aliases": "OpenDRIVE, HD map, lanes, Wolfsburg, follow camera, ZoomToAsync, CurrentExtentChangedInAnimation, StyleLayerType.FillExtrusion, InMemoryFeatureSource",
@@ -350,7 +350,7 @@
       {
         "id": "MapNavigation",
         "title": "Map Navigation",
-        "description": "Pan, zoom, rotate and tilt around the Empire State Building with the mouse, touch or code - zoom in and out, to a typed scale, to a layer's extent or to a point, rotate with a slider, make the wheel stop at printed-map scales, choose what a resize keeps - and watch the map's events arrive in a log",
+        "description": "Pan, zoom, rotate and tilt around the Empire State Building by mouse, touch or code, and watch the map's events arrive in a log",
         "source": "Samples/MapNavigation/MapNavigation",
         "keyApi": "ZoomToAsync",
         "aliases": "pan, zoom, rotate, tilt, compass, reset north, touch, touch screen, Navigate on Touch Screen, NavigateOnTouchScreen, IsManipulationEnabled, map events, Basic Map Events, MapClick, MapDoubleClick, CurrentExtentChanged, CurrentScaleChanged, RotationAngle, RotationAngleChanging, Zoom to Extents and Scales, Zoom to Extents, ZoomToExtents, ZoomScales, CurrentExtent, CenterAtAsync, ZoomInAsync, ZoomOutAsync, GetBoundingBox, MapUtil.GetScale, zoom to scale, zoom to layer, printed scales, Resize the Map, ResizeTheMap, MapResizeMode, PreserveScale, PreserveScaleAndCenter, PreserveExtent, resize",
@@ -360,7 +360,7 @@
       {
         "id": "RestrictMapExtent",
         "title": "Restrict Map Extent",
-        "description": "Pan, zoom and tilt inside a red box over downtown Dallas: RestrictExtent keeps the view inside it, MaximumScale and MinimumScale hold the zoom between 1:2,000 and 1:50,000, and each can be switched off",
+        "description": "Keep the view inside a box over downtown Dallas and the zoom between 1:2,000 and 1:50,000, each limit switchable",
         "source": "Samples/MapNavigation/RestrictMapExtent",
         "keyApi": "RestrictExtent",
         "aliases": "MaximumScale, MinimumScale, limit panning, zoom range, map bounds",
@@ -385,7 +385,7 @@
       {
         "id": "MarkersAndPopups",
         "title": "Markers and Popups",
-        "description": "Frisco's hotels as markers that open a popup with their data; add, drag and remove markers, one of them an animated WPF control, and tilt the map - they keep their ground points",
+        "description": "Frisco's hotels as markers that open popups with their data; add, drag and remove markers, one an animated WPF control, on a tilting map",
         "source": "Samples/MarkersAndPopups/MarkersAndPopups",
         "keyApi": "SimpleMarkerOverlay",
         "aliases": "Markers, Popups, Animated Marker, AnimatedMarker, Marker.Content, custom marker, WPF element marker, Text Marker, Markers and Popups on a Tilted Map, MarkerOverlay, MarkerDragMode, PositionChanged, MarkerDragged, remove marker, Popup, PopupOverlay, info window, callout, click to show popup, remove popup",
@@ -410,7 +410,7 @@
       {
         "id": "MapToolControls",
         "title": "Map Tool Controls",
-        "description": "Turn the map's built-in tools on and off - pan zoom bar, logo, mouse coordinates - format the coordinates, and read how MapTools differ from adornment layers and the measure overlay",
+        "description": "The map's built-in tools - pan zoom bar, logo, mouse coordinates in three formats - turned on and off, and how they differ from adornments",
         "source": "Samples/MapToolsAndAdornments/MapToolControls",
         "keyApi": "MapTools",
         "aliases": "MouseCoordinateMapTool, PanZoomBar, Logo, MouseCoordinateType, CustomFormatted, AdornmentLayer, MeasureInteractiveOverlay, map tools vs adornments",
@@ -420,7 +420,7 @@
       {
         "id": "ScaleBarLegendAndNorthArrow",
         "title": "Scale Bar, Legend and North Arrow",
-        "description": "A scale line and scale bar in metric, imperial or nautical units, a legend that shares the map's styles, a compass with true and magnetic north and a logo - drag and resize any of them",
+        "description": "A scale line and bar in three unit systems, a legend that shares the map's styles, a true and magnetic north compass and a logo, all draggable",
         "source": "Samples/MapToolsAndAdornments/ScaleBarLegendAndNorthArrow",
         "keyApi": "AdornmentLayer",
         "aliases": "Drag/Resize Adornments, DragResizeAdornments, Magnetic North, MagneticNorth, MagneticDeclinationAdornmentLayer, compass, north arrow, True North, Grid North, AdornmentDragMode, AdornmentResizeMode, Scale Line and Scale Bar, ScaleLineAndScaleBar, ScaleLine and ScaleBar, ScaleLineScaleBar, ScaleLineAdornmentLayer, ScaleBarAdornmentLayer, ScaleLineUnitSystem, UnitFamily, UnitSystem, scale bar, scale line units, Legend, LegendAdornmentLayer, LegendItem, ClassBreakStyle legend, map key, LogoAdornmentLayer",
@@ -465,7 +465,7 @@
       {
         "id": "EditWithSnappingAndConstraints",
         "title": "Edit with Snapping and Constraints",
-        "description": "Snap a dragged vertex onto a nearby school, or keep vertices at least 300 m apart on the ground, keep a rectangle rectangular and type exact coordinates - each rule a vertex event that adjusts or cancels the edit",
+        "description": "Snap vertices to schools, keep them 300 m apart, keep rectangles rectangular and type exact coordinates - each rule a vertex event",
         "source": "Samples/DrawAndEdit/EditWithSnappingAndConstraints",
         "keyApi": "VertexMovingEditInteractiveOverlayEventArgs",
         "aliases": "Edit Features with Snapping, EditWithSnapping, Edit with Constraints, EditWithConstraints, VertexAddingEditInteractiveOverlayEventArgs, snap, snapping, VertexMoving, VertexAdding, VertexMoved, Cancel, tolerance, minimum vertex spacing, rectangle constraint, exact coordinates",
@@ -490,7 +490,7 @@
       {
         "id": "FindFeaturesBySpatialRelation",
         "title": "Find Features by Spatial Relation",
-        "description": "Pick a relation and see which of Frisco's zoning parcels match the point, line or polygon you draw - and, for equal, which subdivision plats were recorded again with the same boundary",
+        "description": "Draw a point, line or polygon and see which Frisco zoning parcels match each spatial relation; equal finds subdivision plats recorded twice",
         "source": "Samples/ShapesAndSpatialQueries/FindFeaturesBySpatialRelation",
         "keyApi": "QueryTools",
         "aliases": "Check if Features are Equal, CheckIfFeaturesAreEqual, GetFeaturesTopologicalEqual, topological equality, duplicate features, GetFeaturesContaining, GetFeaturesCrossing, GetFeaturesDisjointed, GetFeaturesIntersecting, GetFeaturesOverlapping, GetFeaturesTouching, GetFeaturesWithin, GetFeaturesWithinDistanceOf, spatial query",
@@ -500,7 +500,7 @@
       {
         "id": "ShapeOperations",
         "title": "Shape Operations",
-        "description": "Transform a shape - union, buffer, simplify, rotate, scale, translate, convex hull, envelope, intersection or difference - or measure it - area, perimeter, center point in longitude and latitude, the shortest line to where you click, or a stretch of its boundary - each one a single call on the shape",
+        "description": "Union, buffer, simplify, rotate, scale, hull, intersection and more, and the measurements - area, perimeter, center, shortest line - one call each",
         "source": "Samples/ShapesAndSpatialQueries/ShapeOperations",
         "keyApi": "BaseShape",
         "aliases": "Buffer, Simplify, Rotate, ScaleTo, TranslateByOffset, GetConvexHull, GetBoundingBox, GetIntersection, GetDifference, Union, Shape Measurements, ShapeMeasurements, GetArea, GetPerimeter, GetLength, GetCenterPoint, GetShortestLineTo, GetLineOnALine, measure a shape",
@@ -525,7 +525,7 @@
       {
         "id": "ProjectFeatures",
         "title": "Project Features",
-        "description": "Frisco's subdivisions projected by their source as it reads them, or longitude/latitude WKT you type converted to web mercator by ProjectionConverter or by the ThinkGeo Cloud",
+        "description": "Frisco's subdivisions projected by their source as it reads them, and typed longitude/latitude converted locally or by the ThinkGeo Cloud",
         "source": "Samples/Projections/ProjectFeatures",
         "keyApi": "ProjectionConverter",
         "aliases": "Setting the Projection of a Layer, SettingTheProjectionOfALayer, Projection (Cloud), ProjectionCloudServices, ProjectionCloudClient, ProjectAsync, ConvertToExternalProjection, reproject features",
@@ -555,7 +555,7 @@
       {
         "id": "CrossTheDateline",
         "title": "Cross the Dateline",
-        "description": "A flight from Los Angeles to Shanghai over the antimeridian: route, corridor and aircraft stored with continuous longitudes, whole on the globe and whole on both sides of the seam in Web Mercator",
+        "description": "A Los Angeles to Shanghai flight across the antimeridian, stored with continuous longitudes so it stays whole on the globe and in Web Mercator",
         "source": "Samples/Projections/CrossTheDateline",
         "keyApi": "DisplayProjection.Globe",
         "aliases": "Wrap the DateLine, antimeridian, 180th meridian, great circle",
@@ -670,7 +670,7 @@
       {
         "id": "HandleTileFailures",
         "title": "Handle Tile Failures",
-        "description": "An aerial layer whose key is wrong fails every tile; TileLoadFailed reports each failure, raster and vector tiles alike (e.Kind), and the handler chooses what is drawn in its place and whether it is asked for again",
+        "description": "An aerial layer with a wrong key fails every tile; TileLoadFailed reports each one, and the handler decides what is drawn and whether to retry",
         "source": "Samples/ExtendingTheSdk/HandleTileFailures",
         "keyApi": "TileLoadFailed",
         "aliases": "Handle Exceptions, HandleExceptions, TileLoadFailedEventArgs, TileLoadKind, DrawException, DrawExceptionCore, tile error, retry, blank tiles",
