@@ -21,7 +21,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         // summit lands a third of the way down the view with the south face under it.
         private static readonly PointShape StartCenter = new PointShape(-13_554_290, 5_911_000);
 
-        private const string ImageryAttribution = "Imagery © ThinkGeo · " + SampleAttribution.Default;
+        // The AWS Terrain Tiles are built from a dozen national elevation sets, each of which asks
+        // for credit; the link opens the full list.
+        private const string ElevationAttribution = "Elevation: <a href=\"https://github.com/tilezen/joerd/blob/master/docs/attribution.md\">AWS Terrain Tiles</a>";
+        private const string ImageryAttribution = ElevationAttribution + " · Imagery © ThinkGeo · " + SampleAttribution.Default;
+        private const string VectorAttribution = ElevationAttribution + " · " + SampleAttribution.Default;
 
         private readonly MapStyle _imageryStyle;
         private readonly MapStyle _vectorStyle;
@@ -87,7 +91,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 var vector = VectorMap.IsChecked == true;
                 await Map.Basemap.SetStyleAsync(vector ? _vectorStyle : _imageryStyle);
-                SampleAttribution.SetText(Map, vector ? null : ImageryAttribution);
+                SampleAttribution.SetText(Map, vector ? VectorAttribution : ImageryAttribution);
                 _ = Map.RefreshAsync();
             }
             catch (Exception ex)

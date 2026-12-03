@@ -1,3 +1,6 @@
+using System;
+using System.Diagnostics;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -10,7 +13,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI
     /// gallery draws is built from OpenStreetMap, and both the ODbL the data is licensed
     /// under and the tile servers' own terms ask for the credit to be shown on the map, so
     /// the shell puts it on every sample's map. A sample that draws something else as well
-    /// says so with <see cref="SetText"/>.
+    /// says so with <see cref="SetText"/>. A credit too long for a corner of the map is a
+    /// link, <c>&lt;a href="..."&gt;text&lt;/a&gt;</c>, to the page that has it in full.
     /// </summary>
     public static class SampleAttribution
     {
@@ -82,7 +86,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI
 
             public CreditAdorner(UIElement map) : base(map)
             {
-                IsHitTestVisible = false;
                 _label = new Border
                 {
                     Background = new SolidColorBrush(Color.FromArgb(190, 255, 255, 255)),
@@ -96,8 +99,28 @@ namespace ThinkGeo.UI.Wpf.HowDoI
             public void Refresh()
             {
                 var text = GetText(AdornedElement);
-                ((TextBlock)_label.Child).Text = string.IsNullOrEmpty(text) ? Default : text;
+                SetContent((TextBlock)_label.Child, string.IsNullOrEmpty(text) ? Default : text);
+                // Only a credit with a link takes the mouse; a plain one lets clicks through to the map.
+                IsHitTestVisible = ((TextBlock)_label.Child).Inlines.Count > 1;
                 InvalidateMeasure();
+            }
+
+            private static readonly Regex Link = new Regex("<a href=\"(?<url>[^\"]+)\">(?<text>[^<]*)</a>");
+
+            private static void SetContent(TextBlock block, string text)
+            {
+                block.Inlines.Clear();
+                var last = 0;
+                foreach (Match match in Link.Matches(text))
+                {
+                    block.Inlines.Add(new Run(text.Substring(last, match.Index - last)));
+                    var link = new Hyperlink(new Run(match.Groups["text"].Value)) { NavigateUri = new Uri(match.Groups["url"].Value) };
+                    link.RequestNavigate += (s, e) => Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+                    block.Inlines.Add(link);
+                    last = match.Index + match.Length;
+                }
+
+                block.Inlines.Add(new Run(text.Substring(last)));
             }
 
             protected override int VisualChildrenCount => 1;
