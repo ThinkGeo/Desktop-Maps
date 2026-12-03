@@ -2,34 +2,31 @@ using System;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.UI.Wpf;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// A legend with a title and one item per class, each item carrying the style the layer draws with.
+    /// The two adornments that frame a map rather than sit on it: a latitude and longitude grid labeled at the edges, and a legend whose swatches are the very styles that paint the states.
     /// </summary>
-    public partial class Legend
+    public partial class GraticuleLinesAndLegend
     {
-        private bool _initialized;
 
-        public Legend()
+        public GraticuleLinesAndLegend()
         {
             InitializeComponent();
-
-            Map.MapUnit = GeographyUnit.Meter;
-            Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0)
-            {
-                return;
-            }
+            Map.MapUnit = GeographyUnit.Meter;
 
-            _initialized = true;
+            // A graticule is straight lines labeled with degrees, which is only true of a
+            // map looked at straight down and facing north.
+            Map.IsRotationEnabled = false;
+
+            Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Light, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
 
             var states = new ShapeFileFeatureLayer(SampleShared.Shapefile("USStates_3857.shp"));
             var classes = new ClassBreakStyle("POP1990");
@@ -46,7 +43,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                     TextStyle = new TextStyle("Population 1990",
                         new GeoFont("Verdana", 10, DrawingFontStyles.Bold), GeoBrushes.Black),
                 },
-                Location = AdornmentLocation.LowerRight,
+
+                // The lower right corner belongs to the basemap's attribution.
+                Location = AdornmentLocation.LowerLeft,
+                XOffsetInPixel = 12,
+                YOffsetInPixel = -12,
             };
 
             for (var i = 0; i < breaks.Length; i++)
@@ -72,10 +73,20 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var overlay = new LayerOverlay();
             overlay.Layers.Add(states);
             Map.Overlays.Add(overlay);
-            Map.AdornmentOverlay.Layers.Add(legend);
 
-            states.Open();
-            Map.CurrentExtent = states.GetBoundingBox();
+            // The graticule is computed in EPSG:4326; the projection tells it the map is in EPSG:3857.
+            var graticuleLayer = new GraticuleAdornmentLayer
+            {
+                Projection = new Projection(3857),
+            };
+            graticuleLayer.GraticuleLineStyle.OuterPen.Color = GeoColor.FromArgb(150, GeoColors.Navy);
+
+            Map.AdornmentOverlay.Layers.Add("graticule", graticuleLayer);
+            Map.AdornmentOverlay.Layers.Add("legend", legend);
+
+            // The lower 48, not the shapefile's own bounding box: that one carries Alaska and Hawaii.
+            Map.CenterPoint = new PointShape(-10658840, 4572620);
+            Map.CurrentScale = 25000000;
             await Map.RefreshAsync();
         }
     }

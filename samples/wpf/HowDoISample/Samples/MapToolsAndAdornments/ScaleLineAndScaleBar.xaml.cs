@@ -1,30 +1,25 @@
-using System;
 using System.Windows;
-using System.Windows.Controls;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// Render a ScaleLine and a ScaleBar, choose the scale line's unit system and text styles.
+    /// A scale line and a scale bar that report ground distance, in the unit system you choose, with the scale line's text styles.
     /// </summary>
-    public partial class ScaleLineScaleBar
+    public partial class ScaleLineAndScaleBar
     {
         private ScaleLineAdornmentLayer _scaleLineAdornmentLayer;
-        private bool _initialized;
+        private ScaleBarAdornmentLayer _scaleBarAdornmentLayer;
 
-        public ScaleLineScaleBar()
+        public ScaleLineAndScaleBar()
         {
             InitializeComponent();
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
             Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
 
@@ -35,11 +30,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _scaleLineAdornmentLayer = new ScaleLineAdornmentLayer
             {
                 Projection = projection,
-                BackgroundMask = AreaStyle.CreateSimpleAreaStyle(GeoColors.LightBlue, GeoColors.Red),
-                UnitSystem = ScaleLineUnitSystem.ImperialAndMetric
+                BackgroundMask = AreaStyle.CreateSimpleAreaStyle(GeoColors.LightBlue, GeoColors.Red)
             };
 
-            var scaleBarAdornmentLayer = new ScaleBarAdornmentLayer
+            _scaleBarAdornmentLayer = new ScaleBarAdornmentLayer
             {
                 YOffsetInPixel = -50,
                 Projection = projection,
@@ -47,7 +41,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             };
 
             Map.AdornmentOverlay.Layers.Add(_scaleLineAdornmentLayer);
-            Map.AdornmentOverlay.Layers.Add(scaleBarAdornmentLayer);
+            Map.AdornmentOverlay.Layers.Add(_scaleBarAdornmentLayer);
+            ApplyUnitSystem();
 
             Map.CenterPoint = new PointShape(-10778000, 3912000);
             Map.CurrentScale = 77000;
@@ -57,16 +52,34 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void UnitSystem_Checked(object sender, RoutedEventArgs e)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
 
-            _scaleLineAdornmentLayer.UnitSystem = Enum.Parse<ScaleLineUnitSystem>((string)((RadioButton)sender).Tag);
+            ApplyUnitSystem();
             _ = Map.AdornmentOverlay.RefreshAsync();
+        }
+
+        /// <summary>One system, set on both adornments at once.</summary>
+        private void ApplyUnitSystem()
+        {
+            if (UnitsImperial.IsChecked == true)
+            {
+                _scaleLineAdornmentLayer.UnitSystem = ScaleLineUnitSystem.ImperialAndMetric;
+                _scaleBarAdornmentLayer.UnitFamily = UnitSystem.Imperial;
+            }
+            else if (UnitsNautical.IsChecked == true)
+            {
+                _scaleLineAdornmentLayer.UnitSystem = ScaleLineUnitSystem.NauticalMileAndImperial;
+                _scaleBarAdornmentLayer.UnitFamily = UnitSystem.NauticalMile;
+            }
+            else
+            {
+                _scaleLineAdornmentLayer.UnitSystem = ScaleLineUnitSystem.Default;
+                _scaleBarAdornmentLayer.UnitFamily = UnitSystem.Metric;
+            }
         }
 
         private void ChkCustomTextStyles_OnChecked(object sender, RoutedEventArgs e)
         {
-            if (!_initialized) return;
-
             _scaleLineAdornmentLayer.AboveLabelTextStyle = new TextStyle(string.Empty, new GeoFont("Arial", 16, DrawingFontStyles.Italic), GeoBrushes.Blue);
             _scaleLineAdornmentLayer.AboveLabelTextStyle.TextPlacement = TextPlacement.Left;
             _scaleLineAdornmentLayer.AboveLabelTextStyle.YOffsetInPixel = -2;
@@ -80,8 +93,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void ChkCustomTextStyles_OnUnchecked(object sender, RoutedEventArgs e)
         {
-            if (!_initialized) return;
-
             // Null text styles fall back to the defaults.
             _scaleLineAdornmentLayer.AboveLabelTextStyle = null;
             _scaleLineAdornmentLayer.BelowLabelTextStyle = null;

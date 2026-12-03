@@ -58,7 +58,7 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"/>
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">
             <StackPanel Margin="8,6,8,6">
@@ -81,7 +81,7 @@
                     </TextBlock>
                 </StackPanel>
 
-                <RadioButton x:Name="FromInstalled" Content="Installed fonts and the built-in Noto Sans" IsChecked="True" Margin="0,2" Checked="Source_Checked"/>
+                <RadioButton Content="Installed fonts and the built-in Noto Sans" IsChecked="True" Margin="0,2" Checked="Source_Checked"/>
                 <TextBlock TextWrapping="Wrap" FontSize="11" Margin="18,0,0,4"
                            Text="No glyphs and no folder: the font of that name if it is installed, else the Noto Sans built into ThinkGeo, and characters neither has from whatever installed font has them."/>
 

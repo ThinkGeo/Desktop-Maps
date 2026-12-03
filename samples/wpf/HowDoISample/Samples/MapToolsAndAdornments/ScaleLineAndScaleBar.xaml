@@ -1,4 +1,4 @@
-<UserControl x:Class="ThinkGeo.UI.Wpf.HowDoI.Samples.ScaleLineScaleBar"
+<UserControl x:Class="ThinkGeo.UI.Wpf.HowDoI.Samples.ScaleLineAndScaleBar"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -9,13 +9,12 @@
     <DockPanel LastChildFill="True">
         <Border DockPanel.Dock="Right" Style="{DynamicResource Shell.SamplePanel}">
             <StackPanel>
-                <TextBlock Text="Scale line unit system" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                <RadioButton Content="ImperialAndMetric" Tag="ImperialAndMetric" IsChecked="True" Margin="0,2" Checked="UnitSystem_Checked"/>
-                <RadioButton Content="MetricAndNauticalMile" Tag="MetricAndNauticalMile" Margin="0,2" Checked="UnitSystem_Checked"/>
-                <RadioButton Content="NauticalMileAndImperial" Tag="NauticalMileAndImperial" Margin="0,2" Checked="UnitSystem_Checked"/>
-                <RadioButton Content="Default" Tag="Default" Margin="0,2" Checked="UnitSystem_Checked"/>
+                <TextBlock Text="Units" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <RadioButton Content="Metric over imperial" IsChecked="True" Margin="0,2" Checked="UnitSystem_Checked"/>
+                <RadioButton x:Name="UnitsImperial" Content="Imperial over metric" Margin="0,2" Checked="UnitSystem_Checked"/>
+                <RadioButton x:Name="UnitsNautical" Content="Nautical miles over imperial" Margin="0,2" Checked="UnitSystem_Checked"/>
 
-                <CheckBox x:Name="ChkCustomTextStyles" Content="Custom text styles for the scale line" Margin="0,12,0,0"
+                <CheckBox Content="Custom text styles for the scale line" Margin="0,12,0,0"
                           Checked="ChkCustomTextStyles_OnChecked" Unchecked="ChkCustomTextStyles_OnUnchecked"/>
 
                 <TextBlock FontSize="11" TextWrapping="Wrap" Margin="0,12,0,0"
@@ -23,6 +22,6 @@
             </StackPanel>
         </Border>
 
-        <thinkGeoUi:MapView x:Name="Map" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Loaded="Map_Loaded"/>
     </DockPanel>
 </UserControl>

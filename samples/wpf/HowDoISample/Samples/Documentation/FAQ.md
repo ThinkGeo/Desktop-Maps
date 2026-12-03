@@ -12,6 +12,10 @@ Common questions about the samples and about ThinkGeo Desktop Maps for WPF. In t
 
 This one if your application runs on .NET 8 or later. If it runs on .NET Framework 4.8, or it keeps v14 code built on `LayerOverlay`, `FeatureLayer` and `ZoomLevelSet` styles, open the Classic gallery (`HowDoISample.Classic`) instead: it builds for both .NET Framework 4.8 and .NET 10, and it is the reference for those classic APIs.
 
+### Should I draw the map with a style document or with classic overlays?
+
+With a style document: a `GpuBasemap` holding a `MapStyle`, with your own data added to the style as sources. Classic overlays remain for WPF markers and popups, drawing and editing, map tools, and the few layers only they draw. GPU or Classic?, in Start Here, lists which way each kind of data goes.
+
 ### Where does the ThinkGeo Cloud key go, and how do I use my own?
 
 The samples share theirs in `SampleShared.cs`. Get your own at [cloud.thinkgeo.com](https://cloud.thinkgeo.com) and pass it where the samples pass `SampleShared.CloudApiKey`.
@@ -72,8 +76,7 @@ There are 3 ways:
 
 ```csharp
 var cts = new CancellationTokenSource();
-var center = Map.CurrentExtent.GetCenterPoint();
-await Map.ZoomToAsync(center, Map.CurrentScale / 2, cts.Token);
+await Map.ZoomToAsync(Map.CenterPoint, Map.CurrentScale / 2, cts.Token);
 
 // cancel
 cts.Cancel();
@@ -112,7 +115,7 @@ catch (OperationCanceledException)
 _ = Map.ZoomToAsync(center, targetScale);
 ```
 
-2. Methods that do not change the map's state, such as `RefreshAsync()`, do not throw it: the map's extent and scale stay as they were, so there is nothing to report.
+2. Methods that do not change the map's state, such as `RefreshAsync()`, do not throw it: the map's center and scale stay as they were, so there is nothing to report.
 
 ---
 

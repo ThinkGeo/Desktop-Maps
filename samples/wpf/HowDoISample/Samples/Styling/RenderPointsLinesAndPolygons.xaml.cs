@@ -8,7 +8,6 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
@@ -20,7 +19,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     public partial class RenderPointsLinesAndPolygons
     {
         private readonly DispatcherTimer _applyTimer;
-        private bool _initialized;
         // Every restyle passes this same source: a document on its own has no data to draw.
         private FeatureSourceVectorTileSource _tiles;
 
@@ -32,18 +30,16 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _applyTimer.Tick += async (_, _) => { _applyTimer.Stop(); await ApplyEditorStyleAsync(); };
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
 
             // The shapefiles are in Texas North Central feet (EPSG:2276); reproject to the map's EPSG:3857.
             _tiles = new FeatureSourceVectorTileSource();
-            _tiles.FeatureSources.Add(new ShapeFileFeatureSource(SampleShared.Shapefile("Parks.shp")) { ProjectionConverter = new ProjectionConverter(2276, 3857) });
-            _tiles.FeatureSources.Add(new ShapeFileFeatureSource(SampleShared.Shapefile("Streets.shp")) { ProjectionConverter = new ProjectionConverter(2276, 3857) });
-            _tiles.FeatureSources.Add(new ShapeFileFeatureSource(SampleShared.Shapefile("Hotels.shp")) { ProjectionConverter = new ProjectionConverter(2276, 3857) });
+            foreach (var name in new[] { "Parks", "Streets", "Hotels" })
+            {
+                _tiles.FeatureSources.Add(new ShapeFileFeatureSource(SampleShared.Shapefile(name + ".shp")) { ProjectionConverter = new ProjectionConverter(2276, 3857) });
+            }
 
             Map.Basemap = new GpuBasemap(new MapStyle(Editor.Text, _tiles));
 
@@ -55,7 +51,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void Editor_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
             _applyTimer.Stop();
             _applyTimer.Start();
         }

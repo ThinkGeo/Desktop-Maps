@@ -7,6 +7,7 @@ using System.Windows.Media.Animation;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -18,23 +19,19 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private DynamicSource _circles;
         private List<(double X, double Y, string Abbreviation)> _stateCenters;
         private Dictionary<(string State, int Year), int> _population;
-        private bool _initialized;
 
         public DynamicRendering()
         {
             InitializeComponent();
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
 
             try
             {
-                var shapefilePath = Path.Combine(AppContext.BaseDirectory, "Data", "Shapefile", "USStates_3857.shp");
+                var shapefilePath = SampleShared.Shapefile("USStates_3857.shp");
                 _stateCenters = ReadStateCenters(shapefilePath);
                 _population = ReadPopulation(Path.Combine(AppContext.BaseDirectory, "Data", "historical_state_population_by_year.csv"));
 
@@ -42,13 +39,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 var states = new FeatureSourceVectorTileSource();
                 states.FeatureSources.Add("states", new ShapeFileFeatureSource(shapefilePath));
 
-                // One white disc image is every circle; the marker's color tints it.
                 var style = new MapStyle()
                     .SetBackground(GeoColor.FromHtml("#1F2226"))
                     .AddStyle((string)Resources["StyleJson"], states)
                     .AddDynamic(_circles);
+
+                // One white disc image is every circle; the marker's color tints it.
                 style.Images.Add("disc", new PointStyle(PointSymbolType.Circle, 62, GeoBrushes.White));
-                Map.Basemap = new ThinkGeo.UI.Wpf.GpuBasemap(style);
+                Map.Basemap = new GpuBasemap(style);
 
                 Map.CenterPoint = new PointShape(-10650000, 4770000);
                 Map.CurrentScale = 37000000;
@@ -65,7 +63,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void YearSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
-            if (!_initialized)
+            if (_circles == null)
                 return;
 
             YearLabel.Text = ((int)e.NewValue).ToString();
@@ -84,20 +82,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         }
 
         /// <summary>
-        /// Every state's marker, kept under the state's abbreviation, takes the size
-        /// and color of its population at that moment - between two census years the
-        /// population is interpolated, so a played animation grows smoothly instead of
-        /// jumping once a year.
+        /// Sizes and colors each state's circle by its population at that moment,
+        /// interpolated between two years so the played animation grows smoothly.
         /// </summary>
         private void ShowYear(double moment)
         {
             var year = (int)Math.Floor(moment);
             var fraction = moment - year;
-            if (_circles == null || _stateCenters == null)
-            {
-                return;
-            }
-
             foreach (var (x, y, abbreviation) in _stateCenters)
             {
                 if (!_population.TryGetValue((abbreviation, year), out var before))

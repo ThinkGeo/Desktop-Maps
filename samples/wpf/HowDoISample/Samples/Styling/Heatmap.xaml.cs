@@ -7,16 +7,12 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// A heatmap layer over point sightings: the document beside the map decides what
-    /// each sighting weighs, and radius, intensity, opacity and color ramp are live
-    /// controls - SetHeatmapPaint is a runtime call, the next frame draws with the new
-    /// values and nothing blinks.
+    /// A heatmap of point sightings whose radius, intensity, opacity and colors change live through SetHeatmapPaint.
     /// </summary>
     public partial class Heatmap
     {
@@ -63,12 +59,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             }),
         };
 
-        private readonly ThinkGeoVectorTileSource _cloud = new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) };
+        private readonly ThinkGeoVectorTileSource _basemapTiles = new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) };
         private readonly FeatureSourceVectorTileSource _coyote = new FeatureSourceVectorTileSource();
         private readonly DispatcherTimer _applyTimer;
         private (string Name, ColorStop[] Stops) _ramp = ColorRamps[0];
         private MapStyle _style;
-        private bool _initialized;
 
         public Heatmap()
         {
@@ -83,11 +78,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _applyTimer.Tick += async (_, _) => { _applyTimer.Stop(); await ApplyEditorStyleAsync(); };
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
             Map.CenterPoint = new PointShape(-10778000, 3912500);
             Map.CurrentScale = 68000;
@@ -97,7 +89,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 ProjectionConverter = new ProjectionConverter(2276, 3857),
             });
 
-            _style = new MapStyle(ThinkGeoVectorStyles.Dark, _cloud).AddStyle(Editor.Text, _coyote);
+            _style = new MapStyle(ThinkGeoVectorStyles.Dark, _basemapTiles).AddStyle(Editor.Text, _coyote);
             ApplyPaint(_style);
             Map.Basemap = new GpuBasemap(_style);
             await Map.RefreshAsync();
@@ -113,7 +105,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void Ramp_Checked(object sender, RoutedEventArgs e)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
 
             var name = (string)((RadioButton)sender).Content;
             _ramp = Array.Find(ColorRamps, ramp => ramp.Name == name);
@@ -122,7 +114,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void Editor_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
             _applyTimer.Stop();
             _applyTimer.Start();
         }
@@ -136,7 +128,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 // The new document carries its own paint; the controls keep theirs, laid
                 // on before the map takes it so its first frame already draws them.
-                var style = new MapStyle(ThinkGeoVectorStyles.Dark, _cloud).AddStyle(Editor.Text, _coyote);
+                var style = new MapStyle(ThinkGeoVectorStyles.Dark, _basemapTiles).AddStyle(Editor.Text, _coyote);
                 ApplyPaint(style);
                 await Map.Basemap.SetStyleAsync(style);
                 _style = style;

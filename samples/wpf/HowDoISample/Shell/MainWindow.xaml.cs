@@ -101,6 +101,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
 
             var content = sample.Factory();
             SampleHost.Content = content;
+            SampleAttribution.Attach(content);
 
             if (content is HomePage home)
             {

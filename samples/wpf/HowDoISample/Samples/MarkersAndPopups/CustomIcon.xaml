@@ -1,21 +1,21 @@
 ﻿<UserControl x:Class="ThinkGeo.UI.Wpf.HowDoI.Samples.CustomIcon"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Name="Icon" Width="50" Height="50" 
+             Width="50" Height="50"
              DataContext="{Binding RelativeSource={RelativeSource Self}}">
 
     <UserControl.Resources>
-        <!-- Define a storyboard that scales the Ellipse to 2x its size and then back -->
-        <Storyboard x:Key="ScaleStoryboard">
+        <!-- Scales the dot to twice its size and back. -->
+        <Storyboard x:Key="PulseStoryboard">
             <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="RenderTransform.ScaleX" Duration="00:00:2"
-                                       RepeatBehavior="Forever" AutoReverse="True">
+                                           RepeatBehavior="Forever">
                 <LinearDoubleKeyFrame KeyTime="00:00:00" Value="1" />
                 <LinearDoubleKeyFrame KeyTime="00:00:01" Value="2" />
                 <LinearDoubleKeyFrame KeyTime="00:00:02" Value="1" />
             </DoubleAnimationUsingKeyFrames>
 
             <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="RenderTransform.ScaleY" Duration="00:00:2"
-                                       RepeatBehavior="Forever" AutoReverse="True">
+                                           RepeatBehavior="Forever">
                 <LinearDoubleKeyFrame KeyTime="00:00:00" Value="1" />
                 <LinearDoubleKeyFrame KeyTime="00:00:01" Value="2" />
                 <LinearDoubleKeyFrame KeyTime="00:00:02" Value="1" />
@@ -23,10 +23,7 @@
         </Storyboard>
     </UserControl.Resources>
 
-    <Ellipse MaxHeight="20" MaxWidth="20" Fill="Red"
-         RenderTransformOrigin="0.5,0.5">
-        <!-- This centers the scaling around the ellipse's center -->
-        <!-- Apply a ScaleTransform to allow scaling of the Ellipse -->
+    <Ellipse MaxHeight="20" MaxWidth="20" Fill="Red" RenderTransformOrigin="0.5,0.5">
         <Ellipse.RenderTransform>
             <ScaleTransform ScaleX="1" ScaleY="1" />
         </Ellipse.RenderTransform>
@@ -36,16 +33,14 @@
                 <Style.Triggers>
                     <DataTrigger Binding="{Binding AnimationStarted}" Value="true">
                         <DataTrigger.EnterActions>
-                            <BeginStoryboard Name="BeginStoryboard_Alarm" 
-                                         Storyboard="{StaticResource ScaleStoryboard}" />
+                            <BeginStoryboard Name="Pulse" Storyboard="{StaticResource PulseStoryboard}" />
                         </DataTrigger.EnterActions>
                         <DataTrigger.ExitActions>
-                            <RemoveStoryboard BeginStoryboardName="BeginStoryboard_Alarm" />
+                            <RemoveStoryboard BeginStoryboardName="Pulse" />
                         </DataTrigger.ExitActions>
                     </DataTrigger>
                 </Style.Triggers>
             </Style>
         </Ellipse.Style>
     </Ellipse>
-
 </UserControl>

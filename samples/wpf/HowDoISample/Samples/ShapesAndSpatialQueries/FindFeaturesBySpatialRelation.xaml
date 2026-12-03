@@ -19,6 +19,7 @@
     }
   ]
 }</sys:String>
+        <BooleanToVisibilityConverter x:Key="VisibleWhenChecked"/>
     </UserControl.Resources>
 
     <Grid>
@@ -27,7 +28,7 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded" MapClick="Map_MapClick"/>
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">
             <DockPanel>
@@ -43,7 +44,7 @@
                     <RadioButton x:Name="RelWithinDistance" Content="Within a distance" Checked="Relation_Checked"/>
                     <RadioButton x:Name="RelEqual" Content="Equal" Checked="Relation_Checked"/>
 
-                    <StackPanel x:Name="RadiusPanel" Margin="0,8,0,0" Visibility="Collapsed">
+                    <StackPanel Margin="0,8,0,0" Visibility="{Binding IsChecked, ElementName=RelWithinDistance, Converter={StaticResource VisibleWhenChecked}}">
                         <TextBlock Text="Distance (meters)" FontSize="11.5"/>
                         <Slider x:Name="Radius" Minimum="100" Maximum="2000" Value="500"
                                 IsSnapToTickEnabled="True" TickFrequency="100"
@@ -55,7 +56,7 @@
                     <TextBlock x:Name="Hint" TextWrapping="Wrap" FontSize="11" Margin="0,4,0,0"/>
 
                     <TextBlock TextWrapping="Wrap" FontSize="11" Margin="0,6,0,0"
-                               Text="Purple is Frisco's zoning. The white outline, line or pin is the query; blue is what the relation matched. Every relation is the same call on the same QueryTools with a different name."/>
+                               Text="Purple is Frisco's zoning. The white outline, line or pin is the query; blue is what the relation matched. Each relation is one QueryTools method: GetFeaturesContaining, GetFeaturesTouching and so on."/>
                 </StackPanel>
             </DockPanel>
         </Border>

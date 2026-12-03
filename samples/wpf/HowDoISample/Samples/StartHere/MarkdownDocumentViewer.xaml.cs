@@ -11,8 +11,6 @@ using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Web.WebView2.Core;
 
-using ThinkGeo.UI.Wpf;
-
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     public partial class MarkdownDocumentViewer : UserControl
@@ -20,7 +18,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private const string FaqDocumentType = "thinkgeo-howdoi-faq";
         private readonly string[] _candidatePaths;
         private readonly string _inlineMarkdown;
-        private bool _webMessageAttached;
 
         public MarkdownDocumentViewer(string fileName)
             : this(fileName, null)
@@ -81,14 +78,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             try
             {
                 await MarkdownWebView.EnsureCoreWebView2Async();
-
-                if (!_webMessageAttached)
-                {
-                    MarkdownWebView.CoreWebView2.WebMessageReceived += OnWebMessageReceived;
-                    MarkdownWebView.CoreWebView2.NavigationStarting += OnNavigationStarting;
-                    _webMessageAttached = true;
-                }
-
+                MarkdownWebView.CoreWebView2.NavigationStarting += OnNavigationStarting;
                 MarkdownWebView.NavigateToString(BuildHtmlDocument(markdownText));
                 MarkdownWebView.Visibility = Visibility.Visible;
                 MarkdownTextBox.Visibility = Visibility.Collapsed;
@@ -109,11 +99,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 e.Cancel = true;
                 Process.Start(new ProcessStartInfo(e.Uri) { UseShellExecute = true });
             }
-        }
-
-        protected virtual void OnWebMessageReceived(object sender, CoreWebView2WebMessageReceivedEventArgs e)
-        {
-            // Subclasses can override to handle link clicks.
         }
 
         private void ShowPlainText(string text)

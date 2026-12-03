@@ -28,7 +28,7 @@
     </UserControl.Resources>
 
     <Grid>
-        <thinkGeoUi:MapView x:Name="Map" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Loaded="Map_Loaded"/>
 
         <Border Style="{DynamicResource Shell.MapCard}" Width="340"
                 HorizontalAlignment="Center" VerticalAlignment="Bottom">

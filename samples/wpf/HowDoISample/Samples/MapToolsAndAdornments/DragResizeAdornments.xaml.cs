@@ -1,11 +1,10 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.UI.Wpf;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -14,29 +13,28 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// </summary>
     public partial class DragResizeAdornments
     {
-        private readonly List<AdornmentLayer> _adornments = new List<AdornmentLayer>();
-        private bool _initialized;
 
         public DragResizeAdornments()
         {
             InitializeComponent();
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
-
             Map.MapUnit = GeographyUnit.Meter;
-
-            var basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Light, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
-            Map.Basemap = basemap;
+            Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Light, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
 
             var housingUnitsLayer = new ShapeFileFeatureLayer(SampleShared.Shapefile("Frisco 2010 Census Housing Units.shp"));
             housingUnitsLayer.FeatureSource.ProjectionConverter = new ProjectionConverter(2276, 3857);
 
-            var legend = CreateLegend();
+            var legend = new LegendAdornmentLayer
+            {
+                Title = new LegendItem
+                {
+                    TextStyle = new TextStyle("Housing Units", new GeoFont("Verdana", 10, DrawingFontStyles.Bold), GeoBrushes.Black)
+                },
+                Location = AdornmentLocation.UpperRight
+            };
             Map.AdornmentOverlay.Layers.Add(legend);
 
             AddClassBreakStyle(housingUnitsLayer, legend);
@@ -77,15 +75,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Map.AdornmentOverlay.Layers.Add(logo);
             Map.AdornmentOverlay.Layers.Add(magneticNorth);
 
-            _adornments.AddRange(new AdornmentLayer[]
-            {
-                scaleLine,
-                scaleBar,
-                logo,
-                magneticNorth,
-                legend
-            });
-
             housingUnitsLayer.Open();
             var housingUnitsLayerBBox = housingUnitsLayer.GetBoundingBox();
             Map.CenterPoint = housingUnitsLayerBBox.GetCenterPoint();
@@ -95,21 +84,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             ApplyAdornmentInteraction();
 
             _ = Map.RefreshAsync();
-        }
-
-        private static LegendAdornmentLayer CreateLegend()
-        {
-            var legend = new LegendAdornmentLayer
-            {
-                Title = new LegendItem
-                {
-                    TextStyle = new TextStyle("Housing Units", new GeoFont("Verdana", 10, DrawingFontStyles.Bold), GeoBrushes.Black)
-                },
-                Location = AdornmentLocation.UpperRight,
-                ResizeMode = AdornmentResizeMode.MaintainAspectRatio
-            };
-
-            return legend;
         }
 
         private static void AddClassBreakStyle(FeatureLayer layer, LegendAdornmentLayer legend)
@@ -136,16 +110,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             layer.ZoomLevelSet.ZoomLevel01.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
         }
 
-        private void DragMode_Checked(object sender, RoutedEventArgs e)
+        private void Interaction_Checked(object sender, RoutedEventArgs e)
         {
-            if (!_initialized) return;
-
-            ApplyAdornmentInteraction();
-        }
-
-        private void ResizeMode_Checked(object sender, RoutedEventArgs e)
-        {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
 
             ApplyAdornmentInteraction();
         }
@@ -155,7 +122,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var dragMode = RdoDragYes.IsChecked == true ? AdornmentDragMode.Draggable : AdornmentDragMode.Fixed;
             var resizeMode = RdoResizeYes.IsChecked == true ? AdornmentResizeMode.MaintainAspectRatio : AdornmentResizeMode.Fixed;
 
-            foreach (var adornment in _adornments)
+            foreach (var adornment in Map.AdornmentOverlay.Layers)
             {
                 adornment.DragMode = dragMode;
                 adornment.ResizeMode = resizeMode;

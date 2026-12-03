@@ -7,7 +7,7 @@
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <thinkGeoUi:MapView x:Name="Map" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Loaded="Map_Loaded"/>
 
         <Border Style="{DynamicResource Shell.MapCard}" Margin="72,12,12,12"
                 HorizontalAlignment="Left" VerticalAlignment="Top">
@@ -16,7 +16,8 @@
                            Text="aerial -> roads -> white wash -> labels: the wash mutes the imagery and the roads, the labels stay crisp. An overlay would cover the labels too."/>
                 <DockPanel Margin="0,8,0,0">
                     <TextBlock Text="wash opacity:" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                    <TextBlock x:Name="WashReadout" DockPanel.Dock="Right" Width="40" FontSize="11.5" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                    <TextBlock DockPanel.Dock="Right" Width="40" FontSize="11.5" VerticalAlignment="Center" Margin="6,0,0,0"
+                               Text="{Binding Value, ElementName=WashSlider, StringFormat=P0}"/>
                     <Slider x:Name="WashSlider" Minimum="0" Maximum="0.9" Value="0.45"
                             TickFrequency="0.05" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
                 </DockPanel>

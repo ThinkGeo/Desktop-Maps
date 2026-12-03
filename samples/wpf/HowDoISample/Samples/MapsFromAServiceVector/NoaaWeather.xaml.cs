@@ -3,14 +3,12 @@ using System.Threading.Tasks;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// NOAA's live feeds merged into the basemap's style: the weather stations' current
-    /// temperatures, or the active weather warnings colored by severity.
+    /// Draw NOAA's live feeds over the basemap: the weather stations' current temperatures, or the active warnings by severity.
     /// </summary>
     public partial class NoaaWeather
     {
@@ -18,18 +16,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) };
 
         private int _request;
-        private bool _initialized;
 
         public NoaaWeather()
         {
             InitializeComponent();
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
             Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, _cloud));
             Map.CenterPoint = new PointShape(-10807050, 5045070);
@@ -39,7 +33,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private async void Feed_Checked(object sender, RoutedEventArgs e)
         {
-            if (_initialized) await ShowChosenAsync();
+            if (IsLoaded) await ShowChosenAsync();
         }
 
         /// <summary>

@@ -19,6 +19,7 @@
     }
   ]
 }</sys:String>
+        <BooleanToVisibilityConverter x:Key="VisibleWhenChecked"/>
     </UserControl.Resources>
 
     <Grid>
@@ -27,19 +28,19 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" SizeChanged="Map_SizeChanged" MapClick="Map_MapClick"/>
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded" MapClick="Map_MapClick"/>
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Text="Frisco parks" FontWeight="SemiBold" FontSize="11.5" Margin="8,6,8,4"/>
                 <StackPanel DockPanel.Dock="Top" Margin="8,0,8,4">
-                    <RadioButton x:Name="ClickOne" Content="Click a park" Tag="click" IsChecked="True" Checked="Mode_Checked"/>
-                    <RadioButton x:Name="ListAll" Content="List every park" Tag="all" Checked="Mode_Checked"/>
+                    <CheckBox x:Name="ListAll" Content="List every park"/>
                     <TextBlock TextWrapping="Wrap" FontSize="11" Margin="0,6,0,0"
                                Text="Every column of a feature is in its ColumnValues. Click a park to read the one under the mouse, or list all of them and pick one."/>
                 </StackPanel>
 
-                <ListBox x:Name="ParkList" Visibility="Collapsed" Margin="8,4,8,8" FontSize="11"
+                <ListBox x:Name="ParkList" Margin="8,4,8,8" FontSize="11"
+                         Visibility="{Binding IsChecked, ElementName=ListAll, Converter={StaticResource VisibleWhenChecked}}"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                          SelectionChanged="ParkList_SelectionChanged">
                     <ListBox.ItemTemplate>

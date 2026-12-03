@@ -1,8 +1,8 @@
-using System;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -11,23 +11,21 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// </summary>
     public partial class RestrictMapExtent
     {
-        // Dallas, TX: latitude 32.58 to 33.04, longitude -97.10 to -96.54, in EPSG:3857.
-        private readonly RectangleShape _restrictExtent = new RectangleShape(-10809000, 3900000, -10747000, 3840000);
-        private const double MaxScale = 500000;
-        private const double MinScale = 10000;
-        private bool _initialized;
+        // Downtown Dallas, TX, from Victory Park across to Deep Ellum: latitude 32.757 to 32.802,
+        // longitude -96.824 to -96.770, in EPSG:3857.
+        private readonly RectangleShape _restrictExtent = new RectangleShape(-10778400, 3869100, -10772400, 3863100);
+        private const double MaxScale = 50000;
+        private const double MinScale = 2000;
 
         public RestrictMapExtent()
         {
             InitializeComponent();
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
+            Map.IsTiltEnabled = true;
 
             // The red border is drawn with the basemap, so it stays sharp at every zoom.
             var boundary = new DynamicSource();
@@ -38,24 +36,25 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             boundary.SetArea("boundary", new Feature(_restrictExtent), GeoColors.Transparent, new GeoColor(180, GeoColors.Red), 2f);
 
             ApplyRestrictions();
-            Map.CurrentExtent = _restrictExtent;
+
+            // A little outside the box, so the red border is on screen from the first frame.
+            Map.CenterPoint = _restrictExtent.GetCenterPoint();
+            Map.CurrentScale = 40000;
+
+            // Set after the view: while the view is still the whole world the camera levels its tilt.
+            Map.TiltAngle = 45;
             _ = Map.RefreshAsync();
         }
 
         private void ApplyRestrictions()
         {
             Map.RestrictExtent = ChkRestrictExtent.IsChecked == true ? _restrictExtent : null;
-
-            // MaximumScale prevents zooming out beyond a scale level (larger value = more zoomed out)
             Map.MaximumScale = ChkMaximumScale.IsChecked == true ? MaxScale : double.MaxValue;
-
-            // MinimumScale prevents zooming in beyond a scale level (smaller value = more zoomed in)
             Map.MinimumScale = ChkMinimumScale.IsChecked == true ? MinScale : 0;
         }
 
         private void ChkRestriction_Click(object sender, RoutedEventArgs e)
         {
-            if (!Map.IsLoaded) return;
             ApplyRestrictions();
             _ = Map.RefreshAsync();
         }

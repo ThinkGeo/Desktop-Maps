@@ -6,8 +6,8 @@ using System.Windows;
 using System.Windows.Controls;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.UI.Wpf;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -16,7 +16,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// </summary>
     public partial class Geocoding
     {
-        private bool _initialized;
         private bool _reverse;
         private GeocodingCloudClient _geocodingCloudClient;
         private ReverseGeocodingCloudClient _reverseGeocodingCloudClient;
@@ -31,11 +30,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             InitializeComponent();
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-            _initialized = true;
-
             Map.MapUnit = GeographyUnit.Meter;
 
             var style = new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) });
@@ -65,7 +61,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void Mode_Checked(object sender, RoutedEventArgs e)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
 
             _reverse = (string)((RadioButton)sender).Tag == "reverse";
             SearchOptions.Visibility = _reverse ? Visibility.Collapsed : Visibility.Visible;
@@ -238,7 +234,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 : "Best match: " + result.BestMatchLocation.Address;
             Results.ItemsSource = nearby;
 
-            await ZoomToAsync(searched.GetBoundingBox());
+            await FitAsync(searched.GetBoundingBox());
         }
 
         private async void Results_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -268,7 +264,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                         break;
                 }
 
-                await ZoomToAsync(feature.GetBoundingBox());
+                await FitAsync(feature.GetBoundingBox());
             }
             catch (Exception ex)
             {
@@ -277,7 +273,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         }
 
         // Fits the extent with a margin, but never closer than street level: a point has no size.
-        private Task ZoomToAsync(RectangleShape extent)
+        private Task FitAsync(RectangleShape extent)
         {
             var fit = MapUtil.GetScale(Map.MapUnit, extent, Map.MapWidth, Map.MapHeight) * 1.5;
             var streetLevel = new ZoomLevelSet().ZoomLevel17.Scale;

@@ -9,9 +9,9 @@
     <DockPanel LastChildFill="True">
         <Border DockPanel.Dock="Right" Style="{DynamicResource Shell.SamplePanel}">
             <StackPanel>
-                <RadioButton Content="The map as it is on screen" Tag="snapshot" GroupName="Mode" IsChecked="True" Margin="0,2"
+                <RadioButton Content="The map as it is on screen" GroupName="Mode" IsChecked="True" Margin="0,2"
                              Checked="Mode_Checked"/>
-                <RadioButton Content="Layers drawn off screen" Tag="offscreen" GroupName="Mode" Margin="0,2"
+                <RadioButton x:Name="OffScreen" Content="Layers drawn off screen" GroupName="Mode" Margin="0,2"
                              Checked="Mode_Checked"/>
                 <TextBlock x:Name="ModeHint" Margin="0,4,0,8" FontSize="11" TextWrapping="Wrap"
                            Text="Everything on the map, the marker included, copied into an image the size of the map."/>
@@ -28,6 +28,6 @@
             </StackPanel>
         </Border>
 
-        <thinkGeoUi:MapView x:Name="Map" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Loaded="Map_Loaded"/>
     </DockPanel>
 </UserControl>

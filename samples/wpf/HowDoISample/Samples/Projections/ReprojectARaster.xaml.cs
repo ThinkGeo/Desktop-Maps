@@ -15,70 +15,50 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         // Reprojection happens in the layer's draw path, so the layer is drawn by a
         // LayerOverlay, as one image for the whole view.
         private readonly LayerOverlay _overlay = new LayerOverlay { TileType = TileType.SingleTile };
-        private bool _initialized;
 
         public ReprojectARaster()
         {
             InitializeComponent();
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.Overlays.Add(_overlay);
             await ShowRasterAsync();
         }
 
         private async void Raster_Checked(object sender, RoutedEventArgs e)
         {
-            if (_initialized) await ShowRasterAsync();
+            if (IsLoaded) await ShowRasterAsync();
         }
 
         private async void Server_Checked(object sender, RoutedEventArgs e)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
 
-            try
-            {
-                // Same view, different tiles: swapping the server does not move the map.
-                ReprojectATileService();
-                await Map.RefreshAsync();
-            }
-            catch
-            {
-                // Because async void methods don't return a Task, unhandled exceptions cannot be awaited or caught from outside.
-                // Therefore, it's good practice to catch and handle (or log) all exceptions within these "fire-and-forget" methods.
-            }
+            // Same view, different tiles: swapping the server does not move the map.
+            ReprojectATileService();
+            await Map.RefreshAsync();
         }
 
         private async Task ShowRasterAsync()
         {
-            try
+            ServerPanel.Visibility = TileService.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+            if (RasterFile.IsChecked == true)
             {
-                ServerPanel.Visibility = TileService.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-                if (RasterFile.IsChecked == true)
-                {
-                    ReprojectARasterFile();
-                }
-                else
-                {
-                    ReprojectATileService();
-
-                    // A neighborhood in Frisco, Texas, in longitude and latitude.
-                    Map.MapUnit = GeographyUnit.DecimalDegree;
-                    Map.CenterPoint = new PointShape(-96.82, 33.11);
-                    Map.CurrentScale = 1000000;
-                }
-
-                await Map.RefreshAsync();
+                ReprojectARasterFile();
             }
-            catch
+            else
             {
-                // Because async void methods don't return a Task, unhandled exceptions cannot be awaited or caught from outside.
-                // Therefore, it's good practice to catch and handle (or log) all exceptions within these "fire-and-forget" methods.
+                ReprojectATileService();
+
+                // North Texas around Frisco, in longitude and latitude.
+                Map.MapUnit = GeographyUnit.DecimalDegree;
+                Map.CenterPoint = new PointShape(-96.82, 33.11);
+                Map.CurrentScale = 1000000;
             }
+
+            await Map.RefreshAsync();
         }
 
         private void ReprojectARasterFile()

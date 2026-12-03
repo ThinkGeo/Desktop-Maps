@@ -40,7 +40,7 @@
         </Border>
 
         <Grid>
-            <thinkGeoUi:MapView x:Name="Map" SizeChanged="Map_SizeChanged"/>
+            <thinkGeoUi:MapView x:Name="Map" Loaded="Map_Loaded"/>
             <Image x:Name="LoadingImage" Height="64" Width="64" Visibility="Hidden" Source="..\..\Resources\loading.png"/>
         </Grid>
     </DockPanel>

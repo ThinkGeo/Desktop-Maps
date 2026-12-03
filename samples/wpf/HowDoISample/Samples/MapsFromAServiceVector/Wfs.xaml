@@ -39,5 +39,5 @@
 }</sys:String>
     </UserControl.Resources>
 
-    <wpf:MapView x:Name="Map" SizeChanged="Map_SizeChanged"/>
+    <wpf:MapView x:Name="Map" Loaded="Map_Loaded"/>
 </UserControl>

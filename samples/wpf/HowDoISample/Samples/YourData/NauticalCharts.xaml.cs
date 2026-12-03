@@ -11,14 +11,11 @@ using System.Windows.Threading;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
 using ThinkGeo.UI.Wpf;
-using ThinkGeo.Gpu;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// An S-57 chart drawn with its embedded S-52 styling, and a ship under way that asks the
-    /// chart at every step about the water she is in: the depth area and the under-keel
-    /// clearance it leaves, the aids to navigation and the hazards nearby, the restricted areas.
+    /// Draw an S-57 chart with its embedded S-52 styling, and ask it at every step of a ship's route about the water she is in.
     /// </summary>
     public partial class NauticalCharts : IDisposable
     {
@@ -35,7 +32,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private readonly InMemoryFeatureLayer _shipLayer = new InMemoryFeatureLayer();
         private readonly LayerOverlay _trackOverlay = new LayerOverlay { TileType = TileType.SingleTile };
         private readonly PointStyle _shipStyle = new PointStyle(PointSymbolType.Triangle, 22, new GeoSolidBrush(Navy), new GeoPen(GeoColors.White, 2));
-        private readonly object _helm = new object();
 
         private readonly LayerOverlay _chartOverlay = new LayerOverlay();
         private NauticalChartsFeatureLayer _chartLayer;
@@ -45,7 +41,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private int _leg;
         private double _along;
         private bool _asking;
-        private bool _built;
 
         private sealed class Reading
         {
@@ -66,12 +61,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _timer.Tick += (_, __) => Tick();
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_built || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _built = true;
-
             Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Light, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
 
             _chartLayer = new NauticalChartsFeatureLayer(ChartFile)
@@ -114,7 +105,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _trackOverlay.Layers.Add(_shipLayer);
             Map.Overlays.Add(_trackOverlay);
 
-            // The chart opened once more for the questions the helm asks; a source answers one at a time.
+            // The chart opened once more, for the questions asked about the ship's position.
             _chart = new NauticalChartsFeatureSource(ChartFile) { ProjectionConverter = new ProjectionConverter(4326, 3857) };
             _chart.Open();
 
@@ -219,46 +210,43 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         {
             var reading = new Reading();
             var here = (PointShape)_toMeters.ConvertToExternalProjection(positionInDegrees);
-            lock (_helm)
+            var around = _chart.GetFeaturesWithinDistanceOf(here, GeographyUnit.Meter, DistanceUnit.Meter, 800, ReturningColumnsType.AllColumns);
+            var aids = new List<(string name, double distance)>();
+            var hazards = new List<(string name, double distance)>();
+            var nearestHazard = double.MaxValue;
+            foreach (var feature in around)
             {
-                var around = _chart.GetFeaturesWithinDistanceOf(here, GeographyUnit.Meter, DistanceUnit.Meter, 800, ReturningColumnsType.AllColumns);
-                var aids = new List<(string name, double distance)>();
-                var hazards = new List<(string name, double distance)>();
-                var nearestHazard = double.MaxValue;
-                foreach (var feature in around)
+                var kind = feature.ColumnValues.TryGetValue("OBJCLS", out var acronym) ? acronym : "";
+                var shape = feature.GetShape();
+                if (kind == "DEPARE" && shape is AreaBaseShape area && area.Contains(here))
                 {
-                    var kind = feature.ColumnValues.TryGetValue("OBJCLS", out var acronym) ? acronym : "";
-                    var shape = feature.GetShape();
-                    if (kind == "DEPARE" && shape is AreaBaseShape area && area.Contains(here))
-                    {
-                        if (feature.ColumnValues.TryGetValue("DRVAL1", out var drval1) && double.TryParse(drval1, NumberStyles.Float, CultureInfo.InvariantCulture, out var low) && (reading.Shallowest == null || low < reading.Shallowest)) reading.Shallowest = low;
-                        if (feature.ColumnValues.TryGetValue("DRVAL2", out var drval2) && double.TryParse(drval2, NumberStyles.Float, CultureInfo.InvariantCulture, out var high) && (reading.Deepest == null || high > reading.Deepest)) reading.Deepest = high;
-                    }
-                    else if (kind == "RESARE" && shape is AreaBaseShape zone && zone.Contains(here))
-                    {
-                        var details = Details(feature);
-                        reading.Restricted.Add(details.Length == 0 ? FeatureName(feature) : FeatureName(feature) + " - " + details);
-                    }
-                    else if (Aids.Contains(kind))
-                    {
-                        aids.Add((FeatureName(feature), here.GetDistanceTo(shape, GeographyUnit.Meter, DistanceUnit.Meter)));
-                    }
-                    else if (Hazards.Contains(kind))
-                    {
-                        var distance = here.GetDistanceTo(shape, GeographyUnit.Meter, DistanceUnit.Meter);
-                        if (distance > 500) continue;
-                        nearestHazard = Math.Min(nearestHazard, distance);
-                        hazards.Add((FeatureName(feature), distance));
-                    }
+                    if (feature.ColumnValues.TryGetValue("DRVAL1", out var drval1) && double.TryParse(drval1, NumberStyles.Float, CultureInfo.InvariantCulture, out var low) && (reading.Shallowest == null || low < reading.Shallowest)) reading.Shallowest = low;
+                    if (feature.ColumnValues.TryGetValue("DRVAL2", out var drval2) && double.TryParse(drval2, NumberStyles.Float, CultureInfo.InvariantCulture, out var high) && (reading.Deepest == null || high > reading.Deepest)) reading.Deepest = high;
                 }
-
-                reading.UnderKeel = reading.Shallowest == null ? (double?)null : Math.Round(reading.Shallowest.Value - draft, 1);
-                reading.Status = reading.Shallowest == null ? "unknown"
-                    : reading.UnderKeel < 0 ? "danger"
-                    : reading.UnderKeel < ClearanceInMeters || nearestHazard < 300 ? "caution" : "ok";
-                reading.Aids = aids.OrderBy(aid => aid.distance).Take(3).Select(aid => $"{aid.name} - {aid.distance:0} m").ToList();
-                reading.Hazards = hazards.OrderBy(hazard => hazard.distance).Take(3).Select(hazard => $"{hazard.name} - {hazard.distance:0} m").ToList();
+                else if (kind == "RESARE" && shape is AreaBaseShape zone && zone.Contains(here))
+                {
+                    var details = Details(feature);
+                    reading.Restricted.Add(details.Length == 0 ? FeatureName(feature) : FeatureName(feature) + " - " + details);
+                }
+                else if (Aids.Contains(kind))
+                {
+                    aids.Add((FeatureName(feature), here.GetDistanceTo(shape, GeographyUnit.Meter, DistanceUnit.Meter)));
+                }
+                else if (Hazards.Contains(kind))
+                {
+                    var distance = here.GetDistanceTo(shape, GeographyUnit.Meter, DistanceUnit.Meter);
+                    if (distance > 500) continue;
+                    nearestHazard = Math.Min(nearestHazard, distance);
+                    hazards.Add((FeatureName(feature), distance));
+                }
             }
+
+            reading.UnderKeel = reading.Shallowest == null ? (double?)null : Math.Round(reading.Shallowest.Value - draft, 1);
+            reading.Status = reading.Shallowest == null ? "unknown"
+                : reading.UnderKeel < 0 ? "danger"
+                : reading.UnderKeel < ClearanceInMeters || nearestHazard < 300 ? "caution" : "ok";
+            reading.Aids = aids.OrderBy(aid => aid.distance).Take(3).Select(aid => $"{aid.name} - {aid.distance:0} m").ToList();
+            reading.Hazards = hazards.OrderBy(hazard => hazard.distance).Take(3).Select(hazard => $"{hazard.name} - {hazard.distance:0} m").ToList();
             return reading;
         }
 

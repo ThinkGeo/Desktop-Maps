@@ -30,15 +30,15 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"/>
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">
             <DockPanel LastChildFill="False">
                 <StackPanel DockPanel.Dock="Top">
-                    <CheckBox Content="fill bands" Margin="0,2"
-                              Checked="FillToggle_Changed" Unchecked="FillToggle_Changed"/>
-                    <CheckBox Content="labels" IsChecked="True" Margin="0,2"
-                              Checked="LabelToggle_Changed" Unchecked="LabelToggle_Changed"/>
+                    <CheckBox x:Name="FillToggle" Content="fill bands" Margin="0,2"
+                              Checked="Toggle_Changed" Unchecked="Toggle_Changed"/>
+                    <CheckBox x:Name="LabelToggle" Content="labels" IsChecked="True" Margin="0,2"
+                              Checked="Toggle_Changed" Unchecked="Toggle_Changed"/>
                     <CheckBox x:Name="PointToggle" Content="data points" IsChecked="True" Margin="0,2"
                               Checked="PointToggle_Changed" Unchecked="PointToggle_Changed"/>
                 </StackPanel>
@@ -58,20 +58,20 @@
                     <TextBlock Grid.Row="0" Text="levels" VerticalAlignment="Center" Margin="0,4,8,4"/>
                     <Slider Grid.Row="0" Grid.Column="1" x:Name="LevelSlider" Minimum="2" Maximum="60" Value="25"
                             VerticalAlignment="Center" IsSnapToTickEnabled="True" TickFrequency="1"
-                            ValueChanged="LevelSlider_ValueChanged"/>
+                            ValueChanged="Slider_ValueChanged"/>
 
                     <TextBlock Grid.Row="1" Text="line width" VerticalAlignment="Center" Margin="0,4,8,4"/>
                     <Slider Grid.Row="1" Grid.Column="1" x:Name="WidthSlider" Minimum="1" Maximum="8" Value="3"
-                            VerticalAlignment="Center" ValueChanged="WidthSlider_ValueChanged"/>
+                            VerticalAlignment="Center" ValueChanged="Slider_ValueChanged"/>
 
                     <TextBlock Grid.Row="2" Text="interpolation power" VerticalAlignment="Center" Margin="0,4,8,4"/>
                     <Slider Grid.Row="2" Grid.Column="1" x:Name="PowerSlider" Minimum="1" Maximum="4" Value="2"
-                            VerticalAlignment="Center" ValueChanged="PowerSlider_ValueChanged"/>
+                            VerticalAlignment="Center" ValueChanged="Slider_ValueChanged"/>
 
                     <TextBlock Grid.Row="3" Text="search radius" VerticalAlignment="Center" Margin="0,4,8,4"/>
                     <!-- In widths of the data area; 0 uses every point. -->
                     <Slider Grid.Row="3" Grid.Column="1" x:Name="RadiusSlider" Minimum="0" Maximum="1.5" Value="0"
-                            VerticalAlignment="Center" ValueChanged="RadiusSlider_ValueChanged"/>
+                            VerticalAlignment="Center" ValueChanged="Slider_ValueChanged"/>
                 </Grid>
 
                 <TextBlock x:Name="Status" DockPanel.Dock="Bottom" TextWrapping="Wrap"

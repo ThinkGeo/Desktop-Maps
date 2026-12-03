@@ -7,7 +7,6 @@ using System.Windows.Threading;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
 using ThinkGeo.Gpu;
-using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -25,7 +24,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private DynamicSource _tracks;
         private Flight[] _flights;
         private DateTime _lastTick;
-        private bool _built;
 
         private Flight _trailedFlight;
         private readonly List<Vertex> _trail = new List<Vertex>();
@@ -48,27 +46,20 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Map.MapUnit = GeographyUnit.Meter;
 
             _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
-            _timer.Tick += (_, __) => Advance();
+            _timer.Tick += (_, _) => Advance();
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_built || e.NewSize.Width <= 0 || e.NewSize.Height <= 0)
-            {
-                return;
-            }
-
-            _built = true;
-
             // Coordinates arrive in WGS84 and the source converts.
             _tracks = new DynamicSource(new Projection(4326));
 
-            var style = new MapStyle();
-            style.AddStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) });
-            style.AddDynamic(_tracks);
+            var style = new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) })
+                .AddDynamic(_tracks);
             Map.Basemap = new GpuBasemap(style);
 
-            Map.CurrentExtent = new RectangleShape(-14026255, 6446275, -7235766, 2632018);
+            Map.CenterPoint = new PointShape(-10_631_000, 4_539_000);
+            Map.CurrentScale = 25_000_000;
             await Map.RefreshAsync();
 
             Status.Text = "Fetching the sky…";
@@ -89,26 +80,18 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 return;
             }
 
+            // The sample may have been closed while OpenSky was answering.
+            if (!IsLoaded) return;
+
             Status.Text = FormattableString.Invariant($"{_flights.Length} aircraft airborne right now");
             _lastTick = DateTime.UtcNow;
             _timer.Start();
         }
 
-        private void SpeedSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
-        {
-            if (SpeedLabel != null)
-            {
-                SpeedLabel.Text = FormattableString.Invariant($"time x{e.NewValue:0}");
-            }
-        }
-
-        private void Map_MapMouseMove(object sender, MapMouseMoveMapViewEventArgs e) =>
-            ShowHover(e.WorldLocation.X, e.WorldLocation.Y, e.ScreenX, e.ScreenY);
-
         private static Flight[] ParseOpenSky(string json)
         {
             using var document = JsonDocument.Parse(json);
-            var flights = new List<Flight>(16384);
+            var flights = new List<Flight>();
             var states = document.RootElement.GetProperty("states");
             if (states.ValueKind != JsonValueKind.Array)
             {
@@ -189,21 +172,19 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         }
 
         /// <summary>The nearest plane within a finger's width of the cursor, on a card beside it.</summary>
-        private void ShowHover(double worldX, double worldY, float screenX, float screenY)
+        private void Map_MapMouseMove(object sender, MapMouseMoveMapViewEventArgs e)
         {
-            if (_flights == null || Map.ActualWidth <= 0)
+            if (_flights == null)
             {
                 HoverCard.Visibility = Visibility.Collapsed;
                 return;
             }
 
-            // The cursor in degrees, and a 14-pixel pick radius converted the same way.
-            var toDegrees = ProjectionConverter.DecimalDegreesToSphericalMercator;
-            var cursor = toDegrees.ConvertToInternalProjection(worldX, worldY);
+            // The cursor in degrees, and a 14-pixel pick radius in degrees at the equator.
+            var cursor = ProjectionConverter.DecimalDegreesToSphericalMercator.ConvertToInternalProjection(e.WorldLocation.X, e.WorldLocation.Y);
             var lon = cursor.X;
             var lat = cursor.Y;
-            var degreesPerPixel = toDegrees.ConvertToInternalProjection(Map.CurrentExtent.Width, 0).X / Map.ActualWidth;
-            var pick = degreesPerPixel * 14;
+            var pick = Map.CurrentResolution * 14 / 111320.0;
             var cosLat = Math.Max(0.2, Math.Cos(lat * Math.PI / 180));
 
             Flight nearest = null;
@@ -236,7 +217,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var callsign = string.IsNullOrEmpty(nearest.Callsign) ? "(no callsign)" : nearest.Callsign;
             HoverText.Text = FormattableString.Invariant(
                 $"{callsign}\naltitude {nearest.AltitudeMeters:0} m\nspeed {nearest.VelocityMetersPerSecond * 3.6:0} km/h\nheading {nearest.TrackDegrees:0}°");
-            HoverCard.Margin = new Thickness(screenX + 16, screenY + 12, 0, 0);
+            HoverCard.Margin = new Thickness(e.ScreenX + 16, e.ScreenY + 12, 0, 0);
             HoverCard.Visibility = Visibility.Visible;
         }
 
@@ -251,7 +232,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         {
             _timer.Stop();
             Map.Dispose();
-            GC.SuppressFinalize(this);
         }
     }
 }

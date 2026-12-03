@@ -7,19 +7,18 @@ using System.Windows;
 using System.Windows.Navigation;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// Labels drawn with no network: from glyph files the style points at, from font files in a folder, or from the installed fonts.
-    /// Windows installs fonts for nearly every script, so there the three can look alike.
+    /// Labels drawn with no network: from glyph files the style points at, from font files in a folder, or from the installed fonts
+    /// (Windows installs fonts for nearly every script, so there the three can look alike).
     /// </summary>
     public partial class LocalFonts
     {
         private static readonly string FontsFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ThinkGeo", "HowDoI", "Fonts");
 
-        private bool _initialized;
 
         public LocalFonts()
         {
@@ -27,14 +26,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             FontsFolderText.Text = FontsFolder;
 
             // The folder is the whole process's: the other samples draw without it.
-            Unloaded += (sender, e) => GpuBasemap.LocalFontsDirectory = null;
+            Unloaded += (_, _) => GpuBasemap.LocalFontsDirectory = null;
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
             Map.CenterPoint = new PointShape(4000000, 5800000);
             Map.CurrentScale = 240000000;
@@ -50,7 +46,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private async void Source_Checked(object sender, RoutedEventArgs e)
         {
-            if (_initialized) await ShowAsync();
+            if (IsLoaded) await ShowAsync();
         }
 
         // A new basemap each time, on new sources: a basemap that is replaced takes its sources with it.

@@ -6,8 +6,8 @@ using System.Windows;
 using System.Windows.Controls;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.UI.Wpf;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -16,7 +16,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// </summary>
     public partial class Elevation
     {
-        private bool _initialized;
         private ElevationCloudClient _elevationCloudClient;
         private readonly DynamicSource _queryShape = new DynamicSource();
         private readonly DynamicSource _elevationPoints = new DynamicSource();
@@ -30,11 +29,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             InitializeComponent();
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-            _initialized = true;
-
             try
             {
                 Map.MapUnit = GeographyUnit.Meter;

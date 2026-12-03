@@ -8,7 +8,6 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
@@ -20,7 +19,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     {
         private readonly DispatcherTimer _applyTimer;
         private string _lesson = "LessonCurved";
-        private bool _initialized;
         // Every restyle passes this same source: a document on its own has no data to draw.
         private FeatureSourceVectorTileSource _tiles;
 
@@ -32,19 +30,15 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _applyTimer.Tick += async (_, _) => { _applyTimer.Stop(); await ApplyEditorStyleAsync(); };
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
 
             _tiles = new FeatureSourceVectorTileSource();
             _tiles.FeatureSources.Add("lessons", BuildLessons());
-            Map.Basemap = new GpuBasemap(Compose(Editor.Text, _tiles));
+            Map.Basemap = new GpuBasemap(ComposeStyle(Editor.Text, _tiles));
 
             FrameLesson();
-            _ = Map.RefreshAsync();
         }
 
         private void Lesson_Checked(object sender, RoutedEventArgs e)
@@ -53,16 +47,16 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 _lesson = key;
                 Editor.Text = (string)FindResource(key);
-                if (_initialized)
+                if (IsLoaded)
                 {
                     FrameLesson();
                 }
             }
         }
 
-        private void Editor_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        private void Editor_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
             _applyTimer.Stop();
             _applyTimer.Start();
         }
@@ -74,7 +68,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             try
             {
-                await Map.Basemap.SetStyleAsync(Compose(Editor.Text, _tiles));
+                await Map.Basemap.SetStyleAsync(ComposeStyle(Editor.Text, _tiles));
                 Status.Foreground = Brushes.LightGreen;
                 Status.Text = FormattableString.Invariant($"applied at {DateTime.Now:HH:mm:ss}");
             }
@@ -90,7 +84,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         /// The document plus the one image it references: the dot the text-optional
         /// lesson keeps when a name yields. A point style drawn once becomes the icon.
         /// </summary>
-        private static MapStyle Compose(string json, FeatureSourceVectorTileSource tiles)
+        private static MapStyle ComposeStyle(string json, FeatureSourceVectorTileSource tiles)
         {
             var style = new MapStyle(json, tiles);
             style.Images.Add("dot", PointStyle.CreateSimpleCircleStyle(GeoColor.FromHtml("#5E35B1"), 10, GeoColors.White, 2));
@@ -116,13 +110,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _ = Map.RefreshAsync();
         }
 
-        /// <summary>
-        /// The lessons' data, crafted rather than loaded: winding lines for the text
-        /// to bend along, a grid of points whose positions match the anchors they
-        /// name, a crowd for priority to thin, long names to wrap, close-set places
-        /// for text-optional, a north-running line with a Chinese name, and towns
-        /// with a population column.
-        /// </summary>
+        /// <summary>The lessons' data, built in code: one patch of features per lesson.</summary>
+
         private static InMemoryFeatureSource BuildLessons()
         {
             var features = new List<Feature>();

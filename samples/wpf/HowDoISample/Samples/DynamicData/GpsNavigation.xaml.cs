@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -17,15 +18,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// <summary>
     /// A vehicle driving recorded GPS points to the Empire State Building, its marker and trail moved through DynamicSource.
     /// </summary>
-    public partial class VehicleNavigation
+    public partial class GpsNavigation
     {
         private const double DefaultScale = 5000;
 
         private Collection<Vertex> _gpsPoints;
-        private readonly List<Vertex> _visitedVertices = new List<Vertex>();
         private int _currentGpsPointIndex;
         private bool _showOverview;
-        private bool _initialized;
         private bool _isDark = true;
         private ThinkGeoVectorTileSource _tileSource;
         private DynamicSource _paths;
@@ -33,17 +32,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private CancellationTokenSource _drive;
         private CancellationTokenSource _segment;
 
-        public VehicleNavigation()
+        public GpsNavigation()
         {
             InitializeComponent();
             Unloaded += (_, _) => _drive?.Cancel();
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.IsTiltEnabled = true;
 
             _paths = new DynamicSource();
@@ -55,23 +51,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Map.DefaultAnimationSettings = new MapAnimationSettings
             {
                 Type = MapAnimationType.DrawWithAnimation,
-                Duration = 1500,
-                Easing = null
+                Duration = 1500
             };
 
             _gpsPoints = CollectGpsData();
             _paths.SetLine("route", new Feature(new LineShape(_gpsPoints)), GeoColor.FromHtml("#FFD400"), 6f);
-
-            var end = _gpsPoints[_gpsPoints.Count - 1];
-            var ring = new List<Vertex>();
-            for (var i = 0; i < 36; i++)
-            {
-                var angle = i * 2 * Math.PI / 36;
-                ring.Add(new Vertex(end.X + (55 * Math.Cos(angle)), end.Y + (55 * Math.Sin(angle))));
-            }
-
-            ring.Add(ring[0]);
-            _paths.SetArea("destination", new Feature(new PolygonShape(new RingShape(ring))), GeoColor.FromArgb(70, 0, 150, 60));
+            _paths.SetArea("destination", new Feature(new EllipseShape(new PointShape(_gpsPoints[_gpsPoints.Count - 1]), 55)), GeoColor.FromArgb(70, 0, 150, 60));
             _vehicle.SetPoint("vehicle", new Feature(_gpsPoints[0].X, _gpsPoints[0].Y), 0f, GeoColors.White, 26f, "vehicle", lieOnMap: true);
 
             Map.CurrentExtentChangedInAnimation += Map_CurrentExtentChangedInAnimation;
@@ -140,6 +125,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void Map_CurrentExtentChangedInAnimation(object sender, CurrentExtentChangedInAnimationMapViewEventArgs e)
         {
+            // Only the follow camera keeps the scale; a zoom to or from the overview must not move the vehicle.
             if (!MapUtil.IsSameDouble(e.FromResolution, e.ToResolution))
                 return;
 
@@ -157,16 +143,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var x = (toPoint.X - fromPoint.X) * progress + fromPoint.X;
             var y = (toPoint.Y - fromPoint.Y) * progress + fromPoint.Y;
 
-            if (_visitedVertices.Count > 0 && !MapUtil.IsSamePoint(_visitedVertices[_visitedVertices.Count - 1], fromPoint))
-            {
-                _visitedVertices.RemoveAt(_visitedVertices.Count - 1);
-            }
-
-            _visitedVertices.Add(new Vertex(x, y));
-            if (_visitedVertices.Count >= 2)
-            {
-                _paths.SetLine("visited", new Feature(new LineShape(_visitedVertices)), GeoColors.Green, 6f);
-            }
+            var visited = _gpsPoints.Take(_currentGpsPointIndex).Append(new Vertex(x, y));
+            _paths.SetLine("visited", new Feature(new LineShape(visited)), GeoColors.Green, 6f);
 
             // The marker takes the true bearing of the segment and counters the view rotation itself.
             var heading = Math.Atan2(toPoint.X - fromPoint.X, toPoint.Y - fromPoint.Y) * 180 / Math.PI;
@@ -175,9 +153,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private async void OverviewButton_OnClick(object sender, RoutedEventArgs e)
         {
-            if (!_initialized)
-                return;
-
             _showOverview = !_showOverview;
             OverviewButton.Content = _showOverview ? "Tracking Mode" : "Overview Mode";
             _segment?.Cancel();
@@ -187,8 +162,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 if (_showOverview)
                 {
                     var boundingBox = new LineShape(_gpsPoints).GetBoundingBox();
-
-                    // 1.5 times the scale that fits the route, so the whole drive has room around it.
                     var scale = MapUtil.GetScale(Map.MapUnit, boundingBox, Map.MapWidth, Map.MapHeight) * 1.5;
                     await Map.ZoomToAsync(boundingBox.GetCenterPoint(), scale, 0);
                 }
@@ -218,9 +191,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private async void ThemeButton_OnClick(object sender, RoutedEventArgs e)
         {
-            if (!_initialized)
-                return;
-
             ThemeButton.IsEnabled = false;
             try
             {
@@ -259,30 +229,16 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             return gpsPoints;
         }
 
+        /// <summary>
+        /// The map rotation that puts the road ahead of a GPS point at the top of the screen;
+        /// the last point keeps the direction of the segment that reached it.
+        /// </summary>
         private static double GetRotationAngle(int currentIndex, IReadOnlyList<Vertex> gpsPoints)
         {
-            Vertex currentLocation;
-            Vertex nextLocation;
-
-            if (currentIndex < gpsPoints.Count - 1)
-            {
-                currentLocation = gpsPoints[currentIndex];
-                nextLocation = gpsPoints[currentIndex + 1];
-            }
-            else
-            {
-                currentLocation = gpsPoints[currentIndex - 1];
-                nextLocation = gpsPoints[currentIndex];
-            }
-
-            if (nextLocation.X - currentLocation.X != 0)
-            {
-                var dx = nextLocation.X - currentLocation.X;
-                var dy = nextLocation.Y - currentLocation.Y;
-                return -Math.Atan2(dx, dy) / Math.PI * 180;
-            }
-
-            return nextLocation.Y - currentLocation.Y >= 0 ? 0 : 180;
+            var i = Math.Min(currentIndex, gpsPoints.Count - 2);
+            var dx = gpsPoints[i + 1].X - gpsPoints[i].X;
+            var dy = gpsPoints[i + 1].Y - gpsPoints[i].Y;
+            return -Math.Atan2(dx, dy) * 180 / Math.PI;
         }
     }
 }

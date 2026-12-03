@@ -9,6 +9,7 @@ using System.Windows.Threading;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -38,18 +39,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private double _shift;
         private PointShape _grab;
         private bool _drawQueued;
-        private bool _initialized;
 
         public MeasureInTheRightProjection()
         {
             InitializeComponent();
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
 
             var tileSource = new FeatureSourceVectorTileSource();
@@ -130,7 +127,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 }
             }
 
-            _copy = new Feature(_placed).GetShape();
+            _copy = _placed.CloneDeep();
             _copy.TranslateByOffset(_shift * MetersPerDegree, 0);
             _greenland.SetArea("copy", new Feature(_copy), GeoColor.FromArgb(115, 200, 60, 30), GeoColor.FromHtml("#C0392B"), 2f);
         }
@@ -187,7 +184,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         // The buttons travel the way a hand would, so the shrinking is still something watched.
         private void TravelTo(double target)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
 
             var from = _latitude;
             var clock = Stopwatch.StartNew();

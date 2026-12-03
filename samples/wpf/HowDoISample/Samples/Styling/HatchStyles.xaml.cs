@@ -9,7 +9,6 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
@@ -22,7 +21,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     {
         private readonly DispatcherTimer _applyTimer;
         private GeoHatchStyle _hatch = GeoHatchStyle.Cross;
-        private bool _initialized;
         // Every restyle passes this same source: a document on its own has no data to draw.
         private FeatureSourceVectorTileSource _parks;
 
@@ -39,11 +37,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             HatchPicker.SelectedItem = _hatch;
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
             Map.CenterPoint = new PointShape(-10777610, 3909120);
             Map.CurrentScale = 2260;
@@ -85,7 +80,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void Editor_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
             _applyTimer.Stop();
             _applyTimer.Start();
         }
@@ -95,7 +90,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         {
             if (hatch == _hatch) return;
             _hatch = hatch;
-            if (!_initialized) return;
+            if (!IsLoaded) return;
             _applyTimer.Stop();
             _ = ApplyEditorStyleAsync();
         }

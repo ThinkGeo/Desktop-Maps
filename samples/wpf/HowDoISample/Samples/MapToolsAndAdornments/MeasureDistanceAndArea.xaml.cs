@@ -3,56 +3,44 @@ using System.Linq;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.UI.Wpf;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// Measuring on the map with the track overlays that ship for it.
-    ///
-    /// Distance is MeasureInteractiveOverlay, a ruler: press, drag and release, and it
-    /// labels the length and the bearing. Area is a TrackInteractiveOverlay drawing a
-    /// polygon - click the corners, double-click the last one - and the finished shape
-    /// is labeled with its area. Either one is installed as the map's track overlay,
-    /// so the two never claim the same drags.
+    /// Measure a distance with a MeasureInteractiveOverlay and an area with a polygon TrackInteractiveOverlay, each installed as the map's track overlay.
     /// </summary>
     public partial class MeasureDistanceAndArea
     {
-        private bool _initialized;
 
         public MeasureDistanceAndArea()
         {
             InitializeComponent();
-
-            Map.MapUnit = GeographyUnit.Meter;
-            Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0)
-            {
-                return;
-            }
+            Map.MapUnit = GeographyUnit.Meter;
+            Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
+            Map.TrackOverlay = NewDistanceOverlay();
 
-            _initialized = true;
-            // The map is in 3857; with its projection the ruler measures on the ground, not on the flat map.
-            Map.TrackOverlay = new MeasureInteractiveOverlay(DistanceUnit.Kilometer) { Projection = new Projection(3857) };
-            Map.CurrentExtent = new RectangleShape(-10_790_000, 3_925_000, -10_770_000, 3_905_000); // Frisco, TX
+            // Frisco, TX
+            Map.CenterPoint = new PointShape(-10780000, 3915000);
+            Map.CurrentScale = 75000;
             await Map.RefreshAsync();
         }
 
         private async void Distance_Checked(object sender, RoutedEventArgs e)
         {
-            if (!_initialized) return;
-            Map.TrackOverlay = new MeasureInteractiveOverlay(DistanceUnit.Kilometer) { Projection = new Projection(3857) };
+            if (!IsLoaded) return;
+            Map.TrackOverlay = NewDistanceOverlay();
             await Map.RefreshAsync();
         }
 
         private async void Area_Checked(object sender, RoutedEventArgs e)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
             Map.TrackOverlay = NewAreaOverlay();
             await Map.RefreshAsync();
         }
@@ -60,11 +48,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         // A fresh overlay of the same kind is an empty one.
         private async void Clear_Click(object sender, RoutedEventArgs e)
         {
-            Map.TrackOverlay = Map.TrackOverlay is MeasureInteractiveOverlay
-                ? new MeasureInteractiveOverlay(DistanceUnit.Kilometer) { Projection = new Projection(3857) }
-                : NewAreaOverlay();
+            Map.TrackOverlay = Map.TrackOverlay is MeasureInteractiveOverlay ? NewDistanceOverlay() : NewAreaOverlay();
             await Map.RefreshAsync();
         }
+
+        // The map is in 3857; with its projection the ruler measures on the ground, not on the flat map.
+        private static MeasureInteractiveOverlay NewDistanceOverlay() =>
+            new MeasureInteractiveOverlay(DistanceUnit.Kilometer) { Projection = new Projection(3857) };
 
         private static TrackInteractiveOverlay NewAreaOverlay()
         {

@@ -4,6 +4,7 @@ using System.Windows.Media;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -13,7 +14,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     public partial class OverviewMap
     {
         private readonly DynamicSource _frame = new DynamicSource();
-        private bool _initialized;
         private (double X, double Y, double Scale, double Rotation, double Tilt) _shown;
 
         public OverviewMap()
@@ -27,7 +27,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         // drawn only when an event says the extent has changed waits for the mouse button.
         private void OnRendering(object sender, EventArgs e)
         {
-            if (!_initialized || MainMap.CenterPoint == null) return;
+            if (!IsLoaded) return;
 
             var now = (MainMap.CenterPoint.X, MainMap.CenterPoint.Y, MainMap.CurrentScale, MainMap.RotationAngle, MainMap.TiltAngle);
             if (now == _shown) return;
@@ -36,51 +36,41 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             UpdateFrame();
         }
 
+        private void MainMap_Loaded(object sender, RoutedEventArgs e)
+        {
+            MainMap.MapUnit = GeographyUnit.Meter;
+            // Tilt with the right mouse button; the frame shows the ground the tilted view covers.
+            MainMap.IsTiltEnabled = true;
+            MainMap.MapTools.PanZoomBar.Visibility = Visibility.Collapsed;
+            MainMap.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
+            MainMap.CenterPoint = new PointShape(-9338030, 3300450);
+            MainMap.CurrentScale = 4622340;
+
+            PreviewMap.MapUnit = GeographyUnit.Meter;
+            PreviewMap.MapTools.PanZoomBar.Visibility = Visibility.Collapsed;
+            PreviewMap.MapTools.Logo.IsEnabled = false;
+            PreviewMap.ExtentOverlay.RotationMouseButton = MapMouseButton.None;
+            PreviewMap.ExtentOverlay.PanMode = MapPanMode.Disabled;
+            PreviewMap.ExtentOverlay.DoubleLeftClickMode = MapDoubleClickMode.Disabled;
+            PreviewMap.ExtentOverlay.MouseWheelMode = MapMouseWheelMode.Disabled;
+
+            var previewStyle = new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) });
+            previewStyle.AddDynamic(_frame);
+            PreviewMap.Basemap = new GpuBasemap(previewStyle);
+            PreviewMap.CenterPoint = new PointShape(-10502930, 4330070);
+            PreviewMap.CurrentScale = MainMap.CurrentScale * 50;
+
+            _ = MainMap.RefreshAsync();
+            _ = PreviewMap.RefreshAsync();
+        }
+
         private void MainMap_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            if (!_initialized)
-            {
-                if (e.NewSize.Width <= 0 || e.NewSize.Height <= 0 ||
-                    PreviewMap.ActualWidth <= 0 || PreviewMap.ActualHeight <= 0)
-                {
-                    return;
-                }
-
-                _initialized = true;
-
-                MainMap.MapUnit = GeographyUnit.Meter;
-                // Tilt with the right mouse button; the frame shows the ground the tilted view covers.
-                MainMap.IsTiltEnabled = true;
-                MainMap.MapTools.PanZoomBar.Visibility = Visibility.Collapsed;
-                MainMap.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
-                MainMap.CenterPoint = new PointShape(-9338030, 3300450);
-                MainMap.CurrentScale = 4622340;
-
-                PreviewMap.MapUnit = GeographyUnit.Meter;
-                PreviewMap.MapTools.PanZoomBar.Visibility = Visibility.Collapsed;
-                PreviewMap.MapTools.Logo.IsEnabled = false;
-                PreviewMap.ExtentOverlay.RotationMouseButton = MapMouseButton.None;
-                PreviewMap.ExtentOverlay.PanMode = MapPanMode.Disabled;
-                PreviewMap.ExtentOverlay.DoubleLeftClickMode = MapDoubleClickMode.Disabled;
-                PreviewMap.ExtentOverlay.MouseWheelMode = MapMouseWheelMode.Disabled;
-
-                var previewStyle = new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) });
-                previewStyle.AddDynamic(_frame);
-                PreviewMap.Basemap = new GpuBasemap(previewStyle);
-                PreviewMap.CenterPoint = new PointShape(-10502930, 4330070);
-                PreviewMap.CurrentScale = MainMap.CurrentScale * 50;
-
-                _ = MainMap.RefreshAsync();
-                _ = PreviewMap.RefreshAsync();
-            }
-
-            UpdateFrame();
+            if (IsLoaded) UpdateFrame();
         }
 
         private void PreviewMap_MapMouseDown(object sender, MapMouseDownMapViewEventArgs e)
         {
-            if (!_initialized) return;
-
             _ = MainMap.ZoomToAsync(e.WorldLocation, MainMap.CurrentScale, MainMap.RotationAngle,
                 new MapAnimationSettings { Duration = 10 });
         }
@@ -97,9 +87,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var centerPoint = MainMap.CenterPoint;
             var width = MainMap.ActualWidth;
             var height = MainMap.ActualHeight;
-            if (centerPoint == null || width <= 0 || height <= 0) return;
+            if (width <= 0 || height <= 0) return;
 
-            var resolution = MapUtil.GetResolutionFromScale(MainMap.CurrentScale, MainMap.MapUnit);
+            var resolution = MainMap.CurrentResolution;
             var halfWidth = width / 2 * resolution;
             var halfHeight = height / 2 * resolution;
             var ring = new RingShape();

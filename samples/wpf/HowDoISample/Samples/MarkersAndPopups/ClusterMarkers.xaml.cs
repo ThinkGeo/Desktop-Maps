@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Threading;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -23,7 +23,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private readonly DispatcherTimer _recluster = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
 
         private List<PointShape> _sightings;
-        private bool _initialized;
 
         public ClusterMarkers()
         {
@@ -38,11 +37,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             };
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
             Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
 
@@ -59,8 +55,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void Recluster()
         {
-            var worldPerPixel = Map.CurrentExtent.Width / Math.Max(1, Map.MapWidth);
-            var cell = CellPixels * worldPerPixel;
+            var cell = CellPixels * Map.CurrentResolution;
 
             var buckets = new Dictionary<(int Column, int Row), List<PointShape>>();
             foreach (var sighting in _sightings)
@@ -114,17 +109,19 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var minY = members.Min(p => p.Y);
             var maxY = members.Max(p => p.Y);
 
+            Map.CenterPoint = new PointShape((minX + maxX) / 2, (minY + maxY) / 2);
+
             // A cluster of near-coincident points has no area to zoom to; step the
             // scale instead.
             if (maxX - minX < 1 && maxY - minY < 1)
             {
-                Map.CenterPoint = new PointShape((minX + maxX) / 2, (minY + maxY) / 2);
                 Map.CurrentScale /= 4;
             }
             else
             {
                 var pad = Math.Max(maxX - minX, maxY - minY) * 0.3;
-                Map.CurrentExtent = new RectangleShape(minX - pad, maxY + pad, maxX + pad, minY - pad);
+                var bounds = new RectangleShape(minX - pad, maxY + pad, maxX + pad, minY - pad);
+                Map.CurrentScale = MapUtil.GetScale(Map.MapUnit, bounds, Map.MapWidth, Map.MapHeight);
             }
 
             _ = Map.RefreshAsync();

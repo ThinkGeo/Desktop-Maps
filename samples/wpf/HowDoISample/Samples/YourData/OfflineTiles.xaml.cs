@@ -6,20 +6,16 @@ using System.Threading.Tasks;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// Tiles served off disk with no network: an MBTiles or PMTiles archive, vector or
-    /// raster, or a plain folder of z/x/y images. Opening the archive is one line; a
-    /// vector archive brings a style document that says how to draw it - or shows as
-    /// bare geometry without one - and a raster archive is the picture itself.
+    /// Draw tiles served off disk with no network: an MBTiles or PMTiles archive, vector or raster, or a folder of z/x/y images.
     /// </summary>
     public partial class OfflineTiles
     {
-        private bool _ready;
+        private IDisposable _tiles;
 
         public OfflineTiles()
         {
@@ -27,23 +23,19 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Map.MapUnit = GeographyUnit.Meter;
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_ready || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _ready = true;
             await ShowChosenAsync();
         }
 
         private async void Archive_Checked(object sender, RoutedEventArgs e)
         {
-            if (_ready) await ShowChosenAsync();
+            if (IsLoaded) await ShowChosenAsync();
         }
 
         /// <summary>
-        /// A different archive is a different basemap - nothing carries over - so each
-        /// choice is a new one, opened at the archive's own extent. The basemap it replaces
-        /// is handed back, and disposed.
+        /// A different archive is a new basemap, opened on the archive's own bounds. The basemap
+        /// it replaces is disposed, and so is the archive it drew from, which the basemap does not own.
         /// </summary>
         private async Task ShowChosenAsync()
         {
@@ -52,11 +44,15 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 : Visibility.Collapsed;
             try
             {
-                var (tiles, style, extent) = await OpenChosenAsync();
+                var (tiles, style, bounds) = await OpenChosenAsync();
                 var previous = Map.Basemap;
+                var previousTiles = _tiles;
                 Map.Basemap = new GpuBasemap(style);
+                _tiles = tiles;
                 previous?.Dispose();
-                Map.CurrentExtent = extent;
+                previousTiles?.Dispose();
+                Map.CenterPoint = bounds.GetCenterPoint();
+                Map.CurrentScale = MapUtil.GetScale(Map.MapUnit, bounds, Map.MapWidth, Map.MapHeight);
                 Status.Text = tiles.GetType().Name;
             }
             catch (Exception exception)
@@ -68,7 +64,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         }
 
         /// <summary>The line that differs: which class reads which archive.</summary>
-        private async Task<(object Tiles, MapStyle Style, RectangleShape Extent)> OpenChosenAsync()
+        private async Task<(IDisposable Tiles, MapStyle Style, RectangleShape Bounds)> OpenChosenAsync()
         {
             if (SrcVectorMbTiles.IsChecked == true)
             {
@@ -109,10 +105,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 return (tiles, new MapStyle().AddRaster(tiles), MaxExtents.SphericalMercator);
             }
 
-            // The shape any tile writer produces: z/x/y image files. This folder came
-            // out of QGIS as JPEGs and stops at zoom 5; it ships zipped and is unpacked
-            // once into the user's own folder, since the application folder may be
-            // read-only.
+            // A QGIS export of JPEGs that stops at zoom 5. It ships zipped and is unpacked once
+            // into the user's own folder, since the application folder may be read-only.
             var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "ThinkGeo", "HowDoI", "OfflineTiles", "OSM_Tiles_z0-z5_Created_By_QGIS");
             if (!Directory.Exists(folder))
@@ -126,8 +120,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     }
 
     /// <summary>
-    /// A folder of z/x/y image files as a tile source. There is no SDK class for this
-    /// because there is nothing to it: the contract is one method.
+    /// A folder of z/x/y image files as a tile source: a RasterTileSource only has to return each tile's bytes.
     /// </summary>
     internal sealed class FolderRasterTileSource : RasterTileSource
     {

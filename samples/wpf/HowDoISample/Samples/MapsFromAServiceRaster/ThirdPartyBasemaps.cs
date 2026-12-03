@@ -1,12 +1,8 @@
-using System;
-
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// ThinkGeo also supports the other commercial basemap providers - Azure, Google,
-    /// HERE, Mapbox - each behind its own overlay/layer pair and each needing
-    /// your own API key. A documentation page rather than a running map: without a key
-    /// none of them draws, so the page names the classes and shows the one-line usage.
+    /// The commercial raster providers - Azure, Google, HERE, Mapbox - as a page of their
+    /// classes and one-line usage, since none of them draws without your own API key.
     /// </summary>
     public class ThirdPartyBasemaps : MarkdownDocumentViewer
     {

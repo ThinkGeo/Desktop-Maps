@@ -15,10 +15,6 @@
     <RootNamespace>ThinkGeo.UI.Wpf.HowDoI</RootNamespace>
     <!-- ThinkGeo.FileGeoDatabase wraps Esri.FileGDBAPI.dll, which is AMD64-only. -->
     <PlatformTarget>x64</PlatformTarget>
-    <!-- Several samples were ported from the classic gallery and still use calls the
-         platform-compatibility analyzer flags; rewriting them would defeat the point
-         of porting. -->
-    <NoWarn>$(NoWarn);CA1416</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

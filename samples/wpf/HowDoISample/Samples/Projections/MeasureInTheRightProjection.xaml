@@ -27,7 +27,7 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" SizeChanged="Map_SizeChanged"
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"
                             MapMouseDown="Map_MapMouseDown" MapMouseMove="Map_MapMouseMove" MapMouseUp="Map_MapMouseUp"/>
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">

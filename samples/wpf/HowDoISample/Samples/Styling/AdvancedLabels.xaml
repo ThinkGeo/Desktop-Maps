@@ -217,7 +217,7 @@
 }</sys:String>
 
         <!-- One label from several columns: concat joins the name, a line break and
-             the population, where the classic TextStyle wrote "{NAME}" templates. -->
+             the population. -->
         <sys:String x:Key="LessonColumns" xml:space="preserve">{
   "layers": [
 
@@ -260,7 +260,7 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"/>
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel.Wide}">
             <DockPanel>

@@ -1,38 +1,23 @@
 using System;
 using System.IO;
-using System.Threading.Tasks;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// Open a raster file - GeoTIFF, JPEG 2000, MrSID, or a format with no class
-    /// of its own such as a plain JPEG - and draw it. Each common format has a
-    /// classic raster source named after it, and GdalRasterSource reads the rest;
-    /// WarpProjection warps the file once at open through a virtual dataset, and
-    /// one ClassicRasterTileSource serves its windowed reads as tiles, so a
-    /// multi-gigabyte image with overviews draws at every zoom without ever being
-    /// loaded whole.
+    /// Draw a raster file - GeoTIFF, JPEG 2000, MrSID, or a plain JPEG with its world file - over the basemap.
     /// </summary>
     public partial class RasterFileFormats
     {
-        // Frisco, TX - the NAIP aerial's own ground.
-        private static readonly RectangleShape Frisco =
-            new RectangleShape(-10784079, 3920222, -10777116, 3911905);
-
-        // The basemap under the imagery. One source for the life of the sample: a
-        // restyle keeps the sources it recognizes, so the map below holds still
-        // while the image above it changes file.
+        // One basemap source for the life of the sample: a restyle keeps the sources it
+        // recognizes, so the basemap holds still while the image above it changes.
         private readonly ThinkGeoVectorTileSource _cloud =
             new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) };
 
-        private GpuBasemap _basemap;
         private RasterTileSource _current;
-        private bool _ready;
 
         public RasterFileFormats()
         {
@@ -40,41 +25,34 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Map.MapUnit = GeographyUnit.Meter;
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_ready || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _ready = true;
-            _basemap = new GpuBasemap(ComposeStyle());
-            Map.Basemap = _basemap;
-            Map.CurrentExtent = Frisco;
+            Map.Basemap = new GpuBasemap(ComposeStyle());
+            ShowChosenArea();
             await Map.RefreshAsync();
         }
 
         private async void Format_Checked(object sender, RoutedEventArgs e)
         {
-            if (!_ready) return;
+            if (!IsLoaded) return;
 
-            // Restyling in place, not a new basemap: assigning a basemap starts from
-            // an empty scene, and that blank moment is the flash a viewer sees when
-            // switching files.
+            // Restyle in place: a new basemap starts from an empty scene, which flashes.
             var retired = _current;
-            await _basemap.SetStyleAsync(ComposeStyle());
-            Map.CurrentExtent = StartExtent();
+            await Map.Basemap.SetStyleAsync(ComposeStyle());
+            ShowChosenArea();
             await Map.RefreshAsync();
             retired?.Dispose();
         }
 
-        /// <summary>
-        /// The chosen file as a tile source, read by the class named after its
-        /// format - or by GdalRasterSource itself - over the cloud basemap.
-        /// </summary>
+        /// <summary>The chosen file as a tile source, over the basemap.</summary>
         private MapStyle ComposeStyle()
         {
             try
             {
                 var source = OpenChosen();
                 Status.Text = source.GetType().Name;
+                // The file is warped to the map's projection once, at open, and served as tiles
+                // from windowed reads, so a multi-gigabyte image never has to be loaded whole.
                 source.WarpProjection = new Projection(3857);
                 _current = new ClassicRasterTileSource(source);
             }
@@ -102,8 +80,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private GdalRasterSource OpenChosen()
         {
-            // The sample world files say where the image sits but not which plane its
-            // numbers are in, so several of these need the projection stated.
+            // These world files say where the image sits but not in which projection,
+            // so the aerials need it stated.
             if (FmtGeoTiff.IsChecked == true)
                 return new GeoTiffGdalRasterSource(Path.Combine(AppContext.BaseDirectory, "Data", "GeoTiff", "m_3309650_sw_14_1_20160911_20161121.tif")) { SourceProjection = new Projection(3857) };
             if (FmtJpeg2000.IsChecked == true)
@@ -115,10 +93,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             return new MrSidRasterSource(Path.Combine(AppContext.BaseDirectory, "Data", "MrSid", "World.sid"));
         }
 
-        private RectangleShape StartExtent()
+        // The three aerials cover Frisco, TX; the MrSID image covers the world.
+        private void ShowChosenArea()
         {
-            if (FmtGeoTiff.IsChecked == true || FmtJpeg2000.IsChecked == true || FmtJpeg.IsChecked == true) return Frisco;
-            return MaxExtents.SphericalMercator;
+            var world = FmtMrSid.IsChecked == true;
+            Map.CenterPoint = world ? new PointShape(0, 0) : new PointShape(-10780600, 3916060);
+            Map.CurrentScale = world ? 150000000 : 25000;
         }
     }
 }

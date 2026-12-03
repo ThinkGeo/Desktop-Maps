@@ -3,7 +3,6 @@ using System.Collections.ObjectModel;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
@@ -53,15 +52,15 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             ClassicMap.CenterPoint = FriscoCenter;
             ClassicMap.CurrentScale = FriscoScale;
 
-            NewMap.CurrentExtentChanged += (_, e) => MirrorExtent(ClassicMap, e.NewExtent);
-            ClassicMap.CurrentExtentChanged += (_, e) => MirrorExtent(NewMap, e.NewExtent);
+            NewMap.CurrentExtentChanged += (_, _) => MirrorView(NewMap, ClassicMap);
+            ClassicMap.CurrentExtentChanged += (_, _) => MirrorView(ClassicMap, NewMap);
         }
 
         private async void NewMap_Loaded(object sender, RoutedEventArgs e) => await NewMap.RefreshAsync();
 
         private async void ClassicMap_Loaded(object sender, RoutedEventArgs e) => await ClassicMap.RefreshAsync();
 
-        private void MirrorExtent(MapView target, RectangleShape extent)
+        private void MirrorView(MapView source, MapView target)
         {
             if (_syncing)
             {
@@ -69,7 +68,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             }
 
             _syncing = true;
-            target.CurrentExtent = extent;
+            target.CenterPoint = source.CenterPoint;
+            target.CurrentScale = source.CurrentScale;
+            target.RotationAngle = source.RotationAngle;
             _ = target.RefreshAsync();
             _syncing = false;
         }

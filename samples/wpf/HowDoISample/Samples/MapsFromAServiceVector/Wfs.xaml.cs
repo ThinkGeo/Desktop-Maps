@@ -1,37 +1,24 @@
-using System.Threading.Tasks;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
-using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// A WFS V2 service merged into the basemap's style and drawn by the renderer -
-    /// the Dutch national cadastral parcels, from PDOK.
+    /// Draw a WFS 2.0 service over the basemap: the Dutch national cadastral parcels, from PDOK.
     /// </summary>
     public partial class Wfs
     {
-        private bool _initialized;
 
         public Wfs()
         {
             InitializeComponent();
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
 
-            _ = BuildMapAsync();
-        }
-
-        private async Task BuildMapAsync()
-        {
             // Below zoom 15 no tile asks the service: a tile there would be a
             // bounding-box query for tens of thousands of parcels.
             var parcels = new FeatureSourceVectorTileSource { MinDataZoom = 15 };
@@ -53,6 +40,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             style.AddStyle(ThinkGeoVectorStyles.Dark, basemapTiles);
             style.AddStyle((string)Resources["StyleJson"], parcels);
             Map.Basemap = new GpuBasemap(style);
+            SampleAttribution.SetText(Map, "Parcels © Kadaster · " + SampleAttribution.Default);
 
             Map.CenterPoint = new PointShape(544950, 6867650);
             Map.CurrentScale = 4000;

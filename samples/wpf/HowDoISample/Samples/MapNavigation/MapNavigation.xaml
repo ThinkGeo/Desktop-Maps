@@ -3,20 +3,48 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
              xmlns:thinkGeoUi="clr-namespace:ThinkGeo.UI.Wpf;assembly=ThinkGeo.UI.Wpf"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800" x:Name="ThisControl">
+    <UserControl.Resources>
+        <!-- The Frisco boundary the "Layer extent" button zooms to. -->
+        <sys:String x:Key="StyleJson" xml:space="preserve">{
+  "layers": [
 
-    <DockPanel LastChildFill="True">
-        <Border DockPanel.Dock="Right" Style="{DynamicResource Shell.SamplePanel}">
+    { "type": "fill",
+      "source-layer": "boundary",
+      "paint": {
+          "fill-color": "rgba(100,150,255,0.10)",
+          "fill-outline-color": "#C8C8C8" }
+    }
+  ]
+}</sys:String>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="120"/>
+            <ColumnDefinition Width="6"/>
+            <ColumnDefinition Width="340" MinWidth="200"/>
+        </Grid.ColumnDefinitions>
+
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"
+                            MapClick="Map_MapClick" MapDoubleClick="Map_MapDoubleClick"
+                            CurrentExtentChanged="Map_CurrentExtentChanged" CurrentScaleChanged="Map_CurrentScaleChanged"
+                            RotationAngleChanging="Map_RotationAngleChanging"/>
+
+        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="{DynamicResource Shell.Divider}" ResizeBehavior="PreviousAndNext"/>
+
+        <Border Grid.Column="2" Style="{DynamicResource Shell.SamplePanel}" Width="Auto">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top">
                     <TextBlock FontSize="11" TextWrapping="Wrap" Margin="0,0,0,12"
-                               Text="Drag to pan, use the wheel to zoom, and right-drag to turn and tilt the map. Every event the map raises is listed below."/>
+                               Text="Drag to pan, use the wheel to zoom, and right-drag to turn and tilt the map. Extent, scale, click and double-click events are listed below."/>
 
                     <TextBlock Text="View" FontWeight="SemiBold" Margin="0,0,0,6"/>
                     <StackPanel Orientation="Horizontal">
-                        <Button x:Name="CompassButton" Padding="6,2" Click="CompassButton_Click">
+                        <Button Padding="6,2" Click="CompassButton_Click">
                             <StackPanel Orientation="Horizontal">
                                 <!-- The icon is black; used as a mask over a light fill it reads on the dark button. -->
                                 <Rectangle Width="18" Height="18" Fill="#E7E9EC" RenderTransformOrigin="0.5,0.5">
@@ -30,7 +58,7 @@
                                 <TextBlock Text="Reset north" VerticalAlignment="Center" Margin="6,0,0,0"/>
                             </StackPanel>
                         </Button>
-                        <Button x:Name="DefaultExtentButton" Padding="6,2" Margin="8,0,0,0" Click="DefaultExtentButton_Click">
+                        <Button Padding="6,2" Margin="8,0,0,0" Click="DefaultExtentButton_Click">
                             <StackPanel Orientation="Horizontal">
                                 <Rectangle Width="18" Height="18" Fill="#E7E9EC">
                                     <Rectangle.OpacityMask>
@@ -42,8 +70,38 @@
                         </Button>
                     </StackPanel>
 
+                    <TextBlock Text="Zoom" FontWeight="SemiBold" Margin="0,14,0,6"/>
+                    <UniformGrid Columns="4">
+                        <Button Content="In" Margin="0,0,4,4" Padding="4,2" Click="ZoomIn_Click"/>
+                        <Button Content="Out" Margin="0,0,4,4" Padding="4,2" Click="ZoomOut_Click"/>
+                        <Button Content="Layer extent" Margin="0,0,4,4" Padding="4,2" Click="LayerExtent_Click"
+                                ToolTip="Zoom to the extent of the Frisco, TX boundary layer"/>
+                        <Button Content="Center at" Margin="0,0,0,4" Padding="4,2" Click="CenterAt_Click"
+                                ToolTip="Center on Times Square, keeping the scale"/>
+                    </UniformGrid>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Zoom to scale" Padding="6,2" Margin="4,0,0,0" Click="ZoomToScale_Click"/>
+                        <TextBox x:Name="ZoomScale" Text="10000" VerticalContentAlignment="Center"/>
+                    </DockPanel>
+                    <CheckBox x:Name="PrintScales" Content="Wheel stops at printed map scales" Margin="0,6,0,0"
+                              Checked="PrintScales_Changed" Unchecked="PrintScales_Changed"/>
+
+                    <TextBlock Text="Rotation" FontWeight="SemiBold" Margin="0,14,0,6"/>
+                    <Slider x:Name="RotationSlider" Minimum="-180" Maximum="180"
+                            AutoToolTipPlacement="TopLeft" AutoToolTipPrecision="0"
+                            ValueChanged="RotationSlider_ValueChanged"/>
+
+                    <TextBlock Text="When the map is resized" FontWeight="SemiBold" Margin="0,14,0,6"/>
+                    <ComboBox x:Name="ResizeModeChoice" SelectedIndex="0" SelectionChanged="ResizeMode_SelectionChanged">
+                        <x:Static Member="thinkGeoUi:MapResizeMode.PreserveScale"/>
+                        <x:Static Member="thinkGeoUi:MapResizeMode.PreserveScaleAndCenter"/>
+                        <x:Static Member="thinkGeoUi:MapResizeMode.PreserveExtent"/>
+                    </ComboBox>
+                    <TextBlock FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0"
+                               Text="Drag the bar left of this panel to resize the map, and watch what MapResizeMode keeps."/>
+
                     <TextBlock Text="Touch" FontWeight="SemiBold" Margin="0,14,0,6"/>
-                    <CheckBox x:Name="TouchScreen" Content="Touch screen"
+                    <CheckBox Content="Touch screen"
                               IsChecked="{Binding IsManipulationEnabled, ElementName=Map}"/>
                     <TextBlock FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0"
                                Text="Sets IsManipulationEnabled, so the map takes touch gestures. It is off by default."/>
@@ -62,12 +120,8 @@
                 </StackPanel>
                 <Button DockPanel.Dock="Bottom" Content="Clear" HorizontalAlignment="Right" Padding="12,2" Margin="0,6,0,0"
                         Click="ClearLog_Click"/>
-                <ListBox x:Name="LogListBox" ItemsSource="{Binding LogMessages}" FontSize="11"/>
+                <ListBox x:Name="LogListBox" ItemsSource="{Binding LogMessages}" FontSize="11" MinHeight="60"/>
             </DockPanel>
         </Border>
-
-        <thinkGeoUi:MapView x:Name="Map" SizeChanged="Map_SizeChanged"
-                            MapClick="Map_MapClick" MapDoubleClick="Map_MapDoubleClick"
-                            CurrentExtentChanged="Map_CurrentExtentChanged" CurrentScaleChanged="Map_CurrentScaleChanged"/>
-    </DockPanel>
+    </Grid>
 </UserControl>

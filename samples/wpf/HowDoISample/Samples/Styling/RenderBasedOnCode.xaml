@@ -5,33 +5,68 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:thinkGeoUi="clr-namespace:ThinkGeo.UI.Wpf;assembly=ThinkGeo.UI.Wpf"
              mc:Ignorable="d"
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800"
+             Unloaded="Sample_Unloaded">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"/>
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">
-            <StackPanel>
-                <RadioButton x:Name="ModeClock" Content="The clock - day and night circles" Tag="Clock"
-                             IsChecked="True" Checked="Mode_Checked" Margin="0,2"/>
-                <RadioButton x:Name="ModeRamp" Content="The data - a choropleth ramp" Tag="Ramp"
-                             Checked="Mode_Checked" Margin="0,2"/>
-                <StackPanel x:Name="ClockRow">
-                    <DockPanel Margin="0,8,0,0">
-                        <TextBlock Text="UTC:" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <TextBlock x:Name="HourLabel" DockPanel.Dock="Right" Width="74" FontSize="11.5" VerticalAlignment="Center" Margin="6,0,0,0"/>
-                        <Slider x:Name="HourSlider" Minimum="0" Maximum="24" VerticalAlignment="Center"/>
-                    </DockPanel>
-                    <TextBlock Margin="0,8,0,0" FontSize="11" TextWrapping="Wrap"
-                               Text="A style document has no clock. Each timezone is a pair of circle layers built in code, one for day and one for night, and the UTC hour switches which of the two is visible. A paint is fixed once its tile is built, so switching visibility is how the map changes with time without rebuilding a tile. Drag the slider to take over."/>
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <RadioButton Content="The clock - day and night circles" Tag="Clock"
+                                 IsChecked="True" Checked="Mode_Checked" Margin="0,2"/>
+                    <RadioButton Content="The data - a choropleth ramp" Tag="Ramp"
+                                 Checked="Mode_Checked" Margin="0,2"/>
+                    <RadioButton Content="Generated data - dot density" Tag="Dots"
+                                 Checked="Mode_Checked" Margin="0,2"/>
+                    <StackPanel x:Name="ClockRow">
+                        <DockPanel Margin="0,8,0,0">
+                            <TextBlock Text="UTC:" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBlock x:Name="HourLabel" DockPanel.Dock="Right" Width="74" FontSize="11.5" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                            <Slider x:Name="HourSlider" Minimum="0" Maximum="24" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock Margin="0,8,0,0" FontSize="11" TextWrapping="Wrap"
+                                   Text="A style document has no clock. Each timezone is a pair of circle layers built in code, one for day and one for night, and the UTC hour switches which of the two is visible. A paint is fixed once its tile is built, so switching visibility is how the map changes with time without rebuilding a tile. Drag the slider to take over."/>
+                    </StackPanel>
+                    <TextBlock x:Name="RampText" Visibility="Collapsed" Margin="0,8,0,0" FontSize="11" TextWrapping="Wrap"
+                               Text="A paint lambda reads each state's 1990 population density and answers with a color from a five-step ramp, with the column name checked by the compiler. It runs when the tiles are built, not on every frame. The fill and its white outline are inserted above the basemap's own fills, so the roads and labels stay on top."/>
+                    <StackPanel x:Name="DotsRow" Visibility="Collapsed" Margin="0,8,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="10" Height="10" Fill="#1F78B4" VerticalAlignment="Center"/>
+                            <TextBlock Text="Owner-occupied" FontSize="11.5" Margin="6,0,18,0" VerticalAlignment="Center"/>
+                            <Ellipse Width="10" Height="10" Fill="#F07814" VerticalAlignment="Center"/>
+                            <TextBlock Text="Renter-occupied" FontSize="11.5" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="1 dot = 25,000 housing units (1990 census)" FontSize="11.5"
+                                   FontWeight="SemiBold" Margin="0,4,0,0"/>
+                        <TextBlock Margin="0,8,0,0" FontSize="11" TextWrapping="Wrap"
+                                   Text="Two colors of dot mixed inside each state - countable, and a composition a heatmap cannot show. The dots are generated once in code and drawn as data: a per-tile scatter would re-arrange itself at every zoom. Where a dot sits inside its state is invented; how many there are is not."/>
+                    </StackPanel>
+                    <TextBlock x:Name="LayerCount" FontWeight="SemiBold" Margin="0,14,0,2"/>
+                    <TextBlock FontSize="11" TextWrapping="Wrap" Margin="0,0,0,6"
+                               Text="The basemap's own layers, switched with the same SetLayerVisibility call - no style rebuild."/>
                 </StackPanel>
-                <TextBlock x:Name="RampText" Visibility="Collapsed" Margin="0,8,0,0" FontSize="11" TextWrapping="Wrap"
-                           Text="A paint lambda reads each state's 1990 population density and answers with a color from a five-step ramp, with the column name checked by the compiler. It runs when the tiles are built, not on every frame. The fill and its white outline are inserted above the basemap's own fills, so the roads and labels stay on top."/>
-            </StackPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="LayerList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="True" Margin="2,1,0,1"
+                                          Checked="Layer_Changed" Unchecked="Layer_Changed">
+                                    <TextBlock TextTrimming="CharacterEllipsis">
+                                        <Run Text="{Binding Id, Mode=OneWay}"/>
+                                        <Run Text="{Binding Type, Mode=OneWay, StringFormat=' ({0})'}"/>
+                                    </TextBlock>
+                                </CheckBox>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
         </Border>
     </Grid>
 </UserControl>

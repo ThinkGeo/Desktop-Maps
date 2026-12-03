@@ -3,23 +3,18 @@ using System.Threading.Tasks;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// The hosted raster maps: ThinkGeo Cloud, OpenStreetMap and any {z}/{x}/{y} tile
-    /// server, one tile source each - pick one and the registration is the same line.
-    /// The commercial providers need your own API key, so they are a page of their
-    /// classes and one-line usage rather than a map.
+    /// Show a hosted raster map - ThinkGeo Cloud, OpenStreetMap or any {z}/{x}/{y} tile server - as one tile source each.
     /// </summary>
     public partial class RasterMapProviders
     {
         // OpenStreetMap's tile policy asks every application for a descriptive user agent.
         private const string UserAgent = "ThinkGeo HowDoI Sample (support@thinkgeo.com)";
 
-        private bool _ready;
 
         public RasterMapProviders()
         {
@@ -27,11 +22,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Map.MapUnit = GeographyUnit.Meter;
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_ready || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _ready = true;
             Map.CenterPoint = new PointShape(-10778800, 3915300);
             // Raster tiles carry their labels as pixels: a zoom of their own draws them crisp,
             // a scale between two shrinks or stretches them.
@@ -41,18 +33,15 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private async void Provider_Checked(object sender, RoutedEventArgs e)
         {
-            if (_ready) await ShowChosenAsync();
+            if (IsLoaded) await ShowChosenAsync();
         }
 
         private async void Load_Click(object sender, RoutedEventArgs e)
         {
-            if (_ready) await ShowChosenAsync();
+            if (IsLoaded) await ShowChosenAsync();
         }
 
-        /// <summary>
-        /// A new provider is a new style over the same map: the raster registration is
-        /// swapped in place, the camera holds.
-        /// </summary>
+        /// <summary>A new provider is a new style on the same basemap, so the camera holds.</summary>
         private async Task ShowChosenAsync()
         {
             CustomXyzPanel.Visibility = CustomXyz.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
@@ -78,6 +67,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                     await Map.Basemap.SetStyleAsync(style);
                 }
 
+                SampleAttribution.SetText(Map, ThinkGeoAerial.IsChecked == true ? "Imagery © ThinkGeo"
+                    : ThinkGeoHybrid.IsChecked == true ? "Imagery © ThinkGeo · " + SampleAttribution.Default
+                    : null);
                 Status.Text = source.GetType().Name;
             }
             catch (Exception exception)

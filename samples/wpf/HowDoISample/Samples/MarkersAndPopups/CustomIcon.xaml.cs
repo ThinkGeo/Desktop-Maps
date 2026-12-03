@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel;
 
-using ThinkGeo.UI.Wpf;
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
@@ -9,6 +8,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     public partial class CustomIcon : INotifyPropertyChanged
     {
         private bool _animationStarted;
+
         public CustomIcon()
         {
             InitializeComponent();
@@ -22,16 +22,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 if (_animationStarted != value)
                 {
                     _animationStarted = value;
-                    OnPropertyChanged(nameof(AnimationStarted));
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AnimationStarted)));
                 }
             }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
-
-        protected void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
     }
 }
