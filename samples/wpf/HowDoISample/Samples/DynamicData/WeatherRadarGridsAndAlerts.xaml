@@ -1,0 +1,141 @@
+<UserControl x:Class="ThinkGeo.UI.Wpf.HowDoI.Samples.WeatherRadarGridsAndAlerts"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:thinkGeoUi="clr-namespace:ThinkGeo.UI.Wpf;assembly=ThinkGeo.UI.Wpf"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="VisibleWhenChecked"/>
+
+        <sys:String x:Key="WarningsStyle" xml:space="preserve">{
+  "layers": [
+
+    { "type": "fill",
+      "source-layer": "warnings",
+      "paint": {
+          "fill-color": ["match", ["get", "SEVERITY"],
+              "Extreme", "rgba(215,25,28,0.40)",
+              "Severe", "rgba(244,109,67,0.40)",
+              "Moderate", "rgba(253,174,97,0.35)",
+              "Minor", "rgba(171,217,233,0.35)",
+              "rgba(150,150,150,0.30)"] }
+    },
+
+    { "type": "line",
+      "source-layer": "warnings",
+      "paint": {
+          "line-color": ["match", ["get", "SEVERITY"],
+              "Extreme", "rgba(215,25,28,1)",
+              "Severe", "rgba(244,109,67,1)",
+              "Moderate", "rgba(253,174,97,1)",
+              "Minor", "rgba(171,217,233,1)",
+              "rgba(150,150,150,1)"],
+          "line-width": 1.5 }
+    },
+
+    { "type": "symbol",
+      "source-layer": "warnings",
+      "layout": {
+          "text-field": ["get", "EVENT"],
+          "text-font": ["Segoe UI Bold"],
+          "text-size": 11 },
+      "paint": {
+          "text-color": "rgba(235,235,235,1)",
+          "text-halo-color": "rgba(20,20,20,1)",
+          "text-halo-width": 1.5 }
+    }
+  ]
+}</sys:String>
+
+        <sys:String x:Key="StationsStyle" xml:space="preserve">{
+  "layers": [
+
+    { "type": "circle",
+      "source-layer": "stations",
+      "paint": {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 1.5, 6, 3, 9, 5],
+          "circle-color": ["step", ["to-number", ["get", "Temperature"]],
+              "rgba(69,117,180,1)",
+              32, "rgba(145,191,219,1)",
+              50, "rgba(255,255,191,1)",
+              70, "rgba(252,141,89,1)",
+              85, "rgba(215,48,39,1)"],
+          "circle-stroke-color": "rgba(120,120,120,1)",
+          "circle-stroke-width": 1 }
+    },
+
+    { "type": "symbol",
+      "source-layer": "stations",
+      "minzoom": 5,
+      "layout": {
+          "text-field": ["concat", ["get", "Temperature"], "°"],
+          "text-font": ["Segoe UI Bold"],
+          "text-size": 11,
+          "text-offset": [0, -0.9],
+          "text-anchor": "bottom" },
+      "paint": {
+          "text-color": "rgba(235,235,235,1)",
+          "text-halo-color": "rgba(20,20,20,1)",
+          "text-halo-width": 1.5 }
+    }
+  ]
+}</sys:String>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"/>
+
+        <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Width="250">
+                    <TextBlock Text="Layers" FontWeight="SemiBold" Margin="0,8,0,4"/>
+                    <CheckBox x:Name="RadarLayer" Content="Radar - the last half hour" IsChecked="True" Margin="0,2" Checked="Layer_Changed" Unchecked="Layer_Changed"/>
+                    <CheckBox x:Name="SkyLayer" Content="Sky cover forecast" Margin="0,2" Checked="Layer_Changed" Unchecked="Layer_Changed"/>
+                    <CheckBox x:Name="WindLayer" Content="Surface wind forecast" Margin="0,2" Checked="Layer_Changed" Unchecked="Layer_Changed"/>
+                    <CheckBox x:Name="WarningsLayer" Content="Weather warnings" IsChecked="True" Margin="0,2" Checked="Layer_Changed" Unchecked="Layer_Changed"/>
+                    <CheckBox x:Name="StationsLayer" Content="Station temperatures (°F)" Margin="0,2" Checked="Layer_Changed" Unchecked="Layer_Changed"/>
+
+                    <StackPanel Visibility="{Binding IsChecked, ElementName=RadarLayer, Converter={StaticResource VisibleWhenChecked}}">
+                        <TextBlock Text="Radar" FontWeight="SemiBold" Margin="0,14,0,2"/>
+                        <TextBlock x:Name="RadarText" Text="Reading the radar…" TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding IsChecked, ElementName=SkyLayer, Converter={StaticResource VisibleWhenChecked}}">
+                        <TextBlock Text="Sky cover" FontWeight="SemiBold" Margin="0,14,0,2"/>
+                        <TextBlock x:Name="SkyTimeText" Text="Reading the forecast…" FontSize="15" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="SkyHourText" Margin="0,0,0,4"/>
+                        <Slider x:Name="SkySlider" Minimum="0" Maximum="0" IsSnapToTickEnabled="True" TickFrequency="1"
+                                IsEnabled="False" ValueChanged="SkySlider_ValueChanged"/>
+                        <Button x:Name="SkyPlayButton" Content="Pause" IsEnabled="False" Margin="0,4,0,6" Click="SkyPlayButton_Click"/>
+                        <ComboBox x:Name="SkyRamp" SelectedIndex="0" SelectionChanged="SkyRamp_SelectionChanged">
+                            <ComboBoxItem Content="Weather Rainbow"/>
+                            <ComboBoxItem Content="Cloud Gray"/>
+                            <ComboBoxItem Content="Warm Tones"/>
+                            <ComboBoxItem Content="Cool Tones"/>
+                            <ComboBoxItem Content="Viridis"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding IsChecked, ElementName=WindLayer, Converter={StaticResource VisibleWhenChecked}}">
+                        <TextBlock Text="Wind" FontWeight="SemiBold" Margin="0,14,0,2"/>
+                        <RadioButton x:Name="WindParticles" Content="Streaming particles, colored by speed" GroupName="wind" IsChecked="True" Margin="0,2" Checked="Layer_Changed"/>
+                        <RadioButton x:Name="WindArrows" Content="Arrows scaled by speed" GroupName="wind" Margin="0,2" Checked="Layer_Changed"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="Status" TextWrapping="Wrap" FontSize="11" Margin="0,14,0,0"/>
+
+                    <TextBlock TextWrapping="Wrap" FontSize="11" Margin="0,10,0,6"
+                               Text="Each layer is a different kind of source in one style document: the radar a georeferenced image per frame, the forecasts a grid and a vector field read from NDFD files, the warnings and stations FeatureSources that download NOAA's current data. They stack in a fixed order, and switching one rebuilds the style without downloading anything again."/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

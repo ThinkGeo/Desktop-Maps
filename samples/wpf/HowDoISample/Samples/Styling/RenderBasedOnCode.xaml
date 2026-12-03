@@ -47,25 +47,7 @@
                         <TextBlock Margin="0,8,0,0" FontSize="11" TextWrapping="Wrap"
                                    Text="Two colors of dot mixed inside each state - countable, and a composition a heatmap cannot show. The dots are generated once in code and drawn as data: a per-tile scatter would re-arrange itself at every zoom. Where a dot sits inside its state is invented; how many there are is not."/>
                     </StackPanel>
-                    <TextBlock x:Name="LayerCount" FontWeight="SemiBold" Margin="0,14,0,2"/>
-                    <TextBlock FontSize="11" TextWrapping="Wrap" Margin="0,0,0,6"
-                               Text="The basemap's own layers, switched with the same SetLayerVisibility call - no style rebuild."/>
                 </StackPanel>
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <ItemsControl x:Name="LayerList">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <CheckBox IsChecked="True" Margin="2,1,0,1"
-                                          Checked="Layer_Changed" Unchecked="Layer_Changed">
-                                    <TextBlock TextTrimming="CharacterEllipsis">
-                                        <Run Text="{Binding Id, Mode=OneWay}"/>
-                                        <Run Text="{Binding Type, Mode=OneWay, StringFormat=' ({0})'}"/>
-                                    </TextBlock>
-                                </CheckBox>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </ScrollViewer>
             </DockPanel>
         </Border>
     </Grid>

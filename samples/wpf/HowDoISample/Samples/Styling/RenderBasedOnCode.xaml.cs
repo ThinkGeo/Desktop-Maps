@@ -128,15 +128,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Map.Basemap = new GpuBasemap(_style);
 
             await Map.RefreshAsync();
-
-            // The style lists its layers once the map has opened it.
-            var codeLayerIds = new HashSet<string>(_zones.SelectMany(zone => new[] { zone.DayId, zone.NightId }))
-            {
-                RampFillId, RampOutlineId, OwnerDotsId, RenterDotsId,
-            };
-            var documentLayers = _style.StyleLayers.Where(layer => !codeLayerIds.Contains(layer.Id)).ToList();
-            LayerCount.Text = FormattableString.Invariant($"{documentLayers.Count} basemap layers");
-            LayerList.ItemsSource = documentLayers;
         }
 
         private async void Mode_Checked(object sender, RoutedEventArgs e)
@@ -150,14 +141,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                     FrameMode();
                     await Map.RefreshAsync();
                 }
-            }
-        }
-
-        private void Layer_Changed(object sender, RoutedEventArgs e)
-        {
-            if (sender is CheckBox { DataContext: StyleLayer layer } box)
-            {
-                _style.SetLayerVisibility(layer.Id, box.IsChecked == true);
             }
         }
 

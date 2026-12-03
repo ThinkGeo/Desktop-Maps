@@ -105,11 +105,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "OgcApiAsyncFeatureSource", SampleDraws.Style, typeof(Samples.OgcApiFeatureServer), () => new Samples.OgcApiFeatureServer(),
                 aliases: "OGC API Features, OgcApiAsyncFeatureSource, OgcApiFeatureSource, MinDataZoom, IGN, named places",
                 service: "IGN Spain"),
-            new SampleEntry("Maps from a Service - Vector", "NOAA Weather", "NoaaWeather.xaml.cs",
-                "NOAA's live feeds over the basemap - weather stations as dots colored by their current temperature, or the active weather warnings as areas colored by severity",
-                "NoaaWeatherStationFeatureSource", SampleDraws.Style, typeof(Samples.NoaaWeather), () => new Samples.NoaaWeather(),
-                aliases: "NOAA Weather Stations, NOAA Weather Warnings, NOAAWeatherStations, NOAAWeatherWarnings, NoaaWeatherStationFeatureSource, NoaaWeatherWarningsFeatureSource, temperature, step, circle-color, severity, match",
-                service: "NOAA"),
 
             // One row for the turn-key providers, where four (ThinkGeo Raster Map, Open
             // Street Map, XYZ Tile Server, and a documentation page for the bring-your-own-key
@@ -199,16 +194,18 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 aliases: "MVT with Local Fonts, MVTWithLocalFonts, glyphs, offline glyphs, pbf, font folder, CJK, Noto Sans SC, GoNoto, text-font"),
             // What a document cannot hold - the clock, a C# lambda over the feature, data
             // generated in code - is a code-built layer. Replaces "Render Based on Regex" and
-            // "Custom Styles"; "Style Layer Toggles" and "Display Dot Density" folded in.
+            // "Custom Styles"; "Display Dot Density" folded in.
             new SampleEntry("Styling", "Render Based on Code", "RenderBasedOnCode.xaml.cs",
-                "Day and night sweep the world's capitals as the clock switches code-built layers on and off, a C# paint lambda shades the US states by population density, or dots generated as data show owners and renters in each state - and every basemap layer has its own switch",
+                "Day and night sweep the world's capitals as the clock switches code-built layers on and off, a C# paint lambda shades the US states by population density, or dots generated as data show owners and renters in each state",
                 "StyleLayer.CreateFill", SampleDraws.Style, typeof(Samples.RenderBasedOnCode), () => new Samples.RenderBasedOnCode(),
-                aliases: "Custom Styles, Render Based on Regex, paint delegate, StyleLayer.CreateCircle, SetLayerVisibility, choropleth, Style Layer Toggles, StyleLayerToggles, MapStyle.SetLayerVisibility, MapStyle.StyleLayers, layer visibility, IsVisible, Display Dot Density, DisplayDotDensity, DotDensityStyle, dot density, InMemoryFeatureSource"),
-            // The map's own style document, managed and composed at runtime.
-            new SampleEntry("Styling", "Insert a Layer Under the Labels", "InsertALayerUnderTheLabels.xaml.cs",
-                "Aerial imagery under vector streets and labels, with a translucent wash inserted above the roads and below the labels - a slot no overlay can reach, because an overlay is always above everything",
-                "GpuBasemap", SampleDraws.Style, typeof(Samples.InsertALayerUnderTheLabels), () => new Samples.InsertALayerUnderTheLabels(),
-                aliases: "StyleLayerSlot.UnderLabels, AddVectorTiles"),
+                aliases: "Custom Styles, Render Based on Regex, paint delegate, StyleLayer.CreateCircle, SetLayerVisibility, choropleth, Display Dot Density, DisplayDotDensity, DotDensityStyle, dot density, InMemoryFeatureSource"),
+            // The basemap's own style document, changed at runtime. "Insert a Layer Under the
+            // Labels" and the basemap layer switches of "Style Layer Toggles" folded in.
+            new SampleEntry("Styling", "Customize the Basemap", "CustomizeTheBasemap.xaml.cs",
+                "Aerial imagery under the basemap's roads and labels, its colors changed, its layers switched one by one, and your own layer inserted where you choose in its stack",
+                "MapStyle.MoveLayer", SampleDraws.Style, typeof(Samples.CustomizeTheBasemap), () => new Samples.CustomizeTheBasemap(),
+                aliases: "Insert a Layer Under the Labels, InsertALayerUnderTheLabels, StyleLayerSlot.UnderLabels, AddVectorTiles, MoveLayer, ResolveAsync, ToJson, recolor, palette, fill-color, " +
+                    "Style Layer Toggles, StyleLayerToggles, MapStyle.SetLayerVisibility, layer visibility, basemap layers, aerial, ThinkGeoRasterTileSource, StyleLayerType"),
             new SampleEntry("Styling", "Heatmap", "Heatmap.xaml.cs",
                 "Render point observations as a heatmap, with radius, intensity, opacity and color ramp on live controls",
                 "SetHeatmapPaint", SampleDraws.Style, typeof(Samples.Heatmap), () => new Samples.Heatmap(),
@@ -234,15 +231,17 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "A car drives a recorded GPS route to the Empire State Building, the camera following and turning with it, or holding still over the whole route",
                 "DynamicSource.SetLine", SampleDraws.Style, typeof(Samples.GpsNavigation), () => new Samples.GpsNavigation(),
                 aliases: "Vehicle Navigation, VehicleNavigation, navigation, GPS, vehicle tracking, GPS track, follow camera, ZoomToAsync, CurrentExtentChangedInAnimation, DynamicSource.SetPoint, DynamicSource.SetArea"),
-            new SampleEntry("Dynamic Data", "Weather Radar", "WeatherRadar.xaml.cs",
-                "The latest US radar composite over the basemap, looping through the last half hour",
-                "GeoImageRasterTileSource", SampleDraws.Style, typeof(Samples.WeatherRadar), () => new Samples.WeatherRadar(),
-                aliases: "NEXRAD Weather Radar, NexradRadar, NEXRAD, radar, weather, georeferenced image, GeoImageRasterTileSource.Update, AddRaster",
-                service: "Iowa Environmental Mesonet"),
-            new SampleEntry("Dynamic Data", "Weather Grids", "WeatherGrids.xaml.cs",
-                "Two NDFD forecasts over the US: sky cover played hour by hour - drag through the hours or switch color ramps - and surface wind as streaming particles or arrows",
-                "InMemoryGridSource", SampleDraws.Style, typeof(Samples.WeatherGrids), () => new Samples.WeatherGrids(),
-                aliases: "Animate a Weather Grid, NdfdSkyGridAnimation, Wind as a Vector Field, NdfdWindField, GridSource, AddGridFill, SetValues, GdalGrid, NDFD, GRIB, sky cover, color ramp, ColorStop, wind, VectorFieldSource, AddParticleFlow, AddVectorField, FlowVector, particles, arrows"),
+            // Weather Radar, Weather Grids and NOAA Weather merged in: one topic, five kinds of
+            // source - an image per radar frame, a grid, a vector field and two NOAA feeds -
+            // stacked as layers of one style.
+            new SampleEntry("Dynamic Data", "Weather Radar, Grids and Alerts", "WeatherRadarGridsAndAlerts.xaml.cs",
+                "US weather as layers that stack: the radar loop, sky cover and wind forecasts, NOAA's warnings and station temperatures",
+                "GeoImageRasterTileSource", SampleDraws.Style, typeof(Samples.WeatherRadarGridsAndAlerts), () => new Samples.WeatherRadarGridsAndAlerts(),
+                aliases: "Weather Radar, Weather Grids, NOAA Weather, NEXRAD Weather Radar, NexradRadar, NEXRAD, radar, weather, georeferenced image, AddRaster, SetLayerVisibility, " +
+                    "Animate a Weather Grid, NdfdSkyGridAnimation, Wind as a Vector Field, NdfdWindField, GridSource, InMemoryGridSource, AddGridFill, SetValues, GdalGrid, NDFD, GRIB, sky cover, color ramp, ColorStop, " +
+                    "wind, VectorFieldSource, AddParticleFlow, AddVectorField, FlowVector, particles, arrows, " +
+                    "NOAA Weather Stations, NOAA Weather Warnings, NoaaWeatherStationFeatureSource, NoaaWeatherWarningsFeatureSource, temperature, severity",
+                service: "Iowa Environmental Mesonet, NOAA"),
 
             // ---- 3D & Camera ----
             // Perspective Tilt and 3D Buildings merged in: the buildings are the fill-extrusion
@@ -450,7 +449,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
             typeof(Samples.GlobeAndProjections),
             typeof(Samples.AdvancedLabels),
             typeof(Samples.LiveFlights),
-            typeof(Samples.WeatherGrids),
+            typeof(Samples.WeatherRadarGridsAndAlerts),
         };
 
         /// <summary>The menu groups, in menu order.</summary>

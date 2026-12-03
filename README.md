@@ -36,7 +36,7 @@ drawn on .NET Framework.
 | Folder | |
 |---|---|
 | [`quick-start-guide`](quick-start-guide) | The place to start: the finished projects of the [quick start guide](https://docs.thinkgeo.com/products/desktop-maps/quickstart/), a map and a shapefile in a window, for [WPF](quick-start-guide/QuickStartGuide_Wpf) and [WinForms](quick-start-guide/QuickStartGuide_WinForms). |
-| [`samples/wpf/HowDoISample`](samples/wpf/HowDoISample) | The How Do I gallery for WPF: 66 samples, every one drawn on the GPU. Start here. |
+| [`samples/wpf/HowDoISample`](samples/wpf/HowDoISample) | The How Do I gallery for WPF: 64 samples, every one drawn on the GPU. Start here. |
 | [`samples/wpf/HowDoISample.Classic`](samples/wpf/HowDoISample.Classic) | The How Do I gallery for the classic overlays, for .NET 10 and .NET Framework 4.8. |
 | [`samples/winforms/HowDoISample`](samples/winforms) | The How Do I gallery for WinForms, on the classic overlays, for .NET 10 and .NET Framework 4.8. |
 | [`samples/wpf/NauticalChartsViewer`](samples/wpf/NauticalChartsViewer) | A viewer for S-57 nautical charts drawn with their S-52 styling. |
@@ -44,12 +44,12 @@ drawn on .NET Framework.
 
 ## The How Do I Gallery for WPF
 
-`samples/wpf/HowDoISample/HowDoI.v15.sln` is one WPF app with a menu of 66 samples, with each
+`samples/wpf/HowDoISample/HowDoI.v15.sln` is one WPF app with a menu of 64 samples, with each
 sample's source beside its map.
 
-| Buildings in 3D | Weather Grids | Globe and Projections | Live Flights |
+| Buildings in 3D | Weather Radar, Grids and Alerts | Globe and Projections | Live Flights |
 |---|---|---|---|
-| <img src="samples/wpf/HowDoISample/Screenshots/Buildings-in-3D.webp" width="200" alt="Buildings in 3D"> | <img src="samples/wpf/HowDoISample/Screenshots/Weather-Grids.webp" width="200" alt="Weather Grids"> | <img src="samples/wpf/HowDoISample/Screenshots/Globe-and-Projections.webp" width="200" alt="Globe and Projections"> | <img src="samples/wpf/HowDoISample/Screenshots/Live-Flights.webp" width="200" alt="Live Flights"> |
+| <img src="samples/wpf/HowDoISample/Screenshots/Buildings-in-3D.webp" width="200" alt="Buildings in 3D"> | <img src="samples/wpf/HowDoISample/Screenshots/Weather-Radar-Grids-and-Alerts.webp" width="200" alt="Weather Radar, Grids and Alerts"> | <img src="samples/wpf/HowDoISample/Screenshots/Globe-and-Projections.webp" width="200" alt="Globe and Projections"> | <img src="samples/wpf/HowDoISample/Screenshots/Live-Flights.webp" width="200" alt="Live Flights"> |
 
 More animations, and every sample with a link to its source, are in the gallery's
 [README](samples/wpf/HowDoISample/README.md).

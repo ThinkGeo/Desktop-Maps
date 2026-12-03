@@ -76,16 +76,6 @@
         "aliases": "OGC API Features, OgcApiAsyncFeatureSource, OgcApiFeatureSource, MinDataZoom, IGN, named places",
         "draws": "Style",
         "service": "IGN Spain"
-      },
-      {
-        "id": "NoaaWeather",
-        "title": "NOAA Weather",
-        "description": "NOAA's live feeds over the basemap - weather stations as dots colored by their current temperature, or the active weather warnings as areas colored by severity",
-        "source": "Samples/MapsFromAServiceVector/NoaaWeather",
-        "keyApi": "NoaaWeatherStationFeatureSource",
-        "aliases": "NOAA Weather Stations, NOAA Weather Warnings, NOAAWeatherStations, NOAAWeatherWarnings, NoaaWeatherStationFeatureSource, NoaaWeatherWarningsFeatureSource, temperature, step, circle-color, severity, match",
-        "draws": "Style",
-        "service": "NOAA"
       }
     ]
   },
@@ -235,20 +225,20 @@
       {
         "id": "RenderBasedOnCode",
         "title": "Render Based on Code",
-        "description": "Day and night sweep the world's capitals as the clock switches code-built layers on and off, a C# paint lambda shades the US states by population density, or dots generated as data show owners and renters in each state - and every basemap layer has its own switch",
+        "description": "Day and night sweep the world's capitals as the clock switches code-built layers on and off, a C# paint lambda shades the US states by population density, or dots generated as data show owners and renters in each state",
         "source": "Samples/Styling/RenderBasedOnCode",
         "keyApi": "StyleLayer.CreateFill",
-        "aliases": "Custom Styles, Render Based on Regex, paint delegate, StyleLayer.CreateCircle, SetLayerVisibility, choropleth, Style Layer Toggles, StyleLayerToggles, MapStyle.SetLayerVisibility, MapStyle.StyleLayers, layer visibility, IsVisible, Display Dot Density, DisplayDotDensity, DotDensityStyle, dot density, InMemoryFeatureSource",
+        "aliases": "Custom Styles, Render Based on Regex, paint delegate, StyleLayer.CreateCircle, SetLayerVisibility, choropleth, Display Dot Density, DisplayDotDensity, DotDensityStyle, dot density, InMemoryFeatureSource",
         "draws": "Style",
         "service": ""
       },
       {
-        "id": "InsertALayerUnderTheLabels",
-        "title": "Insert a Layer Under the Labels",
-        "description": "Aerial imagery under vector streets and labels, with a translucent wash inserted above the roads and below the labels - a slot no overlay can reach, because an overlay is always above everything",
-        "source": "Samples/Styling/InsertALayerUnderTheLabels",
-        "keyApi": "GpuBasemap",
-        "aliases": "StyleLayerSlot.UnderLabels, AddVectorTiles",
+        "id": "CustomizeTheBasemap",
+        "title": "Customize the Basemap",
+        "description": "Aerial imagery under the basemap's roads and labels, its colors changed, its layers switched one by one, and your own layer inserted where you choose in its stack",
+        "source": "Samples/Styling/CustomizeTheBasemap",
+        "keyApi": "MapStyle.MoveLayer",
+        "aliases": "Insert a Layer Under the Labels, InsertALayerUnderTheLabels, StyleLayerSlot.UnderLabels, AddVectorTiles, MoveLayer, ResolveAsync, ToJson, recolor, palette, fill-color, Style Layer Toggles, StyleLayerToggles, MapStyle.SetLayerVisibility, layer visibility, basemap layers, aerial, ThinkGeoRasterTileSource, StyleLayerType",
         "draws": "Style",
         "service": ""
       },
@@ -308,24 +298,14 @@
         "service": ""
       },
       {
-        "id": "WeatherRadar",
-        "title": "Weather Radar",
-        "description": "The latest US radar composite over the basemap, looping through the last half hour",
-        "source": "Samples/DynamicData/WeatherRadar",
+        "id": "WeatherRadarGridsAndAlerts",
+        "title": "Weather Radar, Grids and Alerts",
+        "description": "US weather as layers that stack: the radar loop, sky cover and wind forecasts, NOAA's warnings and station temperatures",
+        "source": "Samples/DynamicData/WeatherRadarGridsAndAlerts",
         "keyApi": "GeoImageRasterTileSource",
-        "aliases": "NEXRAD Weather Radar, NexradRadar, NEXRAD, radar, weather, georeferenced image, GeoImageRasterTileSource.Update, AddRaster",
+        "aliases": "Weather Radar, Weather Grids, NOAA Weather, NEXRAD Weather Radar, NexradRadar, NEXRAD, radar, weather, georeferenced image, AddRaster, SetLayerVisibility, Animate a Weather Grid, NdfdSkyGridAnimation, Wind as a Vector Field, NdfdWindField, GridSource, InMemoryGridSource, AddGridFill, SetValues, GdalGrid, NDFD, GRIB, sky cover, color ramp, ColorStop, wind, VectorFieldSource, AddParticleFlow, AddVectorField, FlowVector, particles, arrows, NOAA Weather Stations, NOAA Weather Warnings, NoaaWeatherStationFeatureSource, NoaaWeatherWarningsFeatureSource, temperature, severity",
         "draws": "Style",
-        "service": "Iowa Environmental Mesonet"
-      },
-      {
-        "id": "WeatherGrids",
-        "title": "Weather Grids",
-        "description": "Two NDFD forecasts over the US: sky cover played hour by hour - drag through the hours or switch color ramps - and surface wind as streaming particles or arrows",
-        "source": "Samples/DynamicData/WeatherGrids",
-        "keyApi": "InMemoryGridSource",
-        "aliases": "Animate a Weather Grid, NdfdSkyGridAnimation, Wind as a Vector Field, NdfdWindField, GridSource, AddGridFill, SetValues, GdalGrid, NDFD, GRIB, sky cover, color ramp, ColorStop, wind, VectorFieldSource, AddParticleFlow, AddVectorField, FlowVector, particles, arrows",
-        "draws": "Style",
-        "service": ""
+        "service": "Iowa Environmental Mesonet, NOAA"
       }
     ]
   },

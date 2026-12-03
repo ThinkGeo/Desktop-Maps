@@ -1,14 +1,14 @@
 # The How Do I Gallery for WPF
 
-One WPF app with a menu of 66 samples, each showing one thing a ThinkGeo map can do, with its
+One WPF app with a menu of 64 samples, each covering one kind of task a ThinkGeo map can do, with its
 source beside the map. Every sample draws its map on the GPU, from a style document, through
 `GpuBasemap` - `ThinkGeo.UI.Wpf` and `ThinkGeo.Gpu` **15.1.0**.
 
-| Terrain and Hillshade | Buildings in 3D | Weather Grids | Lane-Level Navigation |
+| Terrain and Hillshade | Buildings in 3D | Weather Radar, Grids and Alerts: forecasts | Lane-Level Navigation |
 |---|---|---|---|
-| <img src="Screenshots/Terrain-and-Hillshade.webp" width="240" alt="Terrain and Hillshade"> | <img src="Screenshots/Buildings-in-3D.webp" width="240" alt="Buildings in 3D"> | <img src="Screenshots/Weather-Grids.webp" width="240" alt="Weather Grids"> | <img src="Screenshots/Lane-Level-Navigation.webp" width="240" alt="Lane-Level Navigation"> |
-| **Heatmap** | **Globe and Projections** | **Live Flights** | **Weather Radar** |
-| <img src="Screenshots/Heatmap.webp" width="240" alt="Heatmap"> | <img src="Screenshots/Globe-and-Projections.webp" width="240" alt="Globe and Projections"> | <img src="Screenshots/Live-Flights.webp" width="240" alt="Live Flights"> | <img src="Screenshots/Weather-Radar.webp" width="240" alt="Weather Radar"> |
+| <img src="Screenshots/Terrain-and-Hillshade.webp" width="240" alt="Terrain and Hillshade"> | <img src="Screenshots/Buildings-in-3D.webp" width="240" alt="Buildings in 3D"> | <img src="Screenshots/Weather-Grids.webp" width="240" alt="Weather Radar, Grids and Alerts: forecasts"> | <img src="Screenshots/Lane-Level-Navigation.webp" width="240" alt="Lane-Level Navigation"> |
+| **Heatmap** | **Globe and Projections** | **Live Flights** | **Weather Radar, Grids and Alerts: radar and alerts** |
+| <img src="Screenshots/Heatmap.webp" width="240" alt="Heatmap"> | <img src="Screenshots/Globe-and-Projections.webp" width="240" alt="Globe and Projections"> | <img src="Screenshots/Live-Flights.webp" width="240" alt="Live Flights"> | <img src="Screenshots/Weather-Radar-Grids-and-Alerts.webp" width="240" alt="Weather Radar, Grids and Alerts: radar and alerts"> |
 
 ## The samples
 
@@ -21,7 +21,6 @@ source beside the map. Every sample draws its map on the GPU, from a style docum
 | Maps from a Service - Vector | [Vector Map Providers](Samples/MapsFromAServiceVector/VectorMapProviders.xaml.cs) | ThinkGeo Cloud (light, dark) and OpenFreeMap's free keyless styles, any MVT server by the URL of its style document, and the keyed providers - Mapbox, Esri, TomTom and more - as a page of their style URLs | `ThinkGeoVectorTileSource` |
 |  | [WFS](Samples/MapsFromAServiceVector/Wfs.xaml.cs) | Dutch cadastral parcels from PDOK's WFS V2 service merged into the basemap style, numbered from their own attributes once you zoom in | `WfsV2AsyncFeatureSource` |
 |  | [OGC API Feature Server](Samples/MapsFromAServiceVector/OgcApiFeatureServer.xaml.cs) | The named places of Spain from IGN's OGC API Features service, merged into the basemap style as dots labeled from their own attributes | `OgcApiAsyncFeatureSource` |
-|  | [NOAA Weather](Samples/MapsFromAServiceVector/NoaaWeather.xaml.cs) | NOAA's live feeds over the basemap - weather stations as dots colored by their current temperature, or the active weather warnings as areas colored by severity | `NoaaWeatherStationFeatureSource` |
 | Maps from a Service - Raster | [Raster Map Providers](Samples/MapsFromAServiceRaster/RasterMapProviders.xaml.cs) | ThinkGeo Cloud (light, dark, aerial, hybrid), OpenStreetMap and any {z}/{x}/{y} tile server you type the URL of, one tile source each, and the keyed providers - Azure Maps, Google Maps, HERE and Mapbox - as a page of their classes and one-line usage | `ThinkGeoRasterTileSource` |
 |  | [WMS](Samples/MapsFromAServiceRaster/Wms.xaml.cs) | NASA GIBS true-color imagery of the Earth two days ago over the basemap - one GetMap request per web-mercator tile | `WmsRasterTileSource` |
 |  | [WMTS](Samples/MapsFromAServiceRaster/Wmts.xaml.cs) | The Swiss national map from swisstopo's WMTS server as the basemap, read through its web-mercator tile matrix set | `WmtsRasterTileSource` |
@@ -35,15 +34,14 @@ source beside the map. Every sample draws its map on the GPU, from a style docum
 |  | [Hatch Styles](Samples/Styling/HatchStyles.xaml.cs) | Parks filled with any classic GeoHatchStyle pattern - the picked brush is registered through MapStyle.Images under the name the document's fill-pattern uses; hover a row to preview it | `MapStyle.Images` |
 |  | [Advanced Labels](Samples/Styling/AdvancedLabels.xaml.cs) | Seven label lessons on crafted data: text bends along its line, anchors from its own column, yields to priority, wraps and recases, keeps its icon when crowded, writes CJK vertically, and joins several columns into one label - each document editable while it runs | `SetStyleAsync` |
 |  | [Local Fonts](Samples/Styling/LocalFonts.xaml.cs) | Labels in six scripts drawn offline from glyph files the style points at, from font files in a folder, or from the installed fonts and the built-in Noto Sans - each source drawing what the one before it lacks | `GpuBasemap.LocalFontsDirectory` |
-|  | [Render Based on Code](Samples/Styling/RenderBasedOnCode.xaml.cs) | Day and night sweep the world's capitals as the clock switches code-built layers on and off, a C# paint lambda shades the US states by population density, or dots generated as data show owners and renters in each state - and every basemap layer has its own switch | `StyleLayer.CreateFill` |
-|  | [Insert a Layer Under the Labels](Samples/Styling/InsertALayerUnderTheLabels.xaml.cs) | Aerial imagery under vector streets and labels, with a translucent wash inserted above the roads and below the labels - a slot no overlay can reach, because an overlay is always above everything | `GpuBasemap` |
+|  | [Render Based on Code](Samples/Styling/RenderBasedOnCode.xaml.cs) | Day and night sweep the world's capitals as the clock switches code-built layers on and off, a C# paint lambda shades the US states by population density, or dots generated as data show owners and renters in each state | `StyleLayer.CreateFill` |
+|  | [Customize the Basemap](Samples/Styling/CustomizeTheBasemap.xaml.cs) | Aerial imagery under the basemap's roads and labels, its colors changed, its layers switched one by one, and your own layer inserted where you choose in its stack | `MapStyle.MoveLayer` |
 |  | [Heatmap](Samples/Styling/Heatmap.xaml.cs) | Render point observations as a heatmap, with radius, intensity, opacity and color ramp on live controls | `SetHeatmapPaint` |
 |  | [Isolines](Samples/Styling/Isolines.xaml.cs) | Contour lines interpolated from mosquito counts at scattered points, labeled, with filled bands, levels, line width and interpolation on live controls | `AddIsolines` |
 | Dynamic Data | [Dynamic Rendering](Samples/DynamicData/DynamicRendering.xaml.cs) | State populations from 1950 to 2020 as circles that grow and change color as you drag or play the year slider | `DynamicSource.SetPoint` |
 |  | [Live Flights](Samples/DynamicData/LiveFlights.xaml.cs) | Every aircraft OpenSky reports airborne, flying across the map at a speed you set; hover one for its callsign, altitude and trail | `DynamicSource` |
 |  | [GPS Navigation](Samples/DynamicData/GpsNavigation.xaml.cs) | A car drives a recorded GPS route to the Empire State Building, the camera following and turning with it, or holding still over the whole route | `DynamicSource.SetLine` |
-|  | [Weather Radar](Samples/DynamicData/WeatherRadar.xaml.cs) | The latest US radar composite over the basemap, looping through the last half hour | `GeoImageRasterTileSource` |
-|  | [Weather Grids](Samples/DynamicData/WeatherGrids.xaml.cs) | Two NDFD forecasts over the US: sky cover played hour by hour - drag through the hours or switch color ramps - and surface wind as streaming particles or arrows | `InMemoryGridSource` |
+|  | [Weather Radar, Grids and Alerts](Samples/DynamicData/WeatherRadarGridsAndAlerts.xaml.cs) | US weather as layers that stack: the radar loop, sky cover and wind forecasts, NOAA's warnings and station temperatures | `GeoImageRasterTileSource` |
 | 3D & Camera | [Buildings in 3D](Samples/3DAndCamera/BuildingsIn3D.xaml.cs) | Manhattan's buildings standing up from the basemap style on a map that opens tilted over Fifth Avenue and Central Park; switch between the light and the dark theme | `TiltAngle` |
 |  | [Terrain and Hillshade](Samples/3DAndCamera/TerrainAndHillshade.xaml.cs) | Aerial imagery draped over Mount Rainier's terrain, or a vector map of the same ground shaded by a hillshade layer; click two points for an elevation profile along the ground | `MapStyle.SetTerrain` |
 |  | [Lane-Level Navigation](Samples/3DAndCamera/LaneLevelNavigation.xaml.cs) | An in-car view driving 3.7 km through the Wolfsburg OpenDRIVE HD map: every surveyed lane and its paint, a follow camera, the basemap's buildings, and a card with the current lane and the distance to the next lane change | `FeatureSourceVectorTileSource` |
