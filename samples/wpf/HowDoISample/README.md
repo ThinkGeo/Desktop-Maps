@@ -1,6 +1,6 @@
 # The How Do I Gallery for WPF
 
-One WPF app with a menu of 61 samples, each covering one kind of task a ThinkGeo map can do, with its
+One WPF app with a menu of 60 samples, each covering one kind of task a ThinkGeo map can do, with its
 source beside the map. Every sample draws its map on the GPU, from a style document, through
 `GpuBasemap` - `ThinkGeo.UI.Wpf` and `ThinkGeo.Gpu` **15.1.0**.
 
@@ -46,8 +46,7 @@ source beside the map. Every sample draws its map on the GPU, from a style docum
 | Map Navigation | [Map Navigation](Samples/MapNavigation/MapNavigation.xaml.cs) | Pan, zoom, rotate and tilt around the Empire State Building with the mouse, touch or code - zoom in and out, to a typed scale, to a layer's extent or to a point, rotate with a slider, make the wheel stop at printed-map scales, choose what a resize keeps - and watch the map's events arrive in a log | `ZoomToAsync` |
 |  | [Restrict Map Extent](Samples/MapNavigation/RestrictMapExtent.xaml.cs) | Pan, zoom and tilt inside a red box over downtown Dallas: RestrictExtent keeps the view inside it, MaximumScale and MinimumScale hold the zoom between 1:2,000 and 1:50,000, and each can be switched off | `RestrictExtent` |
 |  | [Overview Map](Samples/MapNavigation/OverviewMap.xaml.cs) | A small overview map whose red frame follows and turns with the main map's view; click the overview to recenter the main map there | `CurrentExtentChanged` |
-| Markers & Popups | [Markers](Samples/MarkersAndPopups/Markers.xaml.cs) | Click the map to add a marker, drag one to move it, click one to remove it, beside a marker whose content is an animated WPF control - and tilt the map, the markers keep their ground position | `SimpleMarkerOverlay` |
-|  | [Popups](Samples/MarkersAndPopups/Popups.xaml.cs) | Hotel names in popups you can turn off, and a popup that opens where you click the map with that point's latitude and longitude | `PopupOverlay` |
+| Markers & Popups | [Markers and Popups](Samples/MarkersAndPopups/MarkersAndPopups.xaml.cs) | Frisco's hotels as markers that open a popup with their data; add, drag and remove markers, one of them an animated WPF control, and tilt the map - they keep their ground points | `SimpleMarkerOverlay` |
 |  | [Cluster Markers](Samples/MarkersAndPopups/ClusterMarkers.xaml.cs) | Points clustered into markers recomputed for the view: zoom and the clusters split, click one to zoom into it | `SimpleMarkerOverlay` |
 | Map Tools & Adornments | [Map Tool Controls](Samples/MapToolsAndAdornments/MapToolControls.xaml.cs) | Turn the map's built-in tools on and off - pan zoom bar, logo, mouse coordinates - format the coordinates, and read how MapTools differ from adornment layers and the measure overlay | `MapTools` |
 |  | [Drag/Resize Adornments](Samples/MapToolsAndAdornments/DragResizeAdornments.xaml.cs) | Let the user drag and resize the scale line, scale bar, logo, legend and a compass showing true north and magnetic north | `AdornmentLayer` |
@@ -83,7 +82,7 @@ source beside the map. Every sample draws its map on the GPU, from a style docum
 | [`Samples`](Samples) | The samples. Each one is a XAML page and its code-behind, in a folder named after its group: *3D & Camera > Terrain and Hillshade* is `Samples/3DAndCamera/TerrainAndHillshade.xaml.cs`. |
 | [`Shell`](Shell) | The menu, the search, the code pane and the start pages. The menu is the list in [`Shell/SampleCatalog.cs`](Shell/SampleCatalog.cs). |
 | [`Data`](Data) | The sample data, copied to the output folder. |
-| [`samples.json`](samples.json) | The menu as JSON, for the documentation and for AI assistants. It is written from the catalog by running the gallery with `--export-catalog <folder>`. |
+| [`samples.json`](samples.json) | The menu as JSON, for the documentation and for AI assistants. It is written from the catalog by running the gallery with `--export-catalog <folder>`; `--sample <name>` opens the gallery on one sample, by its class name or title. |
 
 ## Building it
 

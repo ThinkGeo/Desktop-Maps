@@ -276,14 +276,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI
             // into Markers (its map tilts; one of its markers has an animated WPF control
             // as Content); "Text Marker" was a subset of Markers and Popups. "Custom Icon"
             // is the animated control Markers uses as that content, not a sample.
-            new SampleEntry("Markers & Popups", "Markers", "Markers.xaml.cs",
-                "Click the map to add a marker, drag one to move it, click one to remove it, beside a marker whose content is an animated WPF control - and tilt the map, the markers keep their ground position",
-                "SimpleMarkerOverlay", SampleDraws.StyleAndOverlay, typeof(Samples.Markers), () => new Samples.Markers(),
-                aliases: "Animated Marker, AnimatedMarker, Marker.Content, custom marker, WPF element marker, Text Marker, Markers and Popups on a Tilted Map, MarkerOverlay, MarkerDragMode, PositionChanged, MarkerDragged, remove marker"),
-            new SampleEntry("Markers & Popups", "Popups", "Popups.xaml.cs",
-                "Hotel names in popups you can turn off, and a popup that opens where you click the map with that point's latitude and longitude",
-                "PopupOverlay", SampleDraws.StyleAndOverlay, typeof(Samples.Popups), () => new Samples.Popups(),
-                aliases: "Popup, info window, callout, click to show popup, remove popup"),
+            new SampleEntry("Markers & Popups", "Markers and Popups", "MarkersAndPopups.xaml.cs",
+                "Frisco's hotels as markers that open a popup with their data; add, drag and remove markers, one of them an animated WPF control, and tilt the map - they keep their ground points",
+                "SimpleMarkerOverlay", SampleDraws.StyleAndOverlay, typeof(Samples.MarkersAndPopups), () => new Samples.MarkersAndPopups(),
+                aliases: "Markers, Popups, Animated Marker, AnimatedMarker, Marker.Content, custom marker, WPF element marker, Text Marker, Markers and Popups on a Tilted Map, MarkerOverlay, MarkerDragMode, PositionChanged, MarkerDragged, remove marker, " +
+                    "Popup, PopupOverlay, info window, callout, click to show popup, remove popup"),
             // Moved from Styling: it is a SimpleMarkerOverlay with the clustering done in
             // the sample, no styling API.
             new SampleEntry("Markers & Popups", "Cluster Markers", "ClusterMarkers.xaml.cs",
@@ -584,7 +581,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
             // Pages the two provider samples show behind a radio button, not rows.
             "ThirdPartyBasemaps",
             "OtherVectorProviders",
-            // The animated icon Markers puts inside one of its markers, not a sample.
+            // The animated icon Markers and Popups puts inside one of its markers, not a sample.
             "CustomIcon",
         };
     }

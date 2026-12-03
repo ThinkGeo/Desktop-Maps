@@ -363,22 +363,12 @@
     "title": "Markers & Popups",
     "children": [
       {
-        "id": "Markers",
-        "title": "Markers",
-        "description": "Click the map to add a marker, drag one to move it, click one to remove it, beside a marker whose content is an animated WPF control - and tilt the map, the markers keep their ground position",
-        "source": "Samples/MarkersAndPopups/Markers",
+        "id": "MarkersAndPopups",
+        "title": "Markers and Popups",
+        "description": "Frisco's hotels as markers that open a popup with their data; add, drag and remove markers, one of them an animated WPF control, and tilt the map - they keep their ground points",
+        "source": "Samples/MarkersAndPopups/MarkersAndPopups",
         "keyApi": "SimpleMarkerOverlay",
-        "aliases": "Animated Marker, AnimatedMarker, Marker.Content, custom marker, WPF element marker, Text Marker, Markers and Popups on a Tilted Map, MarkerOverlay, MarkerDragMode, PositionChanged, MarkerDragged, remove marker",
-        "draws": "Style + overlay",
-        "service": ""
-      },
-      {
-        "id": "Popups",
-        "title": "Popups",
-        "description": "Hotel names in popups you can turn off, and a popup that opens where you click the map with that point's latitude and longitude",
-        "source": "Samples/MarkersAndPopups/Popups",
-        "keyApi": "PopupOverlay",
-        "aliases": "Popup, info window, callout, click to show popup, remove popup",
+        "aliases": "Markers, Popups, Animated Marker, AnimatedMarker, Marker.Content, custom marker, WPF element marker, Text Marker, Markers and Popups on a Tilted Map, MarkerOverlay, MarkerDragMode, PositionChanged, MarkerDragged, remove marker, Popup, PopupOverlay, info window, callout, click to show popup, remove popup",
         "draws": "Style + overlay",
         "service": ""
       },

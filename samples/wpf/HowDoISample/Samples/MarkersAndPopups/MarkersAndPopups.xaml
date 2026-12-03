@@ -1,16 +1,38 @@
-<UserControl x:Class="ThinkGeo.UI.Wpf.HowDoI.Samples.Markers"
+<UserControl x:Class="ThinkGeo.UI.Wpf.HowDoI.Samples.MarkersAndPopups"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
              xmlns:thinkGeoUi="clr-namespace:ThinkGeo.UI.Wpf;assembly=ThinkGeo.UI.Wpf"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <!-- The hotels drawn by the map itself, as dots: each marker's tip sits on its dot,
+             tilted or not. -->
+        <sys:String x:Key="HotelsStyle" xml:space="preserve">{
+  "layers": [
+    { "type": "circle",
+      "source-layer": "Hotels",
+      "paint": {
+          "circle-radius": 4,
+          "circle-color": "#FF5252",
+          "circle-stroke-color": "#FFFFFF",
+          "circle-stroke-width": 1 }
+    }
+  ]
+}</sys:String>
+    </UserControl.Resources>
+
     <DockPanel LastChildFill="True">
         <Border DockPanel.Dock="Right" Style="{DynamicResource Shell.SamplePanel}">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top">
-                    <TextBlock Text="Mouse" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock Text="Frisco's hotels as markers" FontWeight="SemiBold" Margin="0,8,0,4"/>
+                    <TextBlock FontSize="11" TextWrapping="Wrap"
+                               Text="Click a marker and a popup opens on it with its data: a hotel's name, address and rooms, or a marker's own latitude and longitude."/>
+
+                    <TextBlock Text="Mouse" FontWeight="SemiBold" Margin="0,14,0,4"/>
                     <RadioButton x:Name="AddMode" Content="Click the map to add a marker" IsChecked="True" Margin="0,2"
                                  Checked="Mode_Checked"/>
                     <RadioButton x:Name="DragMode" Content="Drag a marker to move it" Margin="0,2"
@@ -18,21 +40,22 @@
                     <RadioButton x:Name="RemoveMode" Content="Click a marker to remove it" Margin="0,2"
                                  Checked="Mode_Checked"/>
 
-                    <TextBlock Text="Tilt" FontWeight="SemiBold" Margin="0,14,0,6"/>
+                    <TextBlock Text="Tilt" FontWeight="SemiBold" Margin="0,14,0,4"/>
                     <Slider Maximum="60" Value="{Binding TiltAngle, ElementName=Map, Mode=TwoWay}"/>
+                    <TextBlock FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"
+                               Text="Markers and popups keep their ground points under perspective."/>
 
-                    <TextBlock Text="Any WPF element" FontWeight="SemiBold" Margin="0,14,0,6"/>
+                    <TextBlock Text="Any WPF element" FontWeight="SemiBold" Margin="0,14,0,4"/>
                     <TextBlock FontSize="11" TextWrapping="Wrap"
-                               Text="The pulsing red dot is a marker whose Content is a WPF control with its own storyboard, instead of an image."/>
+                               Text="The pulsing dot is a marker whose Content is a WPF control with its own storyboard, instead of an image."/>
                     <CheckBox x:Name="Animate" Content="Animate it" IsChecked="True" Margin="0,6,0,0"
                               Checked="Animate_Changed" Unchecked="Animate_Changed"/>
 
-                    <TextBlock Text="Marker events" FontWeight="SemiBold" Margin="0,14,0,6"/>
+                    <TextBlock Text="Marker events" FontWeight="SemiBold" Margin="0,14,0,4"/>
                 </StackPanel>
                 <ListBox x:Name="LogListBox" ItemsSource="{Binding LogMessages}" FontSize="11"/>
             </DockPanel>
         </Border>
-
         <thinkGeoUi:MapView x:Name="Map" Loaded="Map_Loaded" MapClick="Map_MapClick"/>
     </DockPanel>
 </UserControl>
