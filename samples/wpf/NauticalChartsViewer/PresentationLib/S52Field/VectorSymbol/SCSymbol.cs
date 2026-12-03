@@ -1,5 +1,5 @@
 ﻿
-namespace ThinkGeo.MapSuite
+namespace NauticalChartsViewer.PresentationLib
 {
     internal class SCSymbol : S52BaseSymbol
     {

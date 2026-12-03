@@ -73,7 +73,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
             // Set the hotel collection as the data source of the list box
             lsbHotels.DataSource = hotels;
-            //lsbHotels.ValueMember = "Name";
             lsbHotels.DisplayMember = "Name";
 
             // Refresh and redraw the map

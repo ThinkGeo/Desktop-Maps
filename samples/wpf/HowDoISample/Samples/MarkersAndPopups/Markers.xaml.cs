@@ -6,6 +6,7 @@ using System.Windows.Media.Imaging;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -21,7 +22,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private readonly DynamicSource _centerDot = new DynamicSource();
 
         private int _logIndex;
-        private bool _initialized;
 
         public ObservableCollection<string> LogMessages { get; } = new ObservableCollection<string>();
 
@@ -31,11 +31,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             DataContext = this;
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
 
             // Tilt with the right mouse button or the slider: a marker stays on its ground point under perspective.
@@ -105,7 +102,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void Mode_Checked(object sender, RoutedEventArgs e)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
 
             _markerOverlay.DragMode = DragMode.IsChecked == true ? MarkerDragMode.Drag : MarkerDragMode.None;
         }

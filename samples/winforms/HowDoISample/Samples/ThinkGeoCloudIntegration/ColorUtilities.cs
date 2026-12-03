@@ -92,8 +92,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             // Create a new collection to hold the colors generated
             var colors = new Collection<GeoColor>();
 
-            // Show a loading graphic to let users know the request is running
-            // loadingImage.Visibility = Visibility.Visible;
             // Generate colors based on the selected 'color type'
             if (cboColorType.SelectedItem != null)
                 switch (cboColorType.SelectedItem.ToString())
@@ -123,13 +121,11 @@ namespace ThinkGeo.UI.WinForms.HowDoI
                         colors = await GetTetradColors(numberOfColors);
                         break;
                     case "Triad":
-                        // Get a family of colors based on a harmonious tried of hues
+                        // Get a family of colors based on a harmonious triad of hues
                         colors = await GetTriadColors(numberOfColors);
                         break;
                 }
 
-            // Hide the loading graphic
-            //loadingImage.Visibility = Visibility.Hidden;
             return colors;
         }
 
@@ -422,7 +418,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         }
 
         /// <summary>
-        /// Get a family of colors based on a harmonious tried of hues
+        /// Get a family of colors based on a harmonious triad of hues
         /// </summary>
         private async Task<Collection<GeoColor>> GetTriadColors(int numberOfColors)
         {
@@ -553,7 +549,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
                         txtColorCategoryDescription.Text = "Get a family of colors\r\nbased on a harmonious tetrad of hues";
                         break;
                     case "Triad":
-                        txtColorCategoryDescription.Text = "Get a family of colors\r\nbased on a harmonious tried of hues";
+                        txtColorCategoryDescription.Text = "Get a family of colors\r\nbased on a harmonious triad of hues";
                         break;
                 }
             }

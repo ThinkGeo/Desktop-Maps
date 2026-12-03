@@ -1,7 +1,7 @@
 ﻿using System;
 using ThinkGeo.Core;
 
-namespace ThinkGeo.MapSuite
+namespace NauticalChartsViewer.PresentationLib
 {
     public class ColorEntry
     {

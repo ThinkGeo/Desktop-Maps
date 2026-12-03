@@ -97,9 +97,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI
             var markdown = new StringBuilder();
             markdown.AppendLine("## Which gallery?");
             markdown.AppendLine();
-            markdown.AppendLine("This gallery builds for .NET Framework 4.8 and .NET 8, and shows the classic API: LayerOverlay, FeatureLayer, ZoomLevelSet and the Style classes. Use it when your application runs on .NET Framework, or keeps code built on those classes.");
+            markdown.AppendLine("This gallery builds for .NET Framework 4.8 and .NET 10, and shows the classic API: LayerOverlay, FeatureLayer, ZoomLevelSet and the Style classes. Use it when your application runs on .NET Framework, or keeps code built on those classes.");
             markdown.AppendLine();
-            markdown.AppendLine("Starting on .NET 8 or later? Open the ThinkGeo 15 gallery (HowDoISample) instead: it draws the map from a style document, with tilt, terrain and the globe.");
+            markdown.AppendLine("Starting a new application? Use the ThinkGeo 15 style-document API, which runs on .NET 8 or later, and open the ThinkGeo 15 gallery (HowDoISample, which builds for .NET 10) instead: it draws the map from a style document, with tilt, terrain and the globe.");
             markdown.AppendLine();
             markdown.AppendLine("## Category Tables");
             foreach (var category in sampleCatalog.GroupBy(e => e.Category))

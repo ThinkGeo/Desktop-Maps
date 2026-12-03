@@ -7,15 +7,15 @@ namespace NauticalChartsViewer
     internal class WorldMapShowingMenuItemMessageHandler : MenuItemMessageHandler
     {
         private const string thinkGeoCloudMapsOverlayName = "ThinkGeoCloudMapsOverlay";
-        private const string thinkGeoCloudClientId = "USlbIyO5uIMja2y0qoM21RRM6NBXUad4hjK3NBD6pD0~";
-        private const string thinkGeoCloudClientSecret = "f6OJsvCDDzmccnevX55nL7nXpPDXXKANe5cN6czVjCH0s8jhpCH-2A~~";
+        private const string thinkGeoCloudClientId = "AOf22-EmFgIEeK4qkdx5HhwbkBjiRCmIDbIYuP8jWbc~";
+        private const string thinkGeoCloudClientSecret = "xK0pbuywjaZx4sqauaga8DMlzZprz0qQSjLTow90EhBx5D8gFd2krw~~";
 
         public async override void Handle(Window owner, MapView map, MenuItemMessage message)
         {
             /*===========================================
-               Backgrounds for this sample are powered by ThinkGeo Cloud Maps and require
-               a Client ID and Secret. These were sent to you via email when you signed up
-               with ThinkGeo, or you can register now at https://cloud.thinkgeo.com.
+               Backgrounds for this sample are powered by ThinkGeo Cloud Maps. The Client ID
+               and Secret above are shared ThinkGeo sample keys; get your own at
+               https://cloud.thinkgeo.com.
             ===========================================*/
             ThinkGeoCloudRasterMapsOverlay backgroundOverlay;
             if (map.Overlays.Contains(thinkGeoCloudMapsOverlayName))
@@ -25,7 +25,7 @@ namespace NauticalChartsViewer
             else
             {
                 backgroundOverlay = new ThinkGeoCloudRasterMapsOverlay(thinkGeoCloudClientId, thinkGeoCloudClientSecret);
-                map.Overlays.Insert(0, backgroundOverlay);
+                map.Overlays.Insert(0, thinkGeoCloudMapsOverlayName, backgroundOverlay);
             }
 
             backgroundOverlay.IsVisible = true;

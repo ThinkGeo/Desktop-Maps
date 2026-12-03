@@ -7,7 +7,7 @@
              mc:Ignorable="d" d:DesignHeight="450" d:DesignWidth="800">
 
     <Grid>
-        <thinkGeoUi:MapView x:Name="MainMap" SizeChanged="MainMap_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="MainMap" Loaded="MainMap_Loaded" SizeChanged="MainMap_SizeChanged"/>
 
         <Border BorderBrush="#FF333333" BorderThickness="5" CornerRadius="6" Margin="8" Width="220" Height="220"
                 HorizontalAlignment="Left" VerticalAlignment="Bottom" ToolTip="Click to move the main map there">
@@ -18,7 +18,7 @@
             <StackPanel>
                 <TextBlock FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8"
                            Text="The red frame on the overview follows the main map's view and turns with it. Click the overview to move the main map there."/>
-                <Button x:Name="CompassButton" HorizontalAlignment="Left" Padding="6,2" Click="CompassButton_Click">
+                <Button HorizontalAlignment="Left" Padding="6,2" Click="CompassButton_Click">
                     <StackPanel Orientation="Horizontal">
                         <!-- The icon is black; used as a mask over a light fill it reads on the dark card. -->
                         <Rectangle Width="18" Height="18" Fill="#E7E9EC" RenderTransformOrigin="0.5,0.5">

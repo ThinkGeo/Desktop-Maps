@@ -169,14 +169,14 @@ namespace NauticalChartsViewer
             IsProgressBarVisible = false;
             if (!e.Cancelled && e.Error == null)
             {
-                MessageBox.Show("Symbol file creating completed.", string.Empty, MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Symbol file created.", string.Empty, MessageBoxButton.OK, MessageBoxImage.Information);
                 Messenger.Default.Send(new WindowStateMessage(S57WindowState.Close), "SymbolsCreatingWindow");
             }
             else if (e.Error != null)
             {
                 if (e.Error is XmlException)
                 {
-                    MessageBox.Show("An exception occurred during creating symbol file.", string.Empty, MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("An exception occurred while creating the symbol file.", string.Empty, MessageBoxButton.OK, MessageBoxImage.Error);
                 }
                 else
                 {

@@ -8,7 +8,6 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
 using System.Windows.Threading;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
@@ -25,11 +24,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private const string Title = "Frisco Mosquito Report - 5/5/2020";
 
         private readonly DispatcherTimer _applyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
-        private bool _initialized;
         private PrinterInteractiveOverlay _printerOverlay;
         private MapPrinterLayoutAsyncLayer _mapPrinterLayer;
         private LegendPrinterLayoutAsyncLayer _legendLayer;
-        private RectangleShape _cityExtent;
 
         public PrintTheMap()
         {
@@ -38,11 +35,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _applyTimer.Tick += async (_, _) => { _applyTimer.Stop(); await ApplyStyleAsync(); };
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-            _initialized = true;
-
             // The map shows a sheet of paper, and zooms in the steps a printed page is read at.
             Map.MapUnit = GeographyUnit.Meter;
             Map.ZoomScales = new PrinterZoomLevelSet(GeographyUnit.Meter, PrinterLayoutHelper.GetPointsPerGeographyUnit(GeographyUnit.Meter)).GetScales();
@@ -50,7 +44,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             var cityLimits = new ShapeFileFeatureSource(SampleShared.Shapefile("FriscoCityLimits.shp")) { ProjectionConverter = new ProjectionConverter(2276, 3857) };
             cityLimits.Open();
-            _cityExtent = cityLimits.GetBoundingBox();
+            var cityExtent = cityLimits.GetBoundingBox();
             cityLimits.Close();
 
             // The sheet is drawn on screen to show where the paper is; it is not printed.
@@ -60,7 +54,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             };
             _printerOverlay = new PrinterInteractiveOverlay { IsEditable = true };
             _printerOverlay.PrinterLayoutAsyncLayers.Add(pageLayer);
-            var page = CreatePage(pageLayer, MapLayers(), LegendItems(), _cityExtent, Title);
+            var page = CreatePage(pageLayer, MapLayers(), LegendItems(), cityExtent, Title);
             foreach (var layer in page.Layers)
             {
                 _printerOverlay.PrinterLayoutAsyncLayers.Add(layer);
@@ -81,7 +75,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void StyleEditor_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
 
             _applyTimer.Stop();
             _applyTimer.Start();
@@ -111,7 +105,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             }
             catch (Exception ex)
             {
-                Status.Foreground = Brushes.Salmon;
                 Status.Text = ex.Message.Split('\n')[0].TrimEnd('\r');
             }
         }
@@ -120,35 +113,30 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         {
             try
             {
+                var saveFileDialog = new Microsoft.Win32.SaveFileDialog
+                {
+                    Filter = "PDF Document|*.pdf",
+                    FileName = "FriscoMosquitoReport.pdf",
+                    InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)
+                };
+                if (saveFileDialog.ShowDialog() != true) return;
+
+                // Each PDF page takes the size of its page's sheet.
                 var document = new PrinterLayoutDocument();
                 document.Pages.Add(PageOnScreen());
-                await ExportAsync(document, "FriscoMosquitoReport.pdf");
+                Status.Text = $"Writing {document.Pages.Count} page(s)...";
+                using (var stream = File.Create(saveFileDialog.FileName))
+                {
+                    await document.ExportPdfAsync(stream);
+                }
+                Status.Text = "Saved " + saveFileDialog.FileName;
+
+                Process.Start(new ProcessStartInfo(saveFileDialog.FileName) { UseShellExecute = true });
             }
             catch (Exception ex)
             {
                 Status.Text = ex.Message;
             }
-        }
-
-        private async Task ExportAsync(PrinterLayoutDocument document, string fileName)
-        {
-            var saveFileDialog = new Microsoft.Win32.SaveFileDialog
-            {
-                Filter = "PDF Document|*.pdf",
-                FileName = fileName,
-                InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)
-            };
-            if (saveFileDialog.ShowDialog() != true) return;
-
-            // Each PDF page takes the size of its page's sheet.
-            Status.Text = $"Writing {document.Pages.Count} page(s)...";
-            using (var stream = File.Create(saveFileDialog.FileName))
-            {
-                await document.ExportPdfAsync(stream);
-            }
-            Status.Text = "Saved " + saveFileDialog.FileName;
-
-            Process.Start(new ProcessStartInfo(saveFileDialog.FileName) { UseShellExecute = true });
         }
 
         /// <summary>
@@ -220,7 +208,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         /// <summary>
         /// One page: the title, the map of the extent, its legend and scale bar, and the table of trap sites.
-        /// Positions are in inches from the centre of the sheet.
+        /// Positions are in inches from the center of the sheet.
         /// </summary>
         private static PrinterLayoutPage CreatePage(PagePrinterLayoutAsyncLayer sheet, IEnumerable<LayerBase> mapLayers, IEnumerable<LegendItem> legendItems, RectangleShape mapExtent, string title)
         {

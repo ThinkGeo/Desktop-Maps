@@ -7,7 +7,7 @@
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <thinkGeoUi:MapView x:Name="Map" SizeChanged="Map_SizeChanged" MapClick="Map_MapClick"/>
+        <thinkGeoUi:MapView x:Name="Map" Loaded="Map_Loaded" MapClick="Map_MapClick"/>
         <Image x:Name="LoadingImage" Height="64" Width="64" Visibility="Visible" Source="..\..\Resources\loading.png"/>
 
         <Border Style="{DynamicResource Shell.MapCard}" Margin="72,12,12,12"

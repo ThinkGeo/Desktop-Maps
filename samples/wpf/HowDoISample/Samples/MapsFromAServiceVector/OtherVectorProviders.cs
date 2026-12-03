@@ -1,11 +1,8 @@
-using System;
-
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
     /// The keyed vector-tile providers - Mapbox, Esri, TomTom, MapTiler, Stadia, AWS - as a
-    /// page of their style URLs. A page rather than a map: without your key most of them
-    /// draw nothing.
+    /// page of their style URLs, since most of them draw nothing without your own key.
     /// </summary>
     public class OtherVectorProviders : MarkdownDocumentViewer
     {

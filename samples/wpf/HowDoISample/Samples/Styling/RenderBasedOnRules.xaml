@@ -12,7 +12,9 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } },
+      "paint": {
+          "background-color": "#1F2226" }
+    },
 
     { "type": "fill",
       "source-layer": "Countries02",
@@ -32,7 +34,9 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } },
+      "paint": {
+          "background-color": "#1F2226" }
+    },
 
     { "type": "fill",
       "source-layer": "Countries02",
@@ -52,7 +56,9 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } },
+      "paint": {
+          "background-color": "#1F2226" }
+    },
 
     { "type": "fill",
       "source-layer": "Countries02",
@@ -75,7 +81,9 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } },
+      "paint": {
+          "background-color": "#1F2226" }
+    },
 
     { "type": "fill",
       "source-layer": "Countries02",
@@ -94,11 +102,15 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } },
+      "paint": {
+          "background-color": "#1F2226" }
+    },
 
     { "type": "fill",
       "source-layer": "Countries02",
-      "paint": { "fill-color": "rgba(233,232,214,0.8)" } },
+      "paint": {
+          "fill-color": "rgba(233,232,214,0.8)" }
+    },
 
     { "type": "line",
       "source-layer": "Countries02",
@@ -117,7 +129,8 @@
           "text-field": ["get", "ISO_3DIGIT"],
           "text-font": ["Noto Sans Bold"],
           "text-size": 11 },
-      "paint": { "text-color": "#5A5A50" }
+      "paint": {
+          "text-color": "#5A5A50" }
     },
 
     { "type": "symbol",
@@ -129,7 +142,8 @@
           "text-size": ["step", ["zoom"],
               12,
               6, 15] },
-      "paint": { "text-color": "#333333" }
+      "paint": {
+          "text-color": "#333333" }
     }
   ]
 }</sys:String>
@@ -141,18 +155,18 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"/>
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel.Wide}">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Text="style.json - pick a rule, or edit it; the map follows"
                            FontWeight="SemiBold" FontSize="11.5" Margin="0,6,0,4"/>
                 <StackPanel DockPanel.Dock="Top" Margin="0,0,0,4">
-                    <RadioButton x:Name="MatchRule" Content="Values - match" Tag="RuleMatch" IsChecked="True" Checked="Rule_Checked"/>
-                    <RadioButton x:Name="StepRule" Content="Ranges - step" Tag="RuleStep" Checked="Rule_Checked"/>
-                    <RadioButton x:Name="FilterRule" Content="Only what passes - filter" Tag="RuleFilter" Checked="Rule_Checked"/>
-                    <RadioButton x:Name="CaseRule" Content="Any condition - case" Tag="RuleCase" Checked="Rule_Checked"/>
-                    <RadioButton x:Name="ZoomRule" Content="By zoom level - minzoom, maxzoom and zoom" Tag="RuleZoom" Checked="Rule_Checked"/>
+                    <RadioButton Content="Values - match" Tag="RuleMatch" IsChecked="True" Checked="Rule_Checked"/>
+                    <RadioButton Content="Ranges - step" Tag="RuleStep" Checked="Rule_Checked"/>
+                    <RadioButton Content="Only what passes - filter" Tag="RuleFilter" Checked="Rule_Checked"/>
+                    <RadioButton Content="Any condition - case" Tag="RuleCase" Checked="Rule_Checked"/>
+                    <RadioButton Content="By zoom level - minzoom, maxzoom and zoom" Tag="RuleZoom" Checked="Rule_Checked"/>
                 </StackPanel>
                 <TextBlock x:Name="Status" DockPanel.Dock="Bottom" FontSize="11" Margin="0,4,0,6"
                            TextWrapping="Wrap" Foreground="LightGreen"/>

@@ -17,7 +17,7 @@ namespace ThinkGeo.UI.WinForms.Serialization;
 /// <c>AzureMapsRasterOverlay.SubscriptionKey</c>, event subscriptions, or the subclass identity
 /// of a <c>ProjectionConverter</c> (a <c>GdalProjectionConverter</c> round-trips as a plain
 /// <c>Projection</c> built from the same SRID).</para>
-/// <para>See <c>tools/README.md</c> for the full known-loss list and tested coverage.</para>
+/// <para>See <c>tools/ThinkGeo.Serialization/README.md</c> for the full known-loss list and tested coverage.</para>
 /// <example>
 /// <code>
 /// var json = MapSerializer.Serialize(mapView);

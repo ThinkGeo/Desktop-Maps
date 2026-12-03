@@ -6,20 +6,16 @@ using System.Threading.Tasks;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// Tiles served off disk with no network: an MBTiles or PMTiles archive, vector or
-    /// raster, or a plain folder of z/x/y images. Opening the archive is one line; a
-    /// vector archive brings a style document that says how to draw it - or shows as
-    /// bare geometry without one - and a raster archive is the picture itself.
+    /// Draw tiles served off disk with no network: an MBTiles or PMTiles archive, vector or raster, or a folder of z/x/y images.
     /// </summary>
     public partial class OfflineTiles
     {
-        private bool _ready;
+        private IDisposable _tiles;
 
         public OfflineTiles()
         {
@@ -27,22 +23,19 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Map.MapUnit = GeographyUnit.Meter;
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_ready || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _ready = true;
             await ShowChosenAsync();
         }
 
         private async void Archive_Checked(object sender, RoutedEventArgs e)
         {
-            if (_ready) await ShowChosenAsync();
+            if (IsLoaded) await ShowChosenAsync();
         }
 
         /// <summary>
-        /// A different archive is a different basemap - nothing carries over - so each
-        /// choice is a new one, opened at the archive's own extent.
+        /// A different archive is a new basemap, opened on the archive's own bounds. The basemap
+        /// it replaces is disposed, and so is the archive it drew from, which the basemap does not own.
         /// </summary>
         private async Task ShowChosenAsync()
         {
@@ -51,15 +44,19 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 : Visibility.Collapsed;
             try
             {
-                var (tiles, style, extent) = await OpenChosenAsync();
+                var (tiles, style, bounds) = await OpenChosenAsync();
+                var previous = Map.Basemap;
+                var previousTiles = _tiles;
                 Map.Basemap = new GpuBasemap(style);
-                Map.CurrentExtent = extent;
+                _tiles = tiles;
+                previous?.Dispose();
+                previousTiles?.Dispose();
+                Map.CenterPoint = bounds.GetCenterPoint();
+                Map.CurrentScale = MapUtil.GetScale(Map.MapUnit, bounds, Map.MapWidth, Map.MapHeight);
                 Status.Text = tiles.GetType().Name;
             }
             catch (Exception exception)
             {
-                // The archives come from the HowDoI sample repo; without them there is
-                // nothing to draw, and saying so beats an empty window.
                 Status.Text = "Unavailable: " + exception.Message.Split('\n')[0];
             }
 
@@ -67,20 +64,28 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         }
 
         /// <summary>The line that differs: which class reads which archive.</summary>
-        private async Task<(object Tiles, MapStyle Style, RectangleShape Extent)> OpenChosenAsync()
+        private async Task<(IDisposable Tiles, MapStyle Style, RectangleShape Bounds)> OpenChosenAsync()
         {
             if (SrcVectorMbTiles.IsChecked == true)
             {
-                var tiles = new MbTilesVectorTileSource(Data("Mbtiles", "maplibre.mbtiles"));
+                var tiles = new MbTilesVectorTileSource(Path.Combine(AppContext.BaseDirectory, "Data", "Mbtiles", "maplibre.mbtiles"));
                 await tiles.OpenAsync();
-                return (tiles, VectorStyle(Data("Mbtiles", "style.json"), tiles), tiles.GetBoundingBox());
+                // The archive's own style document, or - with the box unchecked - the default
+                // look, which draws every layer of the archive by its geometry.
+                var style = ApplyStyle.IsChecked == true
+                    ? new MapStyle().AddStyle(Path.Combine(AppContext.BaseDirectory, "Data", "Mbtiles", "style.json"), tiles)
+                    : new MapStyle().AddVectorTiles(tiles);
+                return (tiles, style, tiles.GetBoundingBox());
             }
 
             if (SrcVectorPmTiles.IsChecked == true)
             {
-                var tiles = new PmTilesVectorTileSource(Data("Pmtiles", "frisco.pmtiles"));
+                var tiles = new PmTilesVectorTileSource(Path.Combine(AppContext.BaseDirectory, "Data", "Pmtiles", "frisco.pmtiles"));
                 await tiles.OpenAsync();
-                return (tiles, VectorStyle(Data("Pmtiles", "style.json"), tiles), tiles.GetBoundingBox());
+                var style = ApplyStyle.IsChecked == true
+                    ? new MapStyle().AddStyle(Path.Combine(AppContext.BaseDirectory, "Data", "Pmtiles", "style.json"), tiles)
+                    : new MapStyle().AddVectorTiles(tiles);
+                return (tiles, style, tiles.GetBoundingBox());
             }
 
             // The raster archives are opened before they are handed over: open is where
@@ -88,51 +93,34 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             // instead of asking for levels the file does not have.
             if (SrcRasterMbTiles.IsChecked == true)
             {
-                var tiles = new MbTilesRasterTileSource(Data("Mbtiles", "test.mbtiles"));
+                var tiles = new MbTilesRasterTileSource(Path.Combine(AppContext.BaseDirectory, "Data", "Mbtiles", "test.mbtiles"));
                 await tiles.OpenAsync();
                 return (tiles, new MapStyle().AddRaster(tiles), MaxExtents.SphericalMercator);
             }
 
             if (SrcRasterPmTiles.IsChecked == true)
             {
-                var tiles = new PmTilesRasterTileSource(Data("Pmtiles", "stamen_toner.pmtiles"));
+                var tiles = new PmTilesRasterTileSource(Path.Combine(AppContext.BaseDirectory, "Data", "Pmtiles", "stamen_toner.pmtiles"));
                 await tiles.OpenAsync();
                 return (tiles, new MapStyle().AddRaster(tiles), MaxExtents.SphericalMercator);
             }
 
-            // The shape any tile writer produces: z/x/y image files. This folder came
-            // out of QGIS as JPEGs and stops at zoom 5; it ships zipped and is unpacked
-            // once into the user's own folder, since the application folder may be
-            // read-only.
+            // A QGIS export of JPEGs that stops at zoom 5. It ships zipped and is unpacked once
+            // into the user's own folder, since the application folder may be read-only.
             var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "ThinkGeo", "HowDoI", "OfflineTiles", "OSM_Tiles_z0-z5_Created_By_QGIS");
             if (!Directory.Exists(folder))
             {
-                ZipFile.ExtractToDirectory(Data("OSM_Tiles_z0-z5_Created_By_QGIS.zip"), folder);
+                ZipFile.ExtractToDirectory(Path.Combine(AppContext.BaseDirectory, "Data", "OSM_Tiles_z0-z5_Created_By_QGIS.zip"), folder);
             }
 
             var files = new FolderRasterTileSource(folder, ".jpg", maxZoom: 5);
             return (files, new MapStyle().AddRaster(files), MaxExtents.SphericalMercator);
         }
-
-        /// <summary>
-        /// The archive's own style document, or - with the box unchecked - the default
-        /// look, which draws every layer of the archive by its geometry.
-        /// </summary>
-        private MapStyle VectorStyle(string stylePath, IVectorTileSource tiles)
-        {
-            return ApplyStyle.IsChecked == true
-                ? new MapStyle().AddStyle(stylePath, tiles)
-                : new MapStyle().AddVectorTiles(tiles);
-        }
-
-        private static string Data(params string[] path) =>
-            Path.Combine(AppContext.BaseDirectory, "Data", Path.Combine(path));
     }
 
     /// <summary>
-    /// A folder of z/x/y image files as a tile source. There is no SDK class for this
-    /// because there is nothing to it: the contract is one method.
+    /// A folder of z/x/y image files as a tile source: a RasterTileSource only has to return each tile's bytes.
     /// </summary>
     internal sealed class FolderRasterTileSource : RasterTileSource
     {

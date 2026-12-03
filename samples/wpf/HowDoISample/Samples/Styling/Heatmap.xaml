@@ -61,7 +61,7 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"/>
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel.Wide}">
             <DockPanel>
@@ -74,7 +74,7 @@
 
                 <TextBlock DockPanel.Dock="Top" Text="SetHeatmapPaint - a runtime call, nothing rebuilt"
                            FontWeight="SemiBold" FontSize="11.5" Margin="0,6,0,2"/>
-                <Grid DockPanel.Dock="Top" Margin="0,0,0,0">
+                <Grid DockPanel.Dock="Top">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
@@ -104,9 +104,9 @@
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,4,0,0">
                     <TextBlock Text="heatmap-color" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,8,0"/>
                     <RadioButton x:Name="RampDefault" Content="MapLibre default" IsChecked="True" Checked="Ramp_Checked" Margin="0,0,8,0"/>
-                    <RadioButton x:Name="RampWarm" Content="Warm" Checked="Ramp_Checked" Margin="0,0,8,0"/>
-                    <RadioButton x:Name="RampViridis" Content="Viridis" Checked="Ramp_Checked" Margin="0,0,8,0"/>
-                    <RadioButton x:Name="RampBlueRed" Content="Blue to red" Checked="Ramp_Checked"/>
+                    <RadioButton Content="Warm" Checked="Ramp_Checked" Margin="0,0,8,0"/>
+                    <RadioButton Content="Viridis" Checked="Ramp_Checked" Margin="0,0,8,0"/>
+                    <RadioButton Content="Blue to red" Checked="Ramp_Checked"/>
                 </StackPanel>
                 <TextBlock DockPanel.Dock="Top" x:Name="PaintPreview" FontFamily="Consolas" FontSize="11"
                            TextWrapping="Wrap" Margin="0,4,0,6"/>

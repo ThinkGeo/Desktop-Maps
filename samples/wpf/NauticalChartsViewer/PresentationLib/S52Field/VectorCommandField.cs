@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Collections.ObjectModel;
 
-namespace ThinkGeo.MapSuite
+namespace NauticalChartsViewer.PresentationLib
 {
     internal class VectorCommandField
     {
@@ -30,7 +30,6 @@ namespace ThinkGeo.MapSuite
                 if (ringStartIndex == -1 && drawingIndex != -1)
                 {
                     PUSymbol singleSymbol = GetSingleSymbolWithWidth(symbolValues, penUpIndex, ref drawingIndex);
-                    //singleSymbols.Add(singleSymbol);
                     symbols.Add(singleSymbol);
                     penUpIndex = IndexOfSymbolValue(symbolValues, drawingIndex + 1, symbolValues.Count - 1, "PU");
                 }
@@ -42,27 +41,9 @@ namespace ThinkGeo.MapSuite
                 {
                     ringEndIndex = IndexOfSymbolValue(symbolValues, ringStartIndex + 1, symbolValues.Count, "PM2");
                     PMSymbol areaSymbol = GetAreaSymbol(symbolValues, ref penUpIndex, drawingIndex, ringStartIndex, ringEndIndex);
-                    //areaSymbols.Add(areaSymbol);
                     symbols.Add(areaSymbol);
                 }
             }
-
-            //// get shapes from area symbols
-            //foreach (PMSymbol areaSymbol in areaSymbols)
-            //{
-            //    AreaShape areaShape = areaSymbol.GetAreaShape(colorRef);
-            //    shapes.Add(areaShape);
-            //}
-
-            //// get shapes from single symbols
-            //foreach (PUSymbol singleSymbol in singleSymbols)
-            //{
-            //    Collection<DAIShape> singleShapes = singleSymbol.GetShapes(colorRef);
-            //    foreach (DAIShape shape in singleShapes)
-            //    {
-            //        shapes.Add(shape);
-            //    }
-            //}
 
             foreach (S52BaseSymbol symbol in symbols)
             {

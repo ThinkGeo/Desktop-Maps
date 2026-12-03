@@ -5,7 +5,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -14,18 +14,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// </summary>
     public partial class MapToolControls
     {
-        private bool _initialized;
 
         public MapToolControls()
         {
             InitializeComponent();
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
             Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Light, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
 
@@ -35,10 +31,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             Map.MapTools.MouseCoordinate.IsEnabled = true;
             Map.MapTools.MouseCoordinate.FontSize = 20;
-            Map.MapTools.MouseCoordinate.Projection = new Projection(Projection.GetSphericalMercatorProjString());
+            Map.MapTools.MouseCoordinate.Projection = new Projection(3857);
 
             Map.MapTools.PanZoomBar.IsEnabled = true;
-
 
             Map.CenterPoint = new PointShape(-10778000, 3912000);
             Map.CurrentScale = 77000;
@@ -48,7 +43,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void CoordinateType_Checked(object sender, RoutedEventArgs e)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
 
             Map.MapTools.MouseCoordinate.CustomFormatted -= MouseCoordinate_CustomFormatted;
 
@@ -62,6 +57,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                     break;
                 default:
                     Map.MapTools.MouseCoordinate.MouseCoordinateType = MouseCoordinateType.Custom;
+                    Map.MapTools.MouseCoordinate.Foreground = Brushes.Black;
                     Map.MapTools.MouseCoordinate.CustomFormatted += MouseCoordinate_CustomFormatted;
                     break;
             }
@@ -69,7 +65,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private static void MouseCoordinate_CustomFormatted(object sender, CustomFormattedMouseCoordinateMapToolEventArgs e)
         {
-            ((MouseCoordinateMapTool)sender).Foreground = new SolidColorBrush(Colors.Black);
             e.Result = $"X: {e.WorldCoordinate.X:N2}, Y: {e.WorldCoordinate.Y:N2}";
         }
     }

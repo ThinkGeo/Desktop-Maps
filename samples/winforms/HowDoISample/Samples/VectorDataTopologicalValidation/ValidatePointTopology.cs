@@ -311,7 +311,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.rdoCheckIfPointsAreTouchingPolygonBoundaries.Size = new System.Drawing.Size(381, 24);
             this.rdoCheckIfPointsAreTouchingPolygonBoundaries.TabIndex = 3;
             this.rdoCheckIfPointsAreTouchingPolygonBoundaries.TabStop = true;
-            this.rdoCheckIfPointsAreTouchingPolygonBoundaries.Text = "Points Must Be Touching Polygons Boundaries";
+            this.rdoCheckIfPointsAreTouchingPolygonBoundaries.Text = "Points Must Be Touching Polygon Boundaries";
             this.rdoCheckIfPointsAreTouchingPolygonBoundaries.UseVisualStyleBackColor = true;
             this.rdoCheckIfPointsAreTouchingPolygonBoundaries.CheckedChanged += new System.EventHandler(this.rdoCheckIfPointsAreTouchingPolygonBoundaries_CheckedChanged);
             // 

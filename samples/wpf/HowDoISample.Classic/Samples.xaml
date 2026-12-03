@@ -148,9 +148,7 @@
                                               ResizeBehavior="PreviousAndNext" ResizeDirection="Columns" x:Name="Splitter"
                                               Visibility="Collapsed"/>
 
-                                <!--<ContentControl Grid.Column="2" x:Name="SampleContent">-->
                                 <DockPanel x:Name="SampleContent" Grid.Column="0" Grid.ColumnSpan="3"></DockPanel>
-                                <!--</ContentControl>-->
 
                             </Grid>
 

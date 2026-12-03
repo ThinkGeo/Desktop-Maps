@@ -183,7 +183,7 @@ namespace NauticalChartsViewer
             {
                 if (ExistsIndexFile(IndexFileName))
                 {
-                    MessageBox.Show("Index building compeleted", string.Empty, MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("Index building completed.", string.Empty, MessageBoxButton.OK, MessageBoxImage.Information);
                     Messenger.Default.Send(new WindowStateMessage(S57WindowState.Close), "BuildIndexWindow");
                 }
                 else

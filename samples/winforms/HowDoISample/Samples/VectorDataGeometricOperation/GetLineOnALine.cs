@@ -186,7 +186,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(155, 20);
             this.label2.TabIndex = 1;
-            this.label2.Text = "Starring Offset (m):";
+            this.label2.Text = "Starting Offset (m):";
             // 
             // label1
             // 

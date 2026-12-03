@@ -5,7 +5,6 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:System="clr-namespace:System;assembly=mscorlib"
              xmlns:uc="clr-namespace:NauticalChartsViewer"
-             xmlns:local="clr-namespace:ThinkGeo.MapSuite;assembly=S52PresentationResource"
              mc:Ignorable="d"
              d:DesignHeight="460" d:DesignWidth="700">
     <UserControl.Resources>

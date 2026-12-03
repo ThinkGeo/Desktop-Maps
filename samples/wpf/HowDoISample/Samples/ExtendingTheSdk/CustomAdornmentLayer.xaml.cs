@@ -3,7 +3,6 @@ using System.Collections.ObjectModel;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
@@ -13,18 +12,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// </summary>
     public partial class CustomAdornmentLayer
     {
-        private bool _initialized;
 
         public CustomAdornmentLayer()
         {
             InitializeComponent();
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-            _initialized = true;
-
             Map.MapUnit = GeographyUnit.Meter;
             Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
 
@@ -38,7 +33,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     }
 
     /// <summary>
-    /// Rings every few miles around the center of the view, each labelled with its distance. DrawCore
+    /// Rings every few miles around the center of the view, each labeled with its distance. DrawCore
     /// draws straight onto the map's canvas, so an adornment can draw anything the canvas can.
     /// </summary>
     public class RangeRingsAdornmentLayer : AdornmentLayer

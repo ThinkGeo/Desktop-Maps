@@ -26,6 +26,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private const double EarthRadius = 6378137.0;
         private const double CorridorHalfWidthMeters = 100 * 1852.0;
         private const int RouteSamples = 360;
+        // The whole Pacific, centered on the route's midpoint.
+        private const double RouteScale = 80000000;
         private static readonly TimeSpan MorphDuration = TimeSpan.FromMilliseconds(900);
         private static readonly TimeSpan FlightDuration = TimeSpan.FromSeconds(45);
         // The opening: the globe stands still for a moment, turns slowly westward under the
@@ -49,8 +51,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         // The route, sampled evenly along the arc. Longitudes are continuous from the
         // origin westward: -118 at Los Angeles, -180 at the seam, -238 (= 122 E) at
         // Shanghai. Nothing here is ever wrapped by hand.
-        private (double Lon, double Lat)[] _route;
-        private double _routeLengthMeters;
+        private readonly (double Lon, double Lat)[] _route;
+        private readonly double _routeLengthMeters;
+        private readonly PointShape _routeMiddle;
         private double _flownMeters;
         private readonly Stopwatch _flightClock = new Stopwatch();
         private double _flightStartMeters;
@@ -58,7 +61,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private double _hudShownAtSeconds;
         private bool _ticking;
         private bool _flying;
-        private bool _initialized;
         private string _projection = "globe";
         private CancellationTokenSource _intro;
         private bool _introSwitching;
@@ -67,15 +69,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         {
             InitializeComponent();
             _route = GreatCircle(Origin, Destination, RouteSamples, out _routeLengthMeters);
+            var middle = _route[_route.Length / 2];
+            var (x, y) = Meters(middle.Lon, middle.Lat);
+            _routeMiddle = new PointShape(x, y);
             ShowFlight();
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
-
             _flight.FeatureSources.Add("route", new InMemoryFeatureSource(Array.Empty<FeatureSourceColumn>(),
                 new Collection<Feature> { new Feature(RouteLine()) }));
             _flight.FeatureSources.Add("corridor", new InMemoryFeatureSource(Array.Empty<FeatureSourceColumn>(),
@@ -91,26 +92,21 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             style.Images.Add("plane", RenderPlaneImage());
             style.AddDynamic(_airports);
             style.AddDynamic(_aircraft);
-            Map.Basemap = new GpuBasemap(style);
-            Map.Basemap.DisplayProjection = ThinkGeo.Gpu.DisplayProjection.Globe;
+            Map.Basemap = new GpuBasemap(style) { DisplayProjection = DisplayProjection.Globe };
             FrameRoute();
             await Map.RefreshAsync();
             ShowSeam();
 
-            // Anything the user does - a button, a drag, the wheel - is more interesting
-            // than the opening, so it ends the moment one of them arrives.
-            Map.PreviewMouseDown += CancelIntro;
-            Map.PreviewMouseWheel += CancelIntro;
+            Map.PreviewMouseDown += (_, _) => CancelIntro();
+            Map.PreviewMouseWheel += (_, _) => CancelIntro();
             await PlayIntroAsync();
         }
 
         // ------------------------------------------------------------------ intro ----
 
         /// <summary>
-        /// The opening move, made of the two animations this sample already has: the globe
-        /// turning (a camera move in pure longitude, so the sphere keeps its size) and the
-        /// switch to Web Mercator, which is exactly what the projection buttons do. Runs
-        /// once on load.
+        /// The opening, run once on load: the globe turns in pure longitude, so the sphere keeps
+        /// its size, then switches to Web Mercator the way the projection buttons do.
         /// </summary>
         public async Task PlayIntroAsync()
         {
@@ -118,23 +114,16 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var cancel = _intro.Token;
             try
             {
-                // The turn ENDS on the route's own framing, so what the flattening leaves on screen is
-                // the view this sample opens with - the seam down the middle, both airports in frame.
-                // It therefore starts that far east of it, which is where the opening hold sits.
-                var middle = _route[_route.Length / 2];
-                var (cx, cy) = Meters(middle.Lon, middle.Lat);
-                var destination = new PointShape(cx, cy);
+                // The turn ends on the route's own framing - the seam down the middle, both
+                // airports in frame - so it starts that far east of it.
                 var turn = IntroTurnDegrees / 180.0 * HalfWorld;
-                var width = Map.CurrentExtent.Width;
-                var height = Map.CurrentExtent.Height;
-                Map.CurrentExtent = new RectangleShape(
-                    cx + turn - (width / 2), cy + (height / 2), cx + turn + (width / 2), cy - (height / 2));
+                Map.CenterPoint = new PointShape(_routeMiddle.X + turn, _routeMiddle.Y);
                 await Map.RefreshAsync();
 
                 await Task.Delay(IntroHold, cancel);
 
                 // No easing: a planet turns at one speed.
-                await Map.ZoomToAsync(destination, Map.CurrentScale, 0,
+                await Map.ZoomToAsync(_routeMiddle, Map.CurrentScale, 0,
                     new MapAnimationSettings { Duration = (uint)IntroTurn.TotalMilliseconds, Type = MapAnimationType.DrawWithAnimation });
                 if (cancel.IsCancellationRequested)
                 {
@@ -145,20 +134,18 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 ProjMercator.IsChecked = true;   // the same path the button takes
                 _introSwitching = false;
 
-                // Once the map is flat the flight takes off by itself.
                 await Task.Delay(MorphDuration + IntroHold, cancel);
                 StartFlight();
             }
             catch (OperationCanceledException)
             {
+                // The user took the map before the opening finished.
             }
             finally
             {
                 _introSwitching = false;
             }
         }
-
-        private void CancelIntro(object sender, RoutedEventArgs e) => CancelIntro();
 
         private void CancelIntro()
         {
@@ -174,7 +161,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private async void Projection_Checked(object sender, RoutedEventArgs e)
         {
-            if (!_initialized || sender is not RadioButton button || button.Tag is not string definition || definition == _projection)
+            if (!IsLoaded || sender is not RadioButton button || button.Tag is not string definition || definition == _projection)
             {
                 return;
             }
@@ -183,15 +170,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             _projection = definition;
             var target = definition == "globe"
-                ? ThinkGeo.Gpu.DisplayProjection.Globe
-                : ThinkGeo.Gpu.DisplayProjection.WebMercator;
+                ? DisplayProjection.Globe
+                : DisplayProjection.WebMercator;
 
             // The camera does not move: the screen center keeps the same ground point
             // and only the shape under it changes. Zoom-out on the globe stops where
             // the world fills the window; mercator keeps its freedom.
-            var before = Map.CurrentExtent;
             Map.MaximumScale = definition == "3857" ? double.MaxValue : WorldFillScale();
-            Map.CurrentExtent = before;
             await Map.RefreshAsync();
             try
             {
@@ -207,18 +192,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private double WorldFillScale()
         {
             var world = new RectangleShape(-HalfWorld, HalfWorld, HalfWorld, -HalfWorld);
-            return MapUtil.GetScale(world, Math.Max(1, Map.ActualWidth), GeographyUnit.Meter) * 1.05;
+            return MapUtil.GetScale(world, Map.MapWidth, GeographyUnit.Meter) * 1.05;
         }
 
-        /// <summary>The whole Pacific, centered on the route's midpoint.</summary>
         private void FrameRoute()
         {
-            var middle = _route[_route.Length / 2];
-            var (cx, cy) = Meters(middle.Lon, middle.Lat);
-            const double widthInMeters = 22000000;
-            var height = widthInMeters * Map.ActualHeight / Math.Max(1, Map.ActualWidth);
             Map.MaximumScale = _projection == "3857" ? double.MaxValue : WorldFillScale();
-            Map.CurrentExtent = new RectangleShape(cx - widthInMeters * 0.5, cy + height * 0.5, cx + widthInMeters * 0.5, cy - height * 0.5);
+            Map.CenterPoint = _routeMiddle;
+            Map.CurrentScale = RouteScale;
         }
 
         // ----------------------------------------------------------------- flight ----
@@ -254,10 +235,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         }
 
         /// <summary>
-        /// The flight advances once per composed frame, on the frame the compositor is about to present.
-        /// A DispatcherTimer runs at Background priority, behind the frame that shares this thread, and
-        /// delivers fewer steps than it is asked for, unevenly. Subscribing keeps the render loop running,
-        /// so the subscription lives exactly as long as the flight does.
+        /// The flight advances once per composed frame: a DispatcherTimer runs behind rendering and
+        /// steps unevenly. Subscribing keeps the render loop running, so the subscription lives
+        /// exactly as long as the flight does.
         /// </summary>
         private void StartTicking()
         {
@@ -275,12 +255,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void Clock_Rendering(object sender, EventArgs e)
         {
-            // Several handlers can be called for one composition; the rendering time tells them apart.
-            if (e is RenderingEventArgs rendering)
-            {
-                if (rendering.RenderingTime == _lastRenderingTime) return;
-                _lastRenderingTime = rendering.RenderingTime;
-            }
+            // Rendering can be raised more than once for one composition; the rendering time tells them apart.
+            var renderingTime = ((RenderingEventArgs)e).RenderingTime;
+            if (renderingTime == _lastRenderingTime) return;
+            _lastRenderingTime = renderingTime;
 
             Advance();
         }
@@ -294,7 +272,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _flownMeters = 0;
             ShowAircraft(0);
             ShowFlight();
-            if (_initialized)
+            if (IsLoaded)
             {
                 FrameRoute();
                 await Map.RefreshAsync();
@@ -333,7 +311,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void ShowAirports()
         {
-            _airports.Clear();
             foreach (var airport in new[] { Origin, Destination })
             {
                 var (x, y) = Meters(airport.Lon, airport.Lat);
@@ -349,7 +326,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         /// <summary>Position and compass heading at a distance along the arc.</summary>
         private (double Lon, double Lat, double Heading) PoseAt(double meters)
         {
-            var fraction = _routeLengthMeters <= 0 ? 0 : Math.Max(0, Math.Min(1, meters / _routeLengthMeters));
+            var fraction = Math.Clamp(meters / _routeLengthMeters, 0, 1);
             var position = fraction * (_route.Length - 1);
             var index = Math.Min(_route.Length - 2, (int)Math.Floor(position));
             var t = position - index;
@@ -364,19 +341,16 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void ShowFlight()
         {
-            if (PositionText == null) return;
-
             var (lon, lat, heading) = PoseAt(_flownMeters);
             var canonical = ((lon + 180) % 360 + 360) % 360 - 180;
             PositionText.Text = string.Create(CultureInfo.InvariantCulture,
                 $"lon {lon,8:F2}  ({Math.Abs(canonical):F2} {(canonical < 0 ? "W" : "E")})\nlat {lat,8:F2}  hdg {heading,3:F0}");
             ProgressText.Text = string.Create(CultureInfo.InvariantCulture,
-                $"{_flownMeters / 1000:N0} of {_routeLengthMeters / 1000:N0} km  ({_flownMeters / Math.Max(1, _routeLengthMeters):P0})");
+                $"{_flownMeters / 1000:N0} of {_routeLengthMeters / 1000:N0} km  ({_flownMeters / _routeLengthMeters:P0})");
         }
 
         private void ShowSeam()
         {
-            if (SeamText == null) return;
             SeamText.Text = _projection == "globe"
                 ? "Globe: a sphere has no seam. The route is one line and the corridor two edges, stored with longitudes running past -180."
                 : "Web Mercator: the seam is the 180th meridian. The same data, longitudes past -180 and all, is folded back into the world at the tile cut - one part each side.";
@@ -409,10 +383,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 var here = _route[i];
                 var heading = i < _route.Length - 1 ? Bearing(here, _route[i + 1]) : Bearing(_route[i - 1], here);
-                var leftPoint = Destination_(here, heading - 90, CorridorHalfWidthMeters);
+                var leftPoint = PointAlong(here, heading - 90, CorridorHalfWidthMeters);
                 var (lx, ly) = Meters(leftPoint.Lon, leftPoint.Lat);
                 left.Vertices.Add(new Vertex(lx, ly));
-                var rightPoint = Destination_(here, heading + 90, CorridorHalfWidthMeters);
+                var rightPoint = PointAlong(here, heading + 90, CorridorHalfWidthMeters);
                 var (rx, ry) = Meters(rightPoint.Lon, rightPoint.Lat);
                 right.Vertices.Add(new Vertex(rx, ry));
             }
@@ -473,7 +447,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         }
 
         /// <summary>The point a distance along a bearing, longitude kept continuous with the start.</summary>
-        private static (double Lon, double Lat) Destination_((double Lon, double Lat) from, double bearingDegrees, double meters)
+        private static (double Lon, double Lat) PointAlong((double Lon, double Lat) from, double bearingDegrees, double meters)
         {
             var la1 = from.Lat * Math.PI / 180;
             var brng = bearingDegrees * Math.PI / 180;
@@ -499,7 +473,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 Data = Geometry.Parse("M32,2 C35,2 37,6 37,12 L37,26 L61,40 L61,45 L37,38 L36,52 L45,58 L45,61 L32,58 L19,61 L19,58 L28,52 L27,38 L3,45 L3,40 L27,26 L27,12 C27,6 29,2 32,2 Z"),
                 Fill = Brushes.White,
-                Stroke = Brush("#101317"),
+                Stroke = new SolidColorBrush(Color.FromRgb(0x10, 0x13, 0x17)),
                 StrokeThickness = 1.5,
                 StrokeLineJoin = PenLineJoin.Round,
             };
@@ -510,7 +484,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         {
             var dot = new System.Windows.Shapes.Ellipse
             {
-                Width = 14, Height = 14, Fill = Brushes.White, Stroke = Brush("#1f4fd6"), StrokeThickness = 3,
+                Width = 14, Height = 14, Fill = Brushes.White, Stroke = new SolidColorBrush(Color.FromRgb(0x1f, 0x4f, 0xd6)), StrokeThickness = 3,
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             };
             var shell = new Grid { Width = 20, Height = 20 };
@@ -532,9 +506,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 return new GeoImage(stream.ToArray());
             }
         }
-
-        private static System.Windows.Media.Brush Brush(string hex) =>
-            (System.Windows.Media.Brush)new BrushConverter().ConvertFromString(hex);
 
         private sealed record Airport(string Code, string Name, double Lon, double Lat);
 

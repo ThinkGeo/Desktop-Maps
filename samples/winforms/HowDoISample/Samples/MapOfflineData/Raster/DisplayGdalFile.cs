@@ -17,7 +17,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             mapView.MapUnit = GeographyUnit.DecimalDegree;
             mapView.BackgroundOverlay.BackgroundBrush = new GeoSolidBrush(GeoColors.ShallowOcean);
 
-            // Create the new layer and dd the layer to the overlay we created earlier.
+            // Create the new layer and add the layer to the overlay we created earlier.
             var worldLayer = new GdalRasterLayer("./Data/GeoTiff/World.tif")
             {
                 LowerScale = 0,

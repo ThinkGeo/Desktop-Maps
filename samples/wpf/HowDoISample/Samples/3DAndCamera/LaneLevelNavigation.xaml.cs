@@ -15,6 +15,7 @@ using System.Windows.Media.Imaging;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -29,20 +30,17 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private const double StretchMeters = 24;
         private const double GroundSpeedMetersPerSecond = 12.7;
 
-        private static readonly MapAnimationSettings ViewChange = new MapAnimationSettings
+        private static readonly MapAnimationSettings OverviewAnimation = new MapAnimationSettings
         {
             Type = MapAnimationType.DrawWithAnimation,
             Duration = 1800,
             Easing = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseInOut }
         };
 
-        private readonly ThinkGeoVectorTileSource _cloud = new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) };
-        private bool _initialized;
         private bool _disposed;
         private LaneMap _laneMap;
         private FeatureSourceVectorTileSource _laneTiles;
         private DynamicSource _vehicle;
-        private GeoImage _vehicleImage;
         private RoutePlayback _playback;
         private RoutePose _pose;
         private bool _trackingMode = true;
@@ -57,13 +55,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             InitializeComponent();
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.IsTiltEnabled = true;
-            _vehicleImage = RenderVehicleImage();
             Map.CurrentExtentChangedInAnimation += Map_CurrentExtentChangedInAnimation;
             Map.PreviewMouseWheel += Map_PreviewMouseWheel;
             Map.PreviewMouseMove += Map_PreviewMouseMove;
@@ -80,9 +74,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var folder = Path.Combine(AppContext.BaseDirectory, "Data", "OpenDrive");
             _laneMap = LaneMap.Load(Path.Combine(folder, "XodrWolfsburgLanes.geojson"), Path.Combine(folder, "XodrWolfsburgRoute.json"));
 
-            // Every source-layer the style names is one in-memory feature source,
-            // cut into vector tiles on the fly - the same path a shapefile or a
-            // database would take.
             _laneTiles = new FeatureSourceVectorTileSource { SourceId = "features" };
             foreach (var pair in _laneMap.Sources)
             {
@@ -95,8 +86,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             _playback = new RoutePlayback(_laneMap.RouteTrace);
             _pose = _playback.PoseAtDistance(0);
-            _cameraScale = 0;
-            ApplyPitch(PitchSlider.Value);
+            Map.TiltAngle = PitchSlider.Value;
             var scale = CameraScale();
             var (center, rotation) = CameraTarget(_pose, scale);
             Map.RotationAngle = rotation;
@@ -122,11 +112,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         /// </summary>
         private MapStyle ComposeStyle()
         {
+            var cloud = new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) };
             var style = new MapStyle();
             style.SetBackground(GeoColor.FromHtml("#101317"));
             style.AddStyle(LaneStyleForEveryLevel(), _laneTiles);
-            style.AddStyle(ThinkGeoVectorStyles.Dark, _cloud, StyleLayerType.FillExtrusion);
-            style.Images.Add("vehicle", _vehicleImage);
+            style.AddStyle(ThinkGeoVectorStyles.Dark, cloud, StyleLayerType.FillExtrusion);
+            style.Images.Add("vehicle", RenderVehicleImage());
             style.AddDynamic(_vehicle);
             return style;
         }
@@ -153,13 +144,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         }
 
         // ------------------------------------------------------------ camera --
-
-        private void ApplyPitch(double degrees)
-        {
-            degrees = Math.Max(0, Math.Min(60, degrees));
-            PitchValueText.Text = string.Format(CultureInfo.InvariantCulture, "{0:0}°", degrees);
-            Map.TiltAngle = degrees;
-        }
 
         /// <summary>
         /// The scale of a view GroundHeightMeters tall on the ground. The map works
@@ -192,7 +176,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var current = Map.RotationAngle;
             rotation = current + ((rotation - current + 540) % 360 - 180);
             var center = MapUtil.OffsetPointWithScreenOffset(
-                new PointShape(at.Position.X, at.Position.Y), 0, Map.ActualHeight * 0.25, rotation, scale, Map.MapUnit);
+                new PointShape(at.Position), 0, Map.ActualHeight * 0.25, rotation, scale, Map.MapUnit);
             return (center, rotation);
         }
 
@@ -217,7 +201,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         {
             // A flight in progress: the vehicle sits at the flight's progress along
             // the exact trace, whatever chord the camera itself is interpolating.
-            if (!_trackingMode || _stretchLength <= 0 || _playback == null) return;
+            if (!_trackingMode || _stretchLength <= 0) return;
             ShowVehicle(_playback.PoseAtDistance(_stretchStart + e.Progress * _stretchLength));
         }
 
@@ -248,8 +232,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                     var settings = new MapAnimationSettings
                     {
                         Type = MapAnimationType.DrawWithAnimation,
-                        Duration = (uint)Math.Max(16, _stretchLength / metersPerSecond * 1000),
-                        Easing = null
+                        Duration = (uint)Math.Max(16, _stretchLength / metersPerSecond * 1000)
                     };
 
                     _flight = CancellationTokenSource.CreateLinkedTokenSource(token);
@@ -286,7 +269,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                         }
 
                         ShowVehicle(_playback.PoseAtDistance(distance));
-                        await Task.Delay(16, token).ContinueWith(_ => { });
+                        await Task.Delay(16);
                     }
                 }
             }
@@ -294,21 +277,25 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private async void OverviewButton_OnClick(object sender, RoutedEventArgs e)
         {
-            if (!_initialized || _playback == null) return;
             _trackingMode = !_trackingMode;
             OverviewButton.Content = _trackingMode ? "Overview Mode" : "Tracking Mode";
             _flight?.Cancel();
             if (_trackingMode)
             {
-                // The next flight brings the camera home.
-                ApplyPitch(PitchSlider.Value);
+                Map.TiltAngle = PitchSlider.Value;
+                return;
             }
-            else
+
+            Map.TiltAngle = 45;
+            var extent = _laneMap.OverviewExtent;
+            var scale = MapUtil.GetScale(Map.MapUnit, extent, Map.MapWidth, Map.MapHeight);
+            try
             {
-                Map.TiltAngle = 45;
-                var extent = _laneMap.OverviewExtent;
-                var scale = MapUtil.GetScale(Map.MapUnit, extent, Map.MapWidth, Map.MapHeight);
-                await Map.ZoomToAsync(extent.GetCenterPoint(), scale, 0, ViewChange);
+                await Map.ZoomToAsync(extent.GetCenterPoint(), scale, 0, OverviewAnimation);
+            }
+            catch (OperationCanceledException)
+            {
+                // A newer camera move took over.
             }
         }
 
@@ -318,7 +305,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         /// </summary>
         private void Map_PreviewMouseMove(object sender, MouseEventArgs e)
         {
-            if (!_trackingMode || _playback == null || e.LeftButton != MouseButtonState.Pressed) return;
+            if (!_trackingMode || e.LeftButton != MouseButtonState.Pressed) return;
             _trackingMode = false;
             OverviewButton.Content = "Tracking Mode";
             _flight?.Cancel();
@@ -326,8 +313,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void PitchSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
         {
-            if (!_initialized || !_trackingMode) return;
-            ApplyPitch(e.NewValue);
+            if (!IsLoaded || !_trackingMode) return;
+            Map.TiltAngle = e.NewValue;
         }
 
         /// <summary>
@@ -337,7 +324,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         /// </summary>
         private void Map_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
         {
-            if (!_trackingMode || _playback == null) return;
+            if (!_trackingMode) return;
             var floor = DefaultCameraScale();
             _cameraScale = Math.Max(floor / 4, Math.Min(floor * 24, CameraScale() * (e.Delta > 0 ? 0.8 : 1.25)));
             e.Handled = true;
@@ -348,11 +335,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void UpdateHud(RoutePose pose)
         {
-            var scale = _laneMap.GroundScale;
-            ProgressText.Text = string.Format(CultureInfo.InvariantCulture, "{0:0.0} of {1:0.0} km", pose.DistanceMeters * scale / 1000, _laneMap.RouteLength * scale / 1000);
+            var groundScale = _laneMap.GroundScale;
+            ProgressText.Text = string.Format(CultureInfo.InvariantCulture, "{0:0.0} of {1:0.0} km", pose.DistanceMeters * groundScale / 1000, _laneMap.RouteLength * groundScale / 1000);
 
-            // The leg the vehicle is on names the lane; the leg after it is the
-            // maneuver, with the distance to it.
             var legs = _laneMap.RouteLegs;
             var current = 0;
             while (current + 1 < legs.Count && pose.DistanceMeters >= legs[current + 1].StartDistance)
@@ -364,15 +349,15 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             if (current + 1 < legs.Count)
             {
                 var upcoming = legs[current + 1];
-                var meters = Math.Max(0, upcoming.StartDistance - pose.DistanceMeters) * scale;
+                var meters = Math.Max(0, upcoming.StartDistance - pose.DistanceMeters) * groundScale;
                 InstructionText.Text = upcoming.Instruction;
-                NextText.Text = upcoming.Lane.Length == 0
+                NextText.Text = upcoming.Side.Length == 0
                     ? string.Format(CultureInfo.InvariantCulture, "In {0:0} m", meters)
-                    : string.Format(CultureInfo.InvariantCulture, "In {0:0} m, use the {1} lane", meters, upcoming.Lane);
+                    : string.Format(CultureInfo.InvariantCulture, "In {0:0} m, use the {1} lane", meters, upcoming.Side);
             }
             else
             {
-                var remaining = Math.Max(0, _laneMap.RouteLength - pose.DistanceMeters) * scale;
+                var remaining = Math.Max(0, _laneMap.RouteLength - pose.DistanceMeters) * groundScale;
                 InstructionText.Text = "Destination ahead";
                 NextText.Text = string.Format(CultureInfo.InvariantCulture, "In {0:0} m", remaining);
             }
@@ -398,17 +383,17 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             shell.Children.Add(new System.Windows.Shapes.Rectangle
             {
                 Width = 30, Height = 66, RadiusX = 9, RadiusY = 9,
-                Fill = Brush("#d9dee4"), Stroke = Brush("#f4f6f8"), StrokeThickness = 1.2,
+                Fill = new SolidColorBrush(Color.FromRgb(0xd9, 0xde, 0xe4)), Stroke = new SolidColorBrush(Color.FromRgb(0xf4, 0xf6, 0xf8)), StrokeThickness = 1.2,
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
             });
             shell.Children.Add(new System.Windows.Shapes.Rectangle
             {
-                Width = 22, Height = 12, RadiusX = 4, RadiusY = 4, Fill = Brush("#23282e"),
+                Width = 22, Height = 12, RadiusX = 4, RadiusY = 4, Fill = new SolidColorBrush(Color.FromRgb(0x23, 0x28, 0x2e)),
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 30, 0, 0)
             });
             shell.Children.Add(new System.Windows.Shapes.Rectangle
             {
-                Width = 20, Height = 9, RadiusX = 3, RadiusY = 3, Fill = Brush("#23282e"),
+                Width = 20, Height = 9, RadiusX = 3, RadiusY = 3, Fill = new SolidColorBrush(Color.FromRgb(0x23, 0x28, 0x2e)),
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 26)
             });
 
@@ -425,17 +410,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             }
         }
 
-        private static System.Windows.Media.Brush Brush(string hex) =>
-            (System.Windows.Media.Brush)new BrushConverter().ConvertFromString(hex);
-
         public void Dispose()
         {
             _disposed = true;
             _drive?.Cancel();
-            _flight?.Cancel();
             _laneTiles?.Dispose();
             Map.Dispose();
-            GC.SuppressFinalize(this);
         }
 
         // -------------------------------------------------------------- data --
@@ -447,7 +427,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private sealed class LaneMap
         {
             public IReadOnlyDictionary<string, InMemoryFeatureSource> Sources { get; private set; }
-            public IReadOnlyList<Pt> RouteTrace { get; private set; }
+            public IReadOnlyList<Vertex> RouteTrace { get; private set; }
             public IReadOnlyList<RouteLeg> RouteLegs { get; private set; }
             public RectangleShape OverviewExtent { get; private set; }
             public double RouteLength { get; private set; }
@@ -475,7 +455,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
                     BaseShape shape = geometry["type"].GetValue<string>() == "Polygon"
                         ? Polygon(ProjectCoordinates(geometry["coordinates"][0].AsArray()))
-                        : Line(ProjectCoordinates(geometry["coordinates"].AsArray()));
+                        : new LineShape(ProjectCoordinates(geometry["coordinates"].AsArray()));
 
                     if (!byLayer.TryGetValue(layer, out var list))
                     {
@@ -498,7 +478,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 // The drive: lane centerline points, each tagged with the lane it
                 // lies in, plus that lane's position across the road.
                 var routeJson = JsonNode.Parse(File.ReadAllText(routeFile));
-                var points = new List<Pt>();
+                var points = new List<Vertex>();
                 var ordinals = new List<int>();
                 foreach (var p in routeJson["points"].AsArray())
                 {
@@ -548,9 +528,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 };
             }
 
-            private static IReadOnlyList<Pt> ProjectCoordinates(JsonArray coordinates)
+            private static List<Vertex> ProjectCoordinates(JsonArray coordinates)
             {
-                var result = new List<Pt>(coordinates.Count);
+                var result = new List<Vertex>(coordinates.Count);
                 foreach (var c in coordinates)
                 {
                     result.Add(Project(c[0].GetValue<double>(), c[1].GetValue<double>()));
@@ -559,18 +539,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 return result;
             }
 
-            private static Pt Project(double longitude, double latitude)
-            {
-                var meters = ProjectionConverter.DecimalDegreesToSphericalMercator.ConvertToExternalProjection(longitude, latitude);
-                return new Pt(meters.X, meters.Y);
-            }
+            private static Vertex Project(double longitude, double latitude) =>
+                ProjectionConverter.DecimalDegreesToSphericalMercator.ConvertToExternalProjection(longitude, latitude);
 
-            private static LineShape Line(IEnumerable<Pt> points) =>
-                new LineShape(points.Select(p => new Vertex(p.X, p.Y)).ToArray());
-
-            private static PolygonShape Polygon(IEnumerable<Pt> points)
+            private static PolygonShape Polygon(List<Vertex> vertices)
             {
-                var vertices = points.Select(p => new Vertex(p.X, p.Y)).ToList();
                 if (vertices.Count > 0 && (vertices[0].X != vertices[vertices.Count - 1].X || vertices[0].Y != vertices[vertices.Count - 1].Y))
                 {
                     vertices.Add(vertices[0]);
@@ -579,17 +552,17 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 return new PolygonShape(new RingShape(vertices));
             }
 
-            private static IReadOnlyList<Pt> Densify(IReadOnlyList<Pt> points, double spacing)
+            private static IReadOnlyList<Vertex> Densify(IReadOnlyList<Vertex> points, double spacing)
             {
-                var result = new List<Pt>();
+                var result = new List<Vertex>();
                 for (var i = 0; i < points.Count - 1; i++)
                 {
                     var a = points[i];
                     var b = points[i + 1];
-                    var steps = Math.Max(1, (int)Math.Ceiling(Pt.Distance(a, b) / spacing));
+                    var steps = Math.Max(1, (int)Math.Ceiling(Distance(a, b) / spacing));
                     for (var s = 0; s < steps; s++)
                     {
-                        result.Add(Pt.Lerp(a, b, s / (double)steps));
+                        result.Add(Lerp(a, b, s / (double)steps));
                     }
                 }
 
@@ -597,59 +570,41 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 return result;
             }
 
-            private static double PolylineLength(IReadOnlyList<Pt> points)
+            private static RectangleShape ExtentFor(IReadOnlyList<Vertex> points, double padding)
             {
-                var total = 0d;
-                for (var i = 0; i < points.Count - 1; i++)
-                {
-                    total += Pt.Distance(points[i], points[i + 1]);
-                }
-
-                return total;
-            }
-
-            private static RectangleShape ExtentFor(IEnumerable<Pt> points, double padding)
-            {
-                var array = points.ToArray();
                 return new RectangleShape(
-                    array.Min(p => p.X) - padding, array.Max(p => p.Y) + padding,
-                    array.Max(p => p.X) + padding, array.Min(p => p.Y) - padding);
+                    points.Min(p => p.X) - padding, points.Max(p => p.Y) + padding,
+                    points.Max(p => p.X) + padding, points.Min(p => p.Y) - padding);
             }
         }
 
         /// <summary>One stretch of the route: what the card calls it, where it
-        /// starts, the instruction that gets the driver onto it, and the lane to be in.</summary>
+        /// starts, the instruction that gets the driver onto it, and the side of the road to be on.</summary>
         private readonly struct RouteLeg
         {
-            public RouteLeg(string label, double startDistance, string instruction, string lane)
+            public RouteLeg(string label, double startDistance, string instruction, string side)
             {
                 Label = label;
                 StartDistance = startDistance;
                 Instruction = instruction;
-                Lane = lane;
+                Side = side;
             }
 
             public string Label { get; }
             public double StartDistance { get; }
             public string Instruction { get; }
-            public string Lane { get; }
+            public string Side { get; }
         }
 
         /// <summary>Position and heading at any distance along the trace.</summary>
         private sealed class RoutePlayback
         {
-            private readonly IReadOnlyList<Pt> _route;
+            private readonly IReadOnlyList<Vertex> _route;
 
-            public RoutePlayback(IReadOnlyList<Pt> route)
+            public RoutePlayback(IReadOnlyList<Vertex> route)
             {
                 _route = route;
-                var total = 0d;
-                for (var i = 0; i < route.Count - 1; i++)
-                {
-                    total += Pt.Distance(route[i], route[i + 1]);
-                }
-
-                Length = total;
+                Length = PolylineLength(route);
             }
 
             public double Length { get; }
@@ -661,12 +616,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 {
                     var a = _route[i];
                     var b = _route[i + 1];
-                    var segment = Pt.Distance(a, b);
+                    var segment = Distance(a, b);
                     if (walked + segment >= targetDistance)
                     {
                         var t = segment < 0.001 ? 0 : (targetDistance - walked) / segment;
                         var heading = Math.Atan2(b.Y - a.Y, b.X - a.X) * 180 / Math.PI;
-                        return new RoutePose(Pt.Lerp(a, b, t), heading, targetDistance);
+                        return new RoutePose(Lerp(a, b, t), heading, targetDistance);
                     }
 
                     walked += segment;
@@ -680,32 +635,31 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private readonly struct RoutePose
         {
-            public RoutePose(Pt position, double headingDegrees, double distanceMeters)
+            public RoutePose(Vertex position, double headingDegrees, double distanceMeters)
             {
                 Position = position;
                 HeadingDegrees = headingDegrees;
                 DistanceMeters = distanceMeters;
             }
 
-            public Pt Position { get; }
+            public Vertex Position { get; }
             public double HeadingDegrees { get; }
             public double DistanceMeters { get; }
         }
 
-        private readonly struct Pt
+        private static double Distance(Vertex a, Vertex b) => Math.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y));
+
+        private static Vertex Lerp(Vertex a, Vertex b, double t) => new Vertex(a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t);
+
+        private static double PolylineLength(IReadOnlyList<Vertex> points)
         {
-            public Pt(double x, double y)
+            var total = 0d;
+            for (var i = 0; i < points.Count - 1; i++)
             {
-                X = x;
-                Y = y;
+                total += Distance(points[i], points[i + 1]);
             }
 
-            public double X { get; }
-            public double Y { get; }
-
-            public static double Distance(Pt a, Pt b) => Math.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y));
-
-            public static Pt Lerp(Pt a, Pt b, double t) => new Pt(a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t);
+            return total;
         }
     }
 }

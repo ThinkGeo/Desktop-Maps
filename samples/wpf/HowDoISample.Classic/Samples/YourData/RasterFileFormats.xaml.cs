@@ -7,7 +7,7 @@ using ThinkGeo.Core;
 namespace ThinkGeo.UI.Wpf.HowDoI
 {
     /// <summary>
-    /// Show a raster file - GeoTIFF, anything GDAL reads, ECW, MrSID, JPEG 2000, or a plain image with a world file.
+    /// Show a raster file - GeoTIFF, anything GDAL reads, MrSID, JPEG 2000, or a plain image with a world file.
     /// </summary>
     public partial class RasterFileFormats : IDisposable
     {
@@ -77,7 +77,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI
         private RasterLayer CreateChosenLayer()
         {
             if (Gdal.IsChecked == true) return new GdalRasterLayer(Path.Combine(AppContext.BaseDirectory, "Data", "Gdal", "FdoGdal.tif"));
-            if (Ecw.IsChecked == true) return new EcwGdalRasterLayer(Path.Combine(AppContext.BaseDirectory, "Data", "Ecw", "World.ecw"));
             if (MrSid.IsChecked == true) return new MrSidGdalRasterLayer(Path.Combine(AppContext.BaseDirectory, "Data", "MrSid", "World.sid"));
             if (Jpeg2000.IsChecked == true) return new Jpeg2000GdalRasterLayer(Path.Combine(AppContext.BaseDirectory, "Data", "Jp2", AerialPhoto + ".jp2"));
             if (Jpeg.IsChecked == true) return new SkiaRasterLayer(Path.Combine(AppContext.BaseDirectory, "Data", "Jpg", AerialPhoto + ".jpg"));

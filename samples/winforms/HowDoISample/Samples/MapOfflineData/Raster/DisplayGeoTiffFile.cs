@@ -20,7 +20,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             var layerOverlay = new LayerOverlay();
             mapView.Overlays.Add(layerOverlay);
 
-            // Create the new layer and dd the layer to the overlay we created earlier.
+            // Create the new layer and add the layer to the overlay we created earlier.
             var geoTiffRasterLayer = new GeoTiffRasterLayer("./Data/GeoTiff/World.tif");
             layerOverlay.Layers.Add(geoTiffRasterLayer);
 

@@ -7,8 +7,8 @@ using System.Windows;
 using System.Windows.Controls;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.UI.Wpf;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -33,7 +33,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private static readonly GeoColor[] TravelTimeColors = { GeoColors.Green, GeoColors.Yellow, GeoColors.Orange, GeoColors.Red };
 
-        private bool _initialized;
         private string _mode = "route";
         private RoutingCloudClient _routingCloudClient;
 
@@ -46,11 +45,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             InitializeComponent();
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-            _initialized = true;
-
             Map.MapUnit = GeographyUnit.Meter;
 
             var style = new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) });
@@ -74,7 +70,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void Mode_Checked(object sender, RoutedEventArgs e)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
 
             _mode = (string)((RadioButton)sender).Tag;
             _ = RunModeAsync();

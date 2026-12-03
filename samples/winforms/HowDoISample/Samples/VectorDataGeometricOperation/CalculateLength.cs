@@ -154,7 +154,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(264, 40);
             this.label2.TabIndex = 1;
-            this.label2.Text = "Click on a feature to get it\'s length\r\ndisplayed in the TextBox below.";
+            this.label2.Text = "Click on a feature to get its length\r\ndisplayed in the TextBox below.";
             // 
             // label1
             // 
@@ -166,7 +166,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(239, 25);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Caculate Length Controls:";
+            this.label1.Text = "Calculate Length Controls:";
             // 
             // CalculateLength
             // 

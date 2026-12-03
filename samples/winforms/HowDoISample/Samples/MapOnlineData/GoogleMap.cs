@@ -153,7 +153,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             label4.Name = "label4";
             label4.Size = new System.Drawing.Size(94, 20);
             label4.TabIndex = 4;
-            label4.Text = "Api Key";
+            label4.Text = "API Key";
             // 
             // label1
             // 
@@ -164,7 +164,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             label1.Name = "label1";
             label1.Size = new System.Drawing.Size(158, 25);
             label1.TabIndex = 0;
-            label1.Text = "Google API Key:";
+            label1.Text = "Google Maps";
             // 
             // GoogleMap
             // 

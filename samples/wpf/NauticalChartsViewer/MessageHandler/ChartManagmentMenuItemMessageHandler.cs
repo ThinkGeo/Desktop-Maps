@@ -1,5 +1,5 @@
 ﻿using System.Windows;
-using ThinkGeo.MapSuite;
+using NauticalChartsViewer.PresentationLib;
 using ThinkGeo.UI.Wpf;
 using ThinkGeo.Core;
 

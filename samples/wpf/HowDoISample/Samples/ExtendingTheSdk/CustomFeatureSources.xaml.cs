@@ -6,7 +6,6 @@ using System.IO;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
@@ -16,18 +15,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// </summary>
     public partial class CustomFeatureSources
     {
-        private bool _initialized;
 
         public CustomFeatureSources()
         {
             InitializeComponent();
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-            _initialized = true;
-
             Map.MapUnit = GeographyUnit.Meter;
 
             // The CSV is in latitude and longitude (4326); the map is in Spherical Mercator (3857).
@@ -46,8 +41,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var tileSource = new FeatureSourceVectorTileSource();
             tileSource.FeatureSources.Add("vehicle-route", vehicleRoute);
 
-            var cloud = new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) };
-            Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, cloud).AddStyle((string)FindResource("StyleJson"), tileSource));
+            Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) })
+                .AddStyle((string)FindResource("StyleJson"), tileSource));
 
             _ = Map.RefreshAsync();
         }

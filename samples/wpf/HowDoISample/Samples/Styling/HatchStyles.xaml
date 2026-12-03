@@ -12,7 +12,7 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"/>
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel.Wide}">
             <DockPanel>
@@ -46,11 +46,15 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } },
+      "paint": {
+          "background-color": "#1F2226" }
+    },
 
     { "type": "fill",
       "source-layer": "Parks",
-      "paint": { "fill-pattern": "hatch" } },
+      "paint": {
+          "fill-pattern": "hatch" }
+    },
 
     { "type": "line",
       "source-layer": "Parks",
@@ -65,7 +69,8 @@
           "text-field": ["get", "NAME"],
           "text-font": ["Noto Sans Bold"],
           "text-size": 11 },
-      "paint": { "text-color": "#8FD19E" }
+      "paint": {
+          "text-color": "#8FD19E" }
     }
   ]
 }</TextBox>

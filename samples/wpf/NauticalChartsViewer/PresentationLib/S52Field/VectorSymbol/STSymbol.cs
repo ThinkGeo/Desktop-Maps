@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace ThinkGeo.MapSuite
+namespace NauticalChartsViewer.PresentationLib
 {
     internal class STSymbol : S52BaseSymbol
     {

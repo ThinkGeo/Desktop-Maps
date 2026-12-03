@@ -23,5 +23,5 @@
 }</sys:String>
     </UserControl.Resources>
 
-    <thinkGeoUi:MapView x:Name="Map" SizeChanged="Map_SizeChanged"/>
+    <thinkGeoUi:MapView x:Name="Map" Loaded="Map_Loaded"/>
 </UserControl>

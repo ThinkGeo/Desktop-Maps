@@ -11,8 +11,6 @@ using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Web.WebView2.Core;
 
-using ThinkGeo.UI.Wpf;
-
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     public partial class MarkdownDocumentViewer : UserControl
@@ -20,7 +18,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private const string FaqDocumentType = "thinkgeo-howdoi-faq";
         private readonly string[] _candidatePaths;
         private readonly string _inlineMarkdown;
-        private bool _webMessageAttached;
 
         public MarkdownDocumentViewer(string fileName)
             : this(fileName, null)
@@ -81,14 +78,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             try
             {
                 await MarkdownWebView.EnsureCoreWebView2Async();
-
-                if (!_webMessageAttached)
-                {
-                    MarkdownWebView.CoreWebView2.WebMessageReceived += OnWebMessageReceived;
-                    MarkdownWebView.CoreWebView2.NavigationStarting += OnNavigationStarting;
-                    _webMessageAttached = true;
-                }
-
+                MarkdownWebView.CoreWebView2.NavigationStarting += OnNavigationStarting;
                 MarkdownWebView.NavigateToString(BuildHtmlDocument(markdownText));
                 MarkdownWebView.Visibility = Visibility.Visible;
                 MarkdownTextBox.Visibility = Visibility.Collapsed;
@@ -111,11 +101,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             }
         }
 
-        protected virtual void OnWebMessageReceived(object sender, CoreWebView2WebMessageReceivedEventArgs e)
-        {
-            // Subclasses can override to handle link clicks.
-        }
-
         private void ShowPlainText(string text)
         {
             MarkdownTextBox.Text = text;
@@ -130,7 +115,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             var headings = CollectHeadings(document.Body);
             var bodyHtml = ConvertMarkdownToHtml(document.Body, headings);
 
-            if (ShouldRenderTableOfContents(document.DocumentType, headings))
+            if (string.Equals(document.DocumentType, FaqDocumentType, StringComparison.OrdinalIgnoreCase) &&
+                headings.Any(heading => heading.Level == 3))
                 bodyHtml = InsertTableOfContents(bodyHtml, BuildTableOfContents(headings));
 
             return "<!DOCTYPE html><html><head><meta charset=\"utf-8\"/>" +
@@ -527,15 +513,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             string rawText,
             Dictionary<string, int> usedIds)
         {
-            var plainText = GetPlainText(rawText);
+            var plainText = (rawText ?? string.Empty).Replace("`", string.Empty).Trim();
             var id = CreateHeadingId(plainText, usedIds);
 
             return new HeadingInfo(level, rawText.Trim(), plainText, id);
-        }
-
-        private static string GetPlainText(string text)
-        {
-            return (text ?? string.Empty).Replace("`", string.Empty).Trim();
         }
 
         private static string CreateHeadingId(
@@ -578,17 +559,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             usedIds[baseId] = count;
 
             return $"{baseId}-{count}";
-        }
-
-        private static bool ShouldRenderTableOfContents(
-            string documentType,
-            IReadOnlyList<HeadingInfo> headings)
-        {
-            return string.Equals(
-                       documentType,
-                       FaqDocumentType,
-                       StringComparison.OrdinalIgnoreCase) &&
-                   headings.Any(heading => heading.Level == 3);
         }
 
         private static string BuildTableOfContents(

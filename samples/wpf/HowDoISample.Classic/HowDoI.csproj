@@ -31,19 +31,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="Properties\Resources.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-    <Compile Update="Resource.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resource.resx</DependentUpon>
-    </Compile>
-  </ItemGroup>
-
-  <ItemGroup>
     <Resource Include="Resources\favicon.ico;Resources\logo.png;Resources\marker.png;Resources\empire_state_building.png;Resources\generic-logo.png;Resources\icon_globe_black.png;Resources\loading.png;Resources\vehicle_location.png;Resources\icon_north_arrow.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
@@ -53,7 +40,7 @@
     <None Update="Data\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Resources\coyote_paw.png;Resources\drugs_icon.png;Resources\hotel_icon.png;Resources\icon_gps_disabled.png;Resources\icon_gps_enabled.png;Resources\icon_gps_point.gif;Resources\pin.png;Resources\thinkgeo_logo.png;Resources\vandalism_icon.png;Resources\vehicle-location.png;Resources\weapon_icon.png">
+    <None Update="Resources\coyote_paw.png;Resources\drugs_icon.png;Resources\hotel_icon.png;Resources\icon_gps_disabled.png;Resources\icon_gps_enabled.png;Resources\icon_gps_point.gif;Resources\vandalism_icon.png;Resources\vehicle-location.png;Resources\weapon_icon.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Samples\samples.json;Samples\Documentation\*.md">
@@ -76,24 +63,13 @@
     <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3800.47" />
     <PackageReference Include="System.Text.Json" Version="10.0.9" />
-    <PackageReference Include="ThinkGeo.Cad" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.FileGeoDatabase" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.Gdal" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.NauticalCharts" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.PostgreSql" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.SqlServer" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.UI.Wpf" Version="15.0.1" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Update="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Update="Resource.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resource.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
+    <PackageReference Include="ThinkGeo.Cad" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.FileGeoDatabase" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.Gdal" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.NauticalCharts" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.PostgreSql" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.SqlServer" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.UI.Wpf" Version="15.1.0" />
   </ItemGroup>
 
   <ItemGroup>

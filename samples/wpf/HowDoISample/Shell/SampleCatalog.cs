@@ -15,7 +15,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
     /// (165 entries), the classic <c>samples.json</c> (143) and the generated
     /// overview table (140 rows, last generated on the classic side) - which is
     /// how 23 samples, including every GPU-only one, ended up missing from the
-    /// table the app itself renders. See issue #954.
+    /// table the app itself renders.
     /// </para>
     /// <para>
     /// Ordering is the menu order: groups in the order below, samples in the
@@ -57,7 +57,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "Every sample in one table, with what it does, the API to search for and what it draws with",
                 "SampleCatalog", SampleDraws.Page, typeof(HomePage), () => new HomePage(),
                 aliases: "home, index, which gallery, .NET Framework, Classic gallery"),
-            new SampleEntry("Start Here", "GPU or Classic?", "RendererGuidePage.xaml",
+            new SampleEntry("Start Here", "GPU or Classic?", "RendererGuidePage.xaml.cs",
                 "Why a map is drawn with a style document, which way each kind of data goes, where the classic overlays still belong, and what overlays do when the map tilts",
                 "GpuBasemap", SampleDraws.Page, typeof(RendererGuidePage), () => new RendererGuidePage(),
                 aliases: "renderer, style document, classic overlay, DynamicSource, paint delegate, tilt, drape"),
@@ -68,7 +68,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "AddFeatureLayer", SampleDraws.SideBySide, typeof(Samples.MigrateAClassicLayer), () => new Samples.MigrateAClassicLayer(),
                 aliases: "FeatureLayerTranslator, Translate, Warnings, ZoomLevelSet, LayerOverlay, migrate, v14, Custom Background, CustomBackground, background, BackgroundOverlay, SetBackground, GeoLinearGradientBrush"),
             new SampleEntry("Start Here", "Frequently Asked Questions", "FaqViewer.cs",
-                "Which gallery to open, API keys, tile caches, blank maps, style.json errors, touch, cancelling async calls and click events",
+                "Which gallery to open, style document or classic overlays, API keys, tile caches, blank maps, style.json errors, touch, canceling async calls and click events",
                 "MarkdownDocumentViewer", SampleDraws.Page, typeof(Samples.FaqViewer), () => new Samples.FaqViewer(),
                 aliases: "FAQ, CloudApiKey, ClientId, ClientSecret, VectorTileCache, FileTileCache, TileLoadFailed, OperationCanceledException, MapClickDoubleClickMode"),
 
@@ -95,19 +95,19 @@ namespace ThinkGeo.UI.Wpf.HowDoI
             // From here down the server sends features rather than tiles -
             // geometry and attributes you style yourself, which is why these
             // rows lead straight into Styling.
-            new SampleEntry("Maps from a Service - Vector", "WFS", "WFS.xaml.cs",
+            new SampleEntry("Maps from a Service - Vector", "WFS", "Wfs.xaml.cs",
                 "Dutch cadastral parcels from PDOK's WFS V2 service merged into the basemap style, numbered from their own attributes once you zoom in",
-                "WfsV2AsyncFeatureSource", SampleDraws.Style, typeof(Samples.WFS), () => new Samples.WFS(),
+                "WfsV2AsyncFeatureSource", SampleDraws.Style, typeof(Samples.Wfs), () => new Samples.Wfs(),
                 aliases: "Web Feature Service, WfsV2AsyncFeatureSource, WfsV2FeatureSource, MinDataZoom, FeatureSourceVectorTileSource, PDOK, cadastre",
                 service: "PDOK"),
-            new SampleEntry("Maps from a Service - Vector", "OGC API Feature Server", "OGCAPIFeatureServer.xaml.cs",
+            new SampleEntry("Maps from a Service - Vector", "OGC API Feature Server", "OgcApiFeatureServer.xaml.cs",
                 "The named places of Spain from IGN's OGC API Features service, merged into the basemap style as dots labeled from their own attributes",
-                "OgcApiAsyncFeatureSource", SampleDraws.Style, typeof(Samples.OGCAPIFeatureServer), () => new Samples.OGCAPIFeatureServer(),
+                "OgcApiAsyncFeatureSource", SampleDraws.Style, typeof(Samples.OgcApiFeatureServer), () => new Samples.OgcApiFeatureServer(),
                 aliases: "OGC API Features, OgcApiAsyncFeatureSource, OgcApiFeatureSource, MinDataZoom, IGN, named places",
                 service: "IGN Spain"),
-            new SampleEntry("Maps from a Service - Vector", "NOAA Weather", "NOAAWeather.xaml.cs",
+            new SampleEntry("Maps from a Service - Vector", "NOAA Weather", "NoaaWeather.xaml.cs",
                 "NOAA's live feeds over the basemap - weather stations as dots colored by their current temperature, or the active weather warnings as areas colored by severity",
-                "NoaaWeatherStationFeatureSource", SampleDraws.Style, typeof(Samples.NOAAWeather), () => new Samples.NOAAWeather(),
+                "NoaaWeatherStationFeatureSource", SampleDraws.Style, typeof(Samples.NoaaWeather), () => new Samples.NoaaWeather(),
                 aliases: "NOAA Weather Stations, NOAA Weather Warnings, NOAAWeatherStations, NOAAWeatherWarnings, NoaaWeatherStationFeatureSource, NoaaWeatherWarningsFeatureSource, temperature, step, circle-color, severity, match",
                 service: "NOAA"),
 
@@ -120,14 +120,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "ThinkGeoRasterTileSource", SampleDraws.Style, typeof(Samples.RasterMapProviders), () => new Samples.RasterMapProviders(),
                 aliases: "XYZ Tile Server, XyzTileServer, XyzRasterTileSource, OpenStreetMapRasterTileSource, custom XYZ URL, tile URL template, UserAgent, AddRaster, ThinkGeo Raster Map, Azure Maps, Google Maps, HERE, Mapbox",
                 service: "OpenStreetMap"),
-            new SampleEntry("Maps from a Service - Raster", "WMS", "WMS.xaml.cs",
+            new SampleEntry("Maps from a Service - Raster", "WMS", "Wms.xaml.cs",
                 "NASA GIBS true-color imagery of the Earth two days ago over the basemap - one GetMap request per web-mercator tile",
-                "WmsRasterTileSource", SampleDraws.Style, typeof(Samples.WMS), () => new Samples.WMS(),
+                "WmsRasterTileSource", SampleDraws.Style, typeof(Samples.Wms), () => new Samples.Wms(),
                 aliases: "Web Map Service, WmsRasterTileSource, WmsClient, SendingHttpRequest, authentication, credentials, StyleLayerSlot, NASA GIBS",
                 service: "NASA GIBS"),
-            new SampleEntry("Maps from a Service - Raster", "WMTS", "WMTS.xaml.cs",
+            new SampleEntry("Maps from a Service - Raster", "WMTS", "Wmts.xaml.cs",
                 "The Swiss national map from swisstopo's WMTS server as the basemap, read through its web-mercator tile matrix set",
-                "WmtsRasterTileSource", SampleDraws.Style, typeof(Samples.WMTS), () => new Samples.WMTS(),
+                "WmtsRasterTileSource", SampleDraws.Style, typeof(Samples.Wmts), () => new Samples.Wmts(),
                 aliases: "Web Map Tile Service, WmtsRasterTileSource, TileMatrixSetName, swisstopo",
                 service: "swisstopo"),
 
@@ -148,9 +148,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "FeatureSourceVectorTileSource", SampleDraws.Style, typeof(Samples.VectorFileFormats), () => new Samples.VectorFileFormats(),
                 aliases: "ShapeFileFeatureSource, GeoJsonFeatureSource, KmlGdalFeatureSource, GpxFeatureSource, TabFeatureSource, TinyGeoFeatureSource, CadFeatureSource, DWG, GeoPdfGdalFeatureSource, InMemoryFeatureSource, shapefile, build features in code"),
             new SampleEntry("Your Data", "Raster File Formats", "RasterFileFormats.xaml.cs",
-                "Open a raster file - GeoTIFF, JPEG 2000, a plain JPEG, MrSID or ECW, or a plain JPEG read by GdalRasterSource itself - warped to Web Mercator once and served as tiles",
+                "Open a raster file - GeoTIFF, JPEG 2000, MrSID, or a plain JPEG with its world file read by GdalRasterSource itself - warped to Web Mercator once and served as tiles",
                 "ClassicRasterTileSource", SampleDraws.Style, typeof(Samples.RasterFileFormats), () => new Samples.RasterFileFormats(),
-                aliases: "GdalRasterSource, GeoTiffGdalRasterSource, Jpeg2000GdalRasterSource, MrSidRasterSource, EcwGdalRasterSource, WarpProjection, world file, GeoTIFF"),
+                aliases: "GdalRasterSource, GeoTiffGdalRasterSource, Jpeg2000GdalRasterSource, MrSidRasterSource, WarpProjection, world file, GeoTIFF"),
             // A GeoPackage and an Esri file geodatabase sit here rather than with the
             // vector files: you open them by table, the way you open SQLite or Postgres,
             // and a GeoPackage IS a SQLite file.
@@ -172,10 +172,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI
 
             // ---- Styling ----
             // One row, not four: this sample already styles a point layer, a line
-            // layer and a polygon layer and labels each of them. The PDF export stays here
-            // until Print the Map gets a style-document mode (plan G1).
+            // layer and a polygon layer and labels each of them.
             new SampleEntry("Styling", "Render Points, Lines and Polygons", "RenderPointsLinesAndPolygons.xaml.cs",
-                "Parks, streets and hotels styled and labelled from the style document beside the map, editable while it runs, and exported from the same document to a vector PDF",
+                "Parks, streets and hotels styled and labeled from the style document beside the map, editable while it runs, and exported from the same document to a vector PDF",
                 "GpuBasemap", SampleDraws.Style, typeof(Samples.RenderPointsLinesAndPolygons), () => new Samples.RenderPointsLinesAndPolygons(),
                 aliases: "Render Points, Render Lines, Render Areas, circle, line, fill, symbol, export PDF, PdfGeoCanvas, MapStyleFeatureAsyncLayer"),
             // One row for ValueStyle, ClassBreakStyle, FilterStyle, boolean-expression styles
@@ -198,17 +197,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "Labels in six scripts drawn offline from glyph files the style points at, from font files in a folder, or from the installed fonts and the built-in Noto Sans - each source drawing what the one before it lacks",
                 "GpuBasemap.LocalFontsDirectory", SampleDraws.Style, typeof(Samples.LocalFonts), () => new Samples.LocalFonts(),
                 aliases: "MVT with Local Fonts, MVTWithLocalFonts, glyphs, offline glyphs, pbf, font folder, CJK, Noto Sans SC, GoNoto, text-font"),
-            // What a document cannot hold - the clock, or a C# lambda over the feature - is a
-            // code-built layer. Replaces "Render Based on Regex" and "Custom Styles".
+            // What a document cannot hold - the clock, a C# lambda over the feature, data
+            // generated in code - is a code-built layer. Replaces "Render Based on Regex" and
+            // "Custom Styles"; "Style Layer Toggles" and "Display Dot Density" folded in.
             new SampleEntry("Styling", "Render Based on Code", "RenderBasedOnCode.xaml.cs",
-                "Day and night sweep the world's capitals as the clock switches code-built layers on and off, and a C# paint lambda shades the US states by population density under the basemap's roads and labels",
+                "Day and night sweep the world's capitals as the clock switches code-built layers on and off, a C# paint lambda shades the US states by population density, or dots generated as data show owners and renters in each state - and every basemap layer has its own switch",
                 "StyleLayer.CreateFill", SampleDraws.Style, typeof(Samples.RenderBasedOnCode), () => new Samples.RenderBasedOnCode(),
-                aliases: "Custom Styles, Render Based on Regex, paint delegate, StyleLayer.CreateCircle, SetLayerVisibility, choropleth"),
+                aliases: "Custom Styles, Render Based on Regex, paint delegate, StyleLayer.CreateCircle, SetLayerVisibility, choropleth, Style Layer Toggles, StyleLayerToggles, MapStyle.SetLayerVisibility, MapStyle.StyleLayers, layer visibility, IsVisible, Display Dot Density, DisplayDotDensity, DotDensityStyle, dot density, InMemoryFeatureSource"),
             // The map's own style document, managed and composed at runtime.
-            new SampleEntry("Styling", "Style Layer Toggles", "StyleLayerToggles.xaml.cs",
-                "Turn individual style.json layers on and off while the map is live",
-                "MapStyle.SetLayerVisibility", SampleDraws.Style, typeof(Samples.StyleLayerToggles), () => new Samples.StyleLayerToggles(),
-                aliases: "layer visibility, IsVisible"),
             new SampleEntry("Styling", "Insert a Layer Under the Labels", "InsertALayerUnderTheLabels.xaml.cs",
                 "Aerial imagery under vector streets and labels, with a translucent wash inserted above the roads and below the labels - a slot no overlay can reach, because an overlay is always above everything",
                 "GpuBasemap", SampleDraws.Style, typeof(Samples.InsertALayerUnderTheLabels), () => new Samples.InsertALayerUnderTheLabels(),
@@ -220,13 +216,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI
             // Stands where the classic DisplayISOLine row did: the field is interpolated and
             // contoured as the map draws, instead of IDW plus marching squares per redraw.
             new SampleEntry("Styling", "Isolines", "Isolines.xaml.cs",
-                "Contour lines interpolated from mosquito counts at scattered points, labelled, with filled bands, levels, line width and interpolation on live controls",
+                "Contour lines interpolated from mosquito counts at scattered points, labeled, with filled bands, levels, line width and interpolation on live controls",
                 "AddIsolines", SampleDraws.Style, typeof(Samples.Isolines), () => new Samples.Isolines(),
                 aliases: "GpuIsolines, DisplayISOLine, DynamicIsoLineLayer, IsoLineLayer, contour lines, PointValueSource, IsolineStyle"),
-            new SampleEntry("Styling", "Display Dot Density", "DisplayDotDensity.xaml.cs",
-                "Two colors of dot mixed inside each state - countable, and a composition a heatmap cannot show - with the dots generated once as data",
-                "GpuBasemap", SampleDraws.Style, typeof(Samples.DisplayDotDensity), () => new Samples.DisplayDotDensity(),
-                aliases: "DotDensityStyle"),
 
             // ---- Dynamic Data ----
             new SampleEntry("Dynamic Data", "Dynamic Rendering", "DynamicRendering.xaml.cs",
@@ -238,35 +230,31 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "DynamicSource", SampleDraws.Style, typeof(Samples.LiveFlights), () => new Samples.LiveFlights(),
                 aliases: "aircraft, flights, dead reckoning, DynamicSource.SetPoint, DynamicSource.SetLine, moving markers",
                 service: "OpenSky"),
-            new SampleEntry("Dynamic Data", "Vehicle Navigation", "VehicleNavigation.xaml.cs",
+            new SampleEntry("Dynamic Data", "GPS Navigation", "GpsNavigation.xaml.cs",
                 "A car drives a recorded GPS route to the Empire State Building, the camera following and turning with it, or holding still over the whole route",
-                "DynamicSource.SetLine", SampleDraws.Style, typeof(Samples.VehicleNavigation), () => new Samples.VehicleNavigation(),
-                aliases: "vehicle tracking, GPS track, follow camera, ZoomToAsync, CurrentExtentChangedInAnimation, DynamicSource.SetPoint, DynamicSource.SetArea"),
-            new SampleEntry("Dynamic Data", "NEXRAD Weather Radar", "NexradRadar.xaml.cs",
+                "DynamicSource.SetLine", SampleDraws.Style, typeof(Samples.GpsNavigation), () => new Samples.GpsNavigation(),
+                aliases: "Vehicle Navigation, VehicleNavigation, navigation, GPS, vehicle tracking, GPS track, follow camera, ZoomToAsync, CurrentExtentChangedInAnimation, DynamicSource.SetPoint, DynamicSource.SetArea"),
+            new SampleEntry("Dynamic Data", "Weather Radar", "WeatherRadar.xaml.cs",
                 "The latest US radar composite over the basemap, looping through the last half hour",
-                "GeoImageRasterTileSource", SampleDraws.Style, typeof(Samples.NexradRadar), () => new Samples.NexradRadar(),
-                aliases: "radar, weather, georeferenced image, GeoImageRasterTileSource.Update, AddRaster",
+                "GeoImageRasterTileSource", SampleDraws.Style, typeof(Samples.WeatherRadar), () => new Samples.WeatherRadar(),
+                aliases: "NEXRAD Weather Radar, NexradRadar, NEXRAD, radar, weather, georeferenced image, GeoImageRasterTileSource.Update, AddRaster",
                 service: "Iowa Environmental Mesonet"),
-            new SampleEntry("Dynamic Data", "Wind as a Vector Field", "NdfdWindField.xaml.cs",
-                "NDFD surface wind over the US as streaming particles colored by speed, or as arrows from the same field",
-                "VectorFieldSource", SampleDraws.Style, typeof(Samples.NdfdWindField), () => new Samples.NdfdWindField(),
-                aliases: "wind, NDFD, AddParticleFlow, AddVectorField, FlowVector, particles, arrows"),
-            new SampleEntry("Dynamic Data", "Animate a Weather Grid", "NdfdSkyGridAnimation.xaml.cs",
-                "An NDFD sky-cover forecast over the US, one forecast hour at a time with its valid time; play it, drag through the hours, or switch color ramps",
-                "InMemoryGridSource", SampleDraws.Style, typeof(Samples.NdfdSkyGridAnimation), () => new Samples.NdfdSkyGridAnimation(),
-                aliases: "GridSource, AddGridFill, SetValues, GdalGrid, NDFD, GRIB, sky cover, color ramp, ColorStop"),
+            new SampleEntry("Dynamic Data", "Weather Grids", "WeatherGrids.xaml.cs",
+                "Two NDFD forecasts over the US: sky cover played hour by hour - drag through the hours or switch color ramps - and surface wind as streaming particles or arrows",
+                "InMemoryGridSource", SampleDraws.Style, typeof(Samples.WeatherGrids), () => new Samples.WeatherGrids(),
+                aliases: "Animate a Weather Grid, NdfdSkyGridAnimation, Wind as a Vector Field, NdfdWindField, GridSource, AddGridFill, SetValues, GdalGrid, NDFD, GRIB, sky cover, color ramp, ColorStop, wind, VectorFieldSource, AddParticleFlow, AddVectorField, FlowVector, particles, arrows"),
 
             // ---- 3D & Camera ----
-            // 3D Buildings merged in: the check box draws or skips the fill-extrusion layer the
-            // basemap style already carries; it does not extrude footprints of your own.
-            new SampleEntry("3D & Camera", "Perspective Tilt", "PerspectiveTilt.xaml.cs",
-                "Tilt the camera over midtown Manhattan in vector tiles, with the basemap style's buildings on or off, or over a raster basemap of the San Francisco Bay",
-                "TiltAngle", SampleDraws.Style, typeof(Samples.PerspectiveTilt), () => new Samples.PerspectiveTilt(),
-                aliases: "3D Buildings, Buildings3DInteractive, GpuBasemap, GpuBasemap.IsExtrusionDrawingEnabled, IsExtrusionDrawingEnabled, fill-extrusion, buildings, TiltToAsync, IsTiltEnabled, pitch"),
-            new SampleEntry("3D & Camera", "3D Terrain", "Terrain3D.xaml.cs",
-                "Aerial imagery draped over the Grand Canyon's terrain with relief shading; click two points for an elevation profile along the ground",
-                "MapStyle.SetTerrain", SampleDraws.Style, typeof(Samples.Terrain3D), () => new Samples.Terrain3D(),
-                aliases: "RasterDemSource, DemEncoding.Terrarium, hillshade, DEM, elevation profile, GetElevationProfileAsync, GetElevationAsync, RemoveTerrain, GpuBasemap",
+            // Perspective Tilt and 3D Buildings merged in: the buildings are the fill-extrusion
+            // layer the basemap style already carries, not footprints of your own.
+            new SampleEntry("3D & Camera", "Buildings in 3D", "BuildingsIn3D.xaml.cs",
+                "Manhattan's buildings standing up from the basemap style on a map that opens tilted over Fifth Avenue and Central Park; switch between the light and the dark theme",
+                "TiltAngle", SampleDraws.Style, typeof(Samples.BuildingsIn3D), () => new Samples.BuildingsIn3D(),
+                aliases: "Perspective Tilt, PerspectiveTilt, 3D Buildings, Buildings3DInteractive, GpuBasemap, SetStyleAsync, ThinkGeoVectorStyles.Light, ThinkGeoVectorStyles.Dark, dark theme, fill-extrusion, buildings, IsTiltEnabled, pitch"),
+            new SampleEntry("3D & Camera", "Terrain and Hillshade", "TerrainAndHillshade.xaml.cs",
+                "Aerial imagery draped over Mount Rainier's terrain, or a vector map of the same ground shaded by a hillshade layer; click two points for an elevation profile along the ground",
+                "MapStyle.SetTerrain", SampleDraws.StyleAndOverlay, typeof(Samples.TerrainAndHillshade), () => new Samples.TerrainAndHillshade(),
+                aliases: "3D Terrain, Terrain3D, RasterDemSource, DemEncoding.Terrarium, AddHillshade, HillshadePaint, hillshade, SetSky, DEM, elevation profile, GetElevationProfileAsync, GetElevationAsync, SimpleMarkerOverlay, GpuBasemap",
                 service: "AWS Terrain Tiles"),
             new SampleEntry("3D & Camera", "Lane-Level Navigation", "LaneLevelNavigation.xaml.cs",
                 "An in-car view driving 3.7 km through the Wolfsburg OpenDRIVE HD map: every surveyed lane and its paint, a follow camera, the basemap's buildings, and a card with the current lane and the distance to the next lane change",
@@ -274,30 +262,19 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 aliases: "OpenDRIVE, HD map, lanes, Wolfsburg, follow camera, ZoomToAsync, CurrentExtentChangedInAnimation, StyleLayerType.FillExtrusion, InMemoryFeatureSource"),
 
             // ---- Map Navigation ----
+            // Zoom to Extents and Scales and Resize the Map folded in as panel controls.
             new SampleEntry("Map Navigation", "Map Navigation", "MapNavigation.xaml.cs",
-                "Pan, zoom, rotate and tilt around the Empire State Building with the mouse - or with fingers once Touch screen is on - and watch MapClick, MapDoubleClick, CurrentScaleChanged and CurrentExtentChanged arrive in a log",
+                "Pan, zoom, rotate and tilt around the Empire State Building with the mouse, touch or code - zoom in and out, to a typed scale, to a layer's extent or to a point, rotate with a slider, make the wheel stop at printed-map scales, choose what a resize keeps - and watch the map's events arrive in a log",
                 "ZoomToAsync", SampleDraws.StyleAndOverlay, typeof(Samples.MapNavigation), () => new Samples.MapNavigation(),
-                aliases: "pan, zoom, rotate, tilt, compass, reset north, touch, touch screen, Navigate on Touch Screen, NavigateOnTouchScreen, IsManipulationEnabled, map events, Basic Map Events, MapClick, MapDoubleClick, CurrentExtentChanged, CurrentScaleChanged, RotationAngle"),
-            new SampleEntry("Map Navigation", "Zoom to Extents and Scales", "ZoomToExtents.xaml.cs",
-                "Zoom in and out, to a typed scale, to the Frisco boundary's extent and to a point, rotate with a slider, and make the wheel stop at printed-map scales",
-                "ZoomToAsync", SampleDraws.Style, typeof(Samples.ZoomToExtents), () => new Samples.ZoomToExtents(),
-                aliases: "Zoom to Extents, ZoomToExtents, ZoomScales, CurrentExtent, CenterAtAsync, ZoomInAsync, ZoomOutAsync, GetBoundingBox, zoom to scale, zoom to layer"),
+                aliases: "pan, zoom, rotate, tilt, compass, reset north, touch, touch screen, Navigate on Touch Screen, NavigateOnTouchScreen, IsManipulationEnabled, map events, Basic Map Events, MapClick, MapDoubleClick, CurrentExtentChanged, CurrentScaleChanged, RotationAngle, RotationAngleChanging, Zoom to Extents and Scales, Zoom to Extents, ZoomToExtents, ZoomScales, CurrentExtent, CenterAtAsync, ZoomInAsync, ZoomOutAsync, GetBoundingBox, MapUtil.GetScale, zoom to scale, zoom to layer, printed scales, Resize the Map, ResizeTheMap, MapResizeMode, PreserveScale, PreserveScaleAndCenter, PreserveExtent, resize"),
             new SampleEntry("Map Navigation", "Restrict Map Extent", "RestrictMapExtent.xaml.cs",
-                "Pan and zoom inside a red box around Dallas: RestrictExtent keeps the view inside it, MaximumScale and MinimumScale bound the zoom, and each can be switched off",
+                "Pan, zoom and tilt inside a red box over downtown Dallas: RestrictExtent keeps the view inside it, MaximumScale and MinimumScale hold the zoom between 1:2,000 and 1:50,000, and each can be switched off",
                 "RestrictExtent", SampleDraws.Style, typeof(Samples.RestrictMapExtent), () => new Samples.RestrictMapExtent(),
                 aliases: "MaximumScale, MinimumScale, limit panning, zoom range, map bounds"),
-            new SampleEntry("Map Navigation", "Resize the Map", "ResizeTheMap.xaml.cs",
-                "Drag the bar beside the map to resize it and see what each MapResizeMode keeps: the scale, the scale and the center, or the extent",
-                "MapResizeMode", SampleDraws.Style, typeof(Samples.ResizeTheMap), () => new Samples.ResizeTheMap(),
-                aliases: "PreserveScale, PreserveScaleAndCenter, PreserveExtent, resize"),
             new SampleEntry("Map Navigation", "Overview Map", "OverviewMap.xaml.cs",
                 "A small overview map whose red frame follows and turns with the main map's view; click the overview to recenter the main map there",
                 "CurrentExtentChanged", SampleDraws.Style, typeof(Samples.OverviewMap), () => new Samples.OverviewMap(),
                 aliases: "overview, mini map, inset map, locator map, DynamicSource, MapMouseDown, RotationAngleChanging"),
-            new SampleEntry("Map Navigation", "Zoom to the Black Hole", "ZoomToBlackHole.xaml.cs",
-                "Fly with an animated ZoomToAsync from the galaxy M87 down to the shadow of its black hole, through ten pictures nested inside each other",
-                "ZoomToAsync", SampleDraws.Style, typeof(Samples.ZoomToBlackHole), () => new Samples.ZoomToBlackHole(),
-                aliases: "fly to, animation, MapAnimationSettings, DefaultAnimationSettings, GeoImageRasterTileSource, powers of ten, M87"),
 
             // ---- Markers & Popups ----
             // Three rows. "Markers and Popups on a Tilted Map" and "Animated Marker" folded
@@ -328,21 +305,17 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "Let the user drag and resize the scale line, scale bar, logo, legend and a compass showing true north and magnetic north",
                 "AdornmentLayer", SampleDraws.StyleAndOverlay, typeof(Samples.DragResizeAdornments), () => new Samples.DragResizeAdornments(),
                 aliases: "Magnetic North, MagneticNorth, MagneticDeclinationAdornmentLayer, compass, north arrow, True North, Grid North, AdornmentDragMode, AdornmentResizeMode"),
-            new SampleEntry("Map Tools & Adornments", "ScaleLine and ScaleBar", "ScaleLineScaleBar.xaml.cs",
-                "A scale line and a scale bar given the map's projection so they report ground distance; switch the scale line's unit system and text styles",
-                "ScaleLineAdornmentLayer", SampleDraws.StyleAndOverlay, typeof(Samples.ScaleLineScaleBar), () => new Samples.ScaleLineScaleBar(),
-                aliases: "ScaleBarAdornmentLayer, ScaleLineUnitSystem, scale bar, scale line units"),
+            new SampleEntry("Map Tools & Adornments", "Scale Line and Scale Bar", "ScaleLineAndScaleBar.xaml.cs",
+                "A scale line and a scale bar given the map's projection so they report ground distance; switch both between metric, imperial and nautical units, and the scale line's text styles",
+                "ScaleLineAdornmentLayer", SampleDraws.StyleAndOverlay, typeof(Samples.ScaleLineAndScaleBar), () => new Samples.ScaleLineAndScaleBar(),
+                aliases: "ScaleLine and ScaleBar, ScaleLineScaleBar, ScaleBarAdornmentLayer, ScaleLineUnitSystem, UnitFamily, UnitSystem, scale bar, scale line units"),
             // A legend is an adornment - it sits in the map's corner like the scale bar
             // and the north arrow, not in the style document - so it belongs here rather
-            // than among the styling samples.
-            new SampleEntry("Map Tools & Adornments", "Legend", "Legend.xaml.cs",
-                "Build a legend whose swatches are the styles the map draws with",
-                "LegendAdornmentLayer", SampleDraws.StyleAndOverlay, typeof(Samples.Legend), () => new Samples.Legend(),
-                aliases: "LegendItem, ClassBreakStyle legend, map key"),
-            new SampleEntry("Map Tools & Adornments", "Display Graticule Lines", "DisplayGraticuleLines.xaml.cs",
-                "Display graticule lines - a latitude/longitude grid",
-                "GraticuleLineStyle", SampleDraws.StyleAndOverlay, typeof(Samples.DisplayGraticuleLines), () => new Samples.DisplayGraticuleLines(),
-                aliases: "GraticuleFeatureLayer, lat/lon grid, grid lines"),
+            // than among the styling samples. The graticule frames the map the same way.
+            new SampleEntry("Map Tools & Adornments", "Graticule Lines and Legend", "GraticuleLinesAndLegend.xaml.cs",
+                "US states shaded by population under a degree grid labeled at the map's edges, with a legend whose swatches are the styles the map draws with",
+                "LegendAdornmentLayer", SampleDraws.StyleAndOverlay, typeof(Samples.GraticuleLinesAndLegend), () => new Samples.GraticuleLinesAndLegend(),
+                aliases: "Legend, Display Graticule Lines, DisplayGraticuleLines, GraticuleAdornmentLayer, GraticuleLineStyle, GraticuleFeatureLayer, LegendItem, ClassBreakStyle legend, map key, lat/lon grid, grid lines"),
             new SampleEntry("Map Tools & Adornments", "Measure Distance and Area", "MeasureDistanceAndArea.xaml.cs",
                 "Measure distance and area on the map with the overlay that annotates as you draw",
                 "MeasureInteractiveOverlay", SampleDraws.StyleAndOverlay, typeof(Samples.MeasureDistanceAndArea), () => new Samples.MeasureDistanceAndArea(),
@@ -356,14 +329,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "Draw points, lines and polygons, edit them with handles and vertices, delete them, measure them, and watch the TrackOverlay and EditOverlay events in a log",
                 "EditOverlay", SampleDraws.StyleAndOverlay, typeof(Samples.EditFeatures), () => new Samples.EditFeatures(),
                 aliases: "Edit Map Events, EditMapEvents, TrackOverlay, TrackMode, TrackEnded, VertexMoved, FeatureDragged, FeatureResized, FeatureRotated, draw shapes, editing events"),
-            new SampleEntry("Draw & Edit", "Edit Features with Snapping", "EditWithSnapping.xaml.cs",
-                "Drag a vertex into a circle, and it will snap to its center",
-                "VertexMovingEditInteractiveOverlayEventArgs", SampleDraws.StyleAndOverlay, typeof(Samples.EditWithSnapping), () => new Samples.EditWithSnapping(),
-                aliases: "snap, snapping, VertexMoving, tolerance"),
-            new SampleEntry("Draw & Edit", "Edit with Constraints", "EditWithConstraints.xaml.cs",
-                "Keep vertices at least 300 m apart on the ground, keep a rectangle rectangular, type exact coordinates",
-                "VertexAddingEditInteractiveOverlayEventArgs", SampleDraws.StyleAndOverlay, typeof(Samples.EditWithConstraints), () => new Samples.EditWithConstraints(),
-                aliases: "VertexAdding, Cancel, minimum vertex spacing, rectangle constraint, exact coordinates"),
+            new SampleEntry("Draw & Edit", "Edit with Snapping and Constraints", "EditWithSnappingAndConstraints.xaml.cs",
+                "Snap a dragged vertex onto a nearby school, or keep vertices at least 300 m apart on the ground, keep a rectangle rectangular and type exact coordinates - each rule a vertex event that adjusts or cancels the edit",
+                "VertexMovingEditInteractiveOverlayEventArgs", SampleDraws.StyleAndOverlay, typeof(Samples.EditWithSnappingAndConstraints), () => new Samples.EditWithSnappingAndConstraints(),
+                aliases: "Edit Features with Snapping, EditWithSnapping, Edit with Constraints, EditWithConstraints, VertexAddingEditInteractiveOverlayEventArgs, snap, snapping, VertexMoving, VertexAdding, VertexMoved, Cancel, tolerance, minimum vertex spacing, rectangle constraint, exact coordinates"),
 
             // ---- Shapes & Spatial Queries ----
             new SampleEntry("Shapes & Spatial Queries", "Get Data from Features", "GetDataFromFeatures.xaml.cs",
@@ -375,13 +344,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "QueryTools", SampleDraws.StyleAndOverlay, typeof(Samples.FindFeaturesBySpatialRelation), () => new Samples.FindFeaturesBySpatialRelation(),
                 aliases: "Check if Features are Equal, CheckIfFeaturesAreEqual, GetFeaturesTopologicalEqual, topological equality, duplicate features, GetFeaturesContaining, GetFeaturesCrossing, GetFeaturesDisjointed, GetFeaturesIntersecting, GetFeaturesOverlapping, GetFeaturesTouching, GetFeaturesWithin, GetFeaturesWithinDistanceOf, spatial query"),
             new SampleEntry("Shapes & Spatial Queries", "Shape Operations", "ShapeOperations.xaml.cs",
-                "Transform a shape - union, buffer, simplify, rotate, scale, translate, convex hull, envelope, intersection or difference - each one a single call on the shape",
+                "Transform a shape - union, buffer, simplify, rotate, scale, translate, convex hull, envelope, intersection or difference - or measure it - area, perimeter, center point in longitude and latitude, the shortest line to where you click, or a stretch of its boundary - each one a single call on the shape",
                 "BaseShape", SampleDraws.Style, typeof(Samples.ShapeOperations), () => new Samples.ShapeOperations(),
-                aliases: "Buffer, Simplify, Rotate, ScaleTo, TranslateByOffset, GetConvexHull, GetBoundingBox, GetIntersection, GetDifference, Union"),
-            new SampleEntry("Shapes & Spatial Queries", "Shape Measurements", "ShapeMeasurements.xaml.cs",
-                "Click a park or a trail and measure it - area, length, center point in longitude and latitude, the shortest line to the stadium, or a stretch of a line starting a given distance along",
-                "BaseShape", SampleDraws.Style, typeof(Samples.ShapeMeasurements), () => new Samples.ShapeMeasurements(),
-                aliases: "GetArea, GetLength, GetCenterPoint, GetShortestLineTo, GetLineOnALine"),
+                aliases: "Buffer, Simplify, Rotate, ScaleTo, TranslateByOffset, GetConvexHull, GetBoundingBox, GetIntersection, GetDifference, Union, Shape Measurements, ShapeMeasurements, GetArea, GetPerimeter, GetLength, GetCenterPoint, GetShortestLineTo, GetLineOnALine, measure a shape"),
             new SampleEntry("Shapes & Spatial Queries", "Validate Topology", "ValidateTopology.xaml.cs",
                 "Every rule TopologyValidator checks - what points may touch, what lines may cross, what polygons may leave between them - on shapes small enough to see the answer",
                 "TopologyValidator", SampleDraws.Style, typeof(Samples.ValidateTopology), () => new Samples.ValidateTopology()),
@@ -402,13 +367,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "GdalProjectionConverter", SampleDraws.Classic, typeof(Samples.ReprojectARaster), () => new Samples.ReprojectARaster(),
                 aliases: "Project a Raster, ProjectARaster, Reproject a Raster Tile Service, ReprojectRasterTiles, GeoTiffRasterLayer, RasterXyzTileAsyncLayer, OpenStreetMapAsyncLayer, ThinkGeoRasterMapsAsyncLayer, SingleTile",
                 service: "OpenStreetMap"),
-            new SampleEntry("Projections", "Any Projection", "AnyProjection.xaml.cs",
-                "A vector or satellite map in any of ten projections - zoom and pan as usual - animated from one projection to the next",
-                "DisplayProjection", SampleDraws.Style, typeof(Samples.AnyProjection), () => new Samples.AnyProjection(),
-                aliases: "Any Projection, Vector Tiles, Any Projection, Satellite Imagery, MorphBetweenProjectionsMvt, AnyProjectionRaster, AnimateDisplayProjectionAsync, FromProjString, proj4, Robinson, Mollweide, Albers, morph"),
-            new SampleEntry("Projections", "The Globe", "TheGlobe.xaml.cs",
-                "The same tiles on a sphere, and what it does when you zoom in far enough to let go",
-                "DisplayProjection.Globe", SampleDraws.Style, typeof(Samples.TheGlobe), () => new Samples.TheGlobe()),
+            new SampleEntry("Projections", "Globe and Projections", "GlobeAndProjections.xaml.cs",
+                "Satellite imagery or vector streets morphing between a globe, Web Mercator, Robinson, Mollweide and more projections - zoom and pan as usual",
+                "DisplayProjection", SampleDraws.Style, typeof(Samples.GlobeAndProjections), () => new Samples.GlobeAndProjections(),
+                aliases: "The Globe, TheGlobe, Any Projection, AnyProjection, DisplayProjection.Globe, globe, sphere, Vector Tiles, Satellite Imagery, MorphBetweenProjectionsMvt, AnyProjectionRaster, AnimateDisplayProjectionAsync, GlobeHandoverFactor, FromProjString, proj4, Robinson, Mollweide, Albers, morph"),
             // Replaces "Wrap the DateLine", which taught the classic overlay's translated
             // copies over geometry stored past the world edge. What is left to teach is
             // the seam in the DATA, and a flight across the Pacific is where every
@@ -483,14 +445,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI
         /// </summary>
         internal static readonly IReadOnlyList<Type> Featured = new[]
         {
-            typeof(Samples.PerspectiveTilt),
-            typeof(Samples.Terrain3D),
-            typeof(Samples.AnyProjection),
-            typeof(Samples.TheGlobe),
+            typeof(Samples.BuildingsIn3D),
+            typeof(Samples.TerrainAndHillshade),
+            typeof(Samples.GlobeAndProjections),
             typeof(Samples.AdvancedLabels),
             typeof(Samples.LiveFlights),
-            typeof(Samples.NdfdWindField),
-            typeof(Samples.NdfdSkyGridAnimation),
+            typeof(Samples.WeatherGrids),
         };
 
         /// <summary>The menu groups, in menu order.</summary>
@@ -625,7 +585,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI
         /// </summary>
         private static readonly HashSet<string> ExemptFromCatalogue = new HashSet<string>(StringComparer.Ordinal)
         {
-            // Infrastructure - the base control the two document viewers render into.
+            // Infrastructure - the base control the document viewers render into.
             "MarkdownDocumentViewer",
             // Pages the two provider samples show behind a radio button, not rows.
             "ThirdPartyBasemaps",

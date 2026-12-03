@@ -12,7 +12,7 @@ Common questions about the samples and about ThinkGeo Desktop Maps for WPF with 
 
 This one if your application runs on .NET Framework 4.8, or keeps code built on `LayerOverlay`, `FeatureLayer`, `ZoomLevelSet` and the `Style` classes: this gallery builds for both .NET Framework 4.8 and .NET 10, and it is the reference for those classes.
 
-Starting a new application on .NET 8 or later? Open the ThinkGeo 15 gallery (`HowDoISample`) instead. It draws the map from a style document, with tilt, terrain and the globe, and it has a page on bringing classic layers across.
+Starting a new application? Use the ThinkGeo 15 style-document API, which runs on .NET 8 or later, and open the ThinkGeo 15 gallery (`HowDoISample`, which builds for .NET 10) instead. It draws the map from a style document, with tilt, terrain and the globe, and it has a page on bringing classic layers across.
 
 ### Where do the ThinkGeo Cloud keys go, and how do I use my own?
 
@@ -64,7 +64,7 @@ See Map Navigation.
 
 ### The printer layers are marked obsolete. What do I use?
 
-The `*PrinterLayer` classes are superseded by the `*PrinterLayoutAsyncLayer` classes in ThinkGeo.Core (`MapPrinterLayoutAsyncLayer`, `LegendPrinterLayoutAsyncLayer`, `DataGridPrinterLayoutAsyncLayer` and the rest). The new layers draw on a `PdfGeoCanvas` for a vector PDF, and on `PrinterGeoCanvas` from ThinkGeo.Printers for a printer. See Print or Export to PDF.
+The `*PrinterLayer` classes are superseded by the `*PrinterLayoutAsyncLayer` classes in ThinkGeo.Core (`MapPrinterLayoutAsyncLayer`, `LegendPrinterLayoutAsyncLayer`, `DataGridPrinterLayoutAsyncLayer` and the rest). The new layers draw on a `PdfGeoCanvas` for a vector PDF, and on `PrinterGeoCanvas` from ThinkGeo.Printers for a printer. See Export to PDF.
 
 ---
 
@@ -93,7 +93,7 @@ mapView.CancellationTokenSource.Cancel();
 
 3. Start another map interaction, such as panning, to interrupt the current operation.
 
-Ways 2 and 3 both work by cancelling the map's internal `CancellationTokenSource`. Methods that change the map's state, such as `ZoomToAsync`, surface this as `OperationCanceledException` on the awaiter, so you can react to the interruption. `RefreshAsync` does not: the tile work stops, but the awaiter sees a normal completion. To observe a `RefreshAsync` cancel from the caller, use way 1: a token of your own that you cancel does throw.
+Ways 2 and 3 both work by canceling the map's internal `CancellationTokenSource`. Methods that change the map's state, such as `ZoomToAsync`, surface this as `OperationCanceledException` on the awaiter, so you can react to the interruption. `RefreshAsync` does not: the tile work stops, but the awaiter sees a normal completion. To observe a `RefreshAsync` cancel from the caller, use way 1: a token of your own that you cancel does throw.
 
 ### Why do some methods throw `OperationCanceledException` but others don't?
 

@@ -1,6 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 
-namespace ThinkGeo.MapSuite
+namespace NauticalChartsViewer.PresentationLib
 {
     internal class RingShape : DAIShape
     {

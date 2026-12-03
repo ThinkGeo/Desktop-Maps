@@ -1,6 +1,6 @@
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -16,10 +16,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     public partial class GetDataFromFeatures
     {
         private readonly PopupOverlay _popups = new PopupOverlay();
-        private bool _initialized;
-
-        // The tile cutter reads the source it is given on its own threads, so a source that
-        // is not safe to read from two threads at once is queried through a copy.
         private FeatureSource _parks;
         private Collection<Feature> _allParks;
 
@@ -28,60 +24,42 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             InitializeComponent();
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
+            Map.MapUnit = GeographyUnit.Meter;
 
-            _initialized = true;
-            try
+            var parks = new ShapeFileFeatureSource(SampleShared.Shapefile("Parks.shp"))
             {
-                Map.MapUnit = GeographyUnit.Meter;
+                ProjectionConverter = new ProjectionConverter(2276, 3857),
+            };
+            var tiles = new FeatureSourceVectorTileSource();
+            tiles.FeatureSources.Add("parks", parks);
 
-                var parks = new ShapeFileFeatureSource(SampleShared.Shapefile("Parks.shp"))
-                {
-                    ProjectionConverter = new ProjectionConverter(2276, 3857),
-                };
-                var tiles = new FeatureSourceVectorTileSource();
-                tiles.FeatureSources.Add("parks", parks);
-                _parks = parks.ConcurrentAccess == ConcurrentAccess.Safe ? parks : parks.CloneDeep();
+            // The tile cutter reads the source it is given on its own threads, so a source
+            // that is not safe to read from two threads at once is queried through a copy.
+            _parks = parks.ConcurrentAccess == ConcurrentAccess.Safe ? parks : parks.CloneDeep();
 
-                var cloud = new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) };
-                Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, cloud).AddStyle((string)Resources["StyleJson"], tiles));
-                Map.Overlays.Add(_popups);
+            Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) })
+                .AddStyle((string)Resources["StyleJson"], tiles));
+            Map.Overlays.Add(_popups);
 
-                _parks.Open();
-                _allParks = _parks.GetAllFeatures(ReturningColumnsType.AllColumns);
-                var parksBBox = _parks.GetBoundingBox();
-                _parks.Close();
+            _parks.Open();
+            _allParks = _parks.GetAllFeatures(ReturningColumnsType.AllColumns);
+            var bounds = _parks.GetBoundingBox();
+            _parks.Close();
 
-                ParkList.ItemsSource = _allParks.Select(ColumnText).ToList();
+            ParkList.ItemsSource = _allParks.Select(ColumnText).ToList();
 
-                Map.CenterPoint = parksBBox.GetCenterPoint();
-                Map.CurrentScale = MapUtil.GetScale(Map.MapUnit, parksBBox, Map.MapWidth, Map.MapHeight);
-                await Map.ZoomInAsync();
-                await Map.RefreshAsync();
-            }
-            catch
-            {
-                // Because async void methods don't return a Task, unhandled exceptions cannot be awaited or caught from outside.
-                // Therefore, it's good practice to catch and handle (or log) all exceptions within these "fire-and-forget" methods.
-            }
-        }
-
-        private void Mode_Checked(object sender, RoutedEventArgs e)
-        {
-            if (ParkList == null)
-            {
-                return;
-            }
-
-            ParkList.Visibility = ListAll.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+            Map.CenterPoint = bounds.GetCenterPoint();
+            // Half the scale that fits every park: the city's middle, where most of them are.
+            Map.CurrentScale = MapUtil.GetScale(Map.MapUnit, bounds, Map.MapWidth, Map.MapHeight) / 2;
+            await Map.RefreshAsync();
         }
 
         /// <summary>
-        /// The park under the click: the features of the source that contain the clicked point.
+        /// The park under the click: the feature of the source that contains the clicked point.
         /// </summary>
-        private void Map_MapClick(object sender, MapClickMapViewEventArgs e)
+        private async void Map_MapClick(object sender, MapClickMapViewEventArgs e)
         {
             _parks.Open();
             var park = _parks.SpatialQuery(e.WorldLocation, QueryType.Contains, ReturningColumnsType.AllColumns).FirstOrDefault();
@@ -89,7 +67,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             if (park != null)
             {
-                _ = ShowColumnsAsync(park);
+                await ShowColumnsAsync(park);
             }
         }
 
@@ -97,18 +75,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         {
             if (ParkList.SelectedIndex < 0) return;
 
-            try
-            {
-                var park = _allParks[ParkList.SelectedIndex];
-                Map.CenterPoint = park.GetShape().GetCenterPoint();
-                await ShowColumnsAsync(park);
-                await Map.RefreshAsync();
-            }
-            catch
-            {
-                // Because async void methods don't return a Task, unhandled exceptions cannot be awaited or caught from outside.
-                // Therefore, it's good practice to catch and handle (or log) all exceptions within these "fire-and-forget" methods.
-            }
+            var park = _allParks[ParkList.SelectedIndex];
+            Map.CenterPoint = park.GetShape().GetCenterPoint();
+            await ShowColumnsAsync(park);
+            await Map.RefreshAsync();
         }
 
         private async Task ShowColumnsAsync(Feature park)
@@ -126,15 +96,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         /// <summary>
         /// One line per column: each column of a feature is a data attribute.
         /// </summary>
-        private static string ColumnText(Feature feature)
-        {
-            var text = new StringBuilder();
-            foreach (var column in feature.ColumnValues)
-            {
-                text.AppendLine($"{column.Key}: {column.Value}");
-            }
-
-            return text.ToString().TrimEnd();
-        }
+        private static string ColumnText(Feature feature) =>
+            string.Join(Environment.NewLine, feature.ColumnValues.Select(column => $"{column.Key}: {column.Value}"));
     }
 }

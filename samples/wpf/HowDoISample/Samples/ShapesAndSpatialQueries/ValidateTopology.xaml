@@ -14,7 +14,9 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1F2226" } }
+      "paint": {
+          "background-color": "#1F2226" }
+    }
   ]
 }</sys:String>
         <Style x:Key="GroupHeading" TargetType="TextBlock">
@@ -30,7 +32,7 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"/>
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">
             <DockPanel>

@@ -54,13 +54,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async Task<Feature> ReprojectAFeature(Feature decimalDegreeFeature)
         {
-            // Show a loading graphic to let users know the request is running
-            //    loadingImage.Visibility = Visibility.Visible;
-
             var reprojectedFeature = await projectionCloudClient.ProjectAsync(decimalDegreeFeature, 4326, 3857);
-
-            // Hide the loading graphic
-            //    loadingImage.Visibility = Visibility.Hidden;
 
             return reprojectedFeature;
         }
@@ -70,13 +64,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         /// </summary>
         private async Task<Collection<Feature>> ReprojectMultipleFeatures(Collection<Feature> decimalDegreeFeatures)
         {
-            // Show a loading graphic to let users know the request is running
-            //  loadingImage.Visibility = Visibility.Visible;
-
             var reprojectedFeatures = await projectionCloudClient.ProjectAsync(decimalDegreeFeatures, 4326, 3857);
-
-            // Hide the loading graphic
-            // loadingImage.Visibility = Visibility.Hidden;
 
             return reprojectedFeatures;
         }
@@ -108,14 +96,21 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async void btnReprojectFeature_Click(object sender, EventArgs e)
         {
-            // Create a feature with coordinates in Decimal Degrees (4326)
-            var decimalDegreeFeature = new Feature(-96.834516, 33.150083);
+            try
+            {
+                // Create a feature with coordinates in Decimal Degrees (4326)
+                var decimalDegreeFeature = new Feature(-96.834516, 33.150083);
 
-            // Use the ProjectionCloudClient to convert between Decimal Degrees (4326) and Spherical Mercator (3857)
-            var sphericalMercatorFeature = await ReprojectAFeature(decimalDegreeFeature);
+                // Use the ProjectionCloudClient to convert between Decimal Degrees (4326) and Spherical Mercator (3857)
+                var sphericalMercatorFeature = await ReprojectAFeature(decimalDegreeFeature);
 
-            // Add the reprojected features to the map
-            await ClearMapAndAddFeaturesAsync(new Collection<Feature>() { sphericalMercatorFeature });
+                // Add the reprojected features to the map
+                await ClearMapAndAddFeaturesAsync(new Collection<Feature>() { sphericalMercatorFeature });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         private async void btnReprojectFeatures_Click(object sender, EventArgs e)
@@ -133,14 +128,22 @@ namespace ThinkGeo.UI.WinForms.HowDoI
                 catch (Exception ex)
                 {
                     MessageBox.Show(ex.Message, "Error");
+                    return;
                 }
             }
 
-            // Use the ProjectionCloudClient to convert between Decimal Degrees (4326) and Spherical Mercator (3857)
-            var sphericalMercatorFeatures = await ReprojectMultipleFeatures(decimalDegreeFeatures);
+            try
+            {
+                // Use the ProjectionCloudClient to convert between Decimal Degrees (4326) and Spherical Mercator (3857)
+                var sphericalMercatorFeatures = await ReprojectMultipleFeatures(decimalDegreeFeatures);
 
-            // Add the reprojected features to the map
-            await ClearMapAndAddFeaturesAsync(sphericalMercatorFeatures);
+                // Add the reprojected features to the map
+                await ClearMapAndAddFeaturesAsync(sphericalMercatorFeatures);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         #region Component Designer generated code

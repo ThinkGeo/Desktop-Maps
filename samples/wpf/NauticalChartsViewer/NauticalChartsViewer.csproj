@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows7.0</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
@@ -27,6 +27,7 @@
     <None Remove="Resource\Image\daywhiteback.png" />
     <None Remove="Resource\Image\dusk.png" />
     <None Remove="Resource\Image\graticule.png" />
+    <None Remove="Resource\Image\metaobjects.png" />
     <None Remove="Resource\Image\hybird.png" />
     <None Remove="Resource\Image\Hydrography.ico" />
     <None Remove="Resource\Image\identify.png" />
@@ -51,8 +52,8 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.142" />
-    <PackageReference Include="ThinkGeo.UI.Wpf" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.NauticalCharts" Version="15.0.1" />
+    <PackageReference Include="ThinkGeo.UI.Wpf" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.NauticalCharts" Version="15.1.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -71,6 +72,7 @@
     <Resource Include="Resource\Image\daywhiteback.png" />
     <Resource Include="Resource\Image\dusk.png" />
     <Resource Include="Resource\Image\graticule.png" />
+    <Resource Include="Resource\Image\metaobjects.png" />
     <Resource Include="Resource\Image\hybird.png" />
     <Resource Include="Resource\Image\Hydrography.ico" />
     <Resource Include="Resource\Image\identify.png" />

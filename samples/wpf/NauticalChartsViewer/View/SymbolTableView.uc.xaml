@@ -42,7 +42,7 @@
                       CanUserAddRows="False" IsReadOnly="True"
                       AutoGenerateColumns="False">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Binding="{Binding Name}" Header="SymbolName" Width="*" />
+                    <DataGridTextColumn Binding="{Binding Name}" Header="Symbol Name" Width="*" />
                 </DataGrid.Columns>
             </DataGrid>
 
@@ -78,7 +78,7 @@
                                 <Label Grid.Row="0" Grid.Column="0" Content="Name:" Margin="0,0,0,0" />
                                 <TextBlock Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" Margin="0,5,0,0" Text="{Binding SelectedSymbolItem.Name}" />
                             </Grid>
-                            <GroupBox Grid.Row="1" Grid.Column="0" Header="UpperLeft">
+                            <GroupBox Grid.Row="1" Grid.Column="0" Header="Upper Left">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
@@ -132,7 +132,7 @@
                 </Grid>
                 <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,0">
                     <TabControl>
-                        <TabItem Header="Diaplay VDL" Height="18" Width="Auto">
+                        <TabItem Header="Display VDL" Height="18" Width="Auto">
                             <Grid>
                                 <DataGrid DataContext="{Binding EditionSymbolItem, Mode=TwoWay}" ItemsSource="{Binding EditionCommands}"
                                           CanUserAddRows="False"

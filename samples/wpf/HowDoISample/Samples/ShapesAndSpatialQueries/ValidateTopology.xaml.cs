@@ -1,11 +1,10 @@
-using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.UI.Wpf;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -17,53 +16,38 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private readonly DynamicSource _against = new DynamicSource();
         private readonly DynamicSource _checked = new DynamicSource();
         private readonly DynamicSource _broken = new DynamicSource();
-        private bool _ready;
+        private bool _initialized;
 
         public ValidateTopology()
         {
             InitializeComponent();
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_ready || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
             Map.MapUnit = GeographyUnit.Meter;
 
-            // Three sets of shapes that change with every rule, so they are geometry
-            // rather than an overlay's raster tiles, which a zoom between two levels
-            // would stretch.
             Map.Basemap = new GpuBasemap(new MapStyle((string)Resources["StyleJson"]).AddDynamic(_against).AddDynamic(_checked).AddDynamic(_broken));
 
-            _ready = true;
+            _initialized = true;
             Run();
             await Map.RefreshAsync();
         }
 
         private void Rule_Checked(object sender, RoutedEventArgs e) => Run();
 
-        private static Collection<Feature> Wkt(params string[] wellKnownText)
-        {
-            var features = new Collection<Feature>();
-            foreach (var text in wellKnownText)
-            {
-                features.Add(new Feature(text));
-            }
-
-            return features;
-        }
+        private static Collection<Feature> Wkt(params string[] wellKnownText) =>
+            new Collection<Feature>(wellKnownText.Select(text => new Feature(text)).ToList());
 
         /// <summary>
-        /// The chosen rule, its sample data, and what it says. The shapes differ per
-        /// rule because a rule needs data that both passes and fails it to show
-        /// anything - a set of polygons that never overlap says nothing about the
-        /// overlap rule.
+        /// Checks the chosen rule against shapes made for it: each rule gets data that
+        /// both passes and breaks it.
         /// </summary>
         private void Run()
         {
-            if (!_ready) return;
+            if (!_initialized) return;
 
-            Collection<Feature> against = null;
+            var against = new Collection<Feature>();
             Collection<Feature> subject;
             Collection<Feature> broken;
             string note;
@@ -236,9 +220,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 var first = Wkt("POLYGON((0 0,100 0,100 100,0 100,0 0))");
                 var second = Wkt("POLYGON((-50 -50,50 -50,50 50,-50 50,-50 -50))");
-                subject = Wkt(
-                    "POLYGON((0 0,100 0,100 100,0 100,0 0))",
-                    "POLYGON((-50 -50,50 -50,50 50,-50 50,-50 -50))");
+                subject = new Collection<Feature>(first.Concat(second).ToList());
                 broken = TopologyValidator.PolygonsMustOverlapEachOther(first, second).InvalidFeatures;
                 note = "This one reports from both sets: everything outside the shared corner.";
             }
@@ -279,17 +261,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private void Show(Collection<Feature> subject, Collection<Feature> against,
             Collection<Feature> broken, string note)
         {
-            // A rule's answer is whatever geometry it happens to be - a point where two
-            // lines meet, a stretch of line, the hole between polygons - so each feature
-            // is added by its kind: a fill, a line or a marker.
-            Paint(_against, against ?? new Collection<Feature>(), GeoColors.DodgerBlue);
+            Paint(_against, against, GeoColors.DodgerBlue);
             Paint(_checked, subject, GeoColors.LimeGreen);
             Paint(_broken, broken, GeoColors.Red);
 
             Result.Text = broken.Count == 0 ? "Nothing breaks this rule. " + note : broken.Count + " in red. " + note;
 
             // Every rule uses its own shapes, at its own size, so the view follows them.
-            var bounds = Bounds(against, subject, broken);
+            var bounds = MapUtil.GetBoundingBoxOfItems(against.Concat(subject).Concat(broken));
             Map.CenterPoint = bounds.GetCenterPoint();
             Map.CurrentScale = MapUtil.GetScale(Map.MapUnit, bounds, Map.MapWidth, Map.MapHeight) * 1.5;
             _ = Map.RefreshAsync();
@@ -314,26 +293,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                         break;
                 }
             }
-        }
-
-        /// <summary>Around everything the rule put on screen.</summary>
-        private static RectangleShape Bounds(params Collection<Feature>[] sets)
-        {
-            RectangleShape bounds = null;
-            foreach (var feature in sets.Where(set => set != null).SelectMany(set => set))
-            {
-                var box = feature.GetBoundingBox();
-                if (bounds == null)
-                {
-                    bounds = box;
-                }
-                else
-                {
-                    bounds.ExpandToInclude(box);
-                }
-            }
-
-            return bounds ?? new RectangleShape(-100, 100, 100, -100);
         }
     }
 }

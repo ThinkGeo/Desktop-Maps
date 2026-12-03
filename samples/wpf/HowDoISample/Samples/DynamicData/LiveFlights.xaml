@@ -13,7 +13,7 @@
         </Grid.ColumnDefinitions>
 
         <Grid Grid.Column="0">
-            <thinkGeoUi:MapView x:Name="Map" SizeChanged="Map_SizeChanged" MapMouseMove="Map_MapMouseMove"/>
+            <thinkGeoUi:MapView x:Name="Map" Loaded="Map_Loaded" MapMouseMove="Map_MapMouseMove"/>
             <!-- The hover card floats over the map next to the cursor. -->
             <Border x:Name="HoverCard" Background="#EBFFFFFF" BorderBrush="#B0B0B0" BorderThickness="1"
                     CornerRadius="3" Visibility="Collapsed" IsHitTestVisible="False"
@@ -27,11 +27,10 @@
                 <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap"
                            Text="color = altitude:  amber &lt; 3 km   green 3-8 km   blue cruise"/>
                 <DockPanel DockPanel.Dock="Top" Margin="0,10,0,0">
-                    <TextBlock x:Name="SpeedLabel" Text="time x120" Width="70"
+                    <TextBlock Text="{Binding Value, ElementName=SpeedSlider, StringFormat='time x{0:0}'}" Width="70"
                                VerticalAlignment="Center" Margin="0,0,4,0"/>
                     <Slider x:Name="SpeedSlider" Minimum="1" Maximum="240" Value="120"
-                            VerticalAlignment="Center"
-                            ValueChanged="SpeedSlider_ValueChanged"/>
+                            VerticalAlignment="Center"/>
                 </DockPanel>
                 <TextBlock x:Name="Status" DockPanel.Dock="Bottom" TextWrapping="Wrap"/>
             </DockPanel>

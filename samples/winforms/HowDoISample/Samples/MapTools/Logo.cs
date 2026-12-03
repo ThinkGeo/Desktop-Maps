@@ -23,7 +23,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             // Set the map extent           
             mapView.CurrentExtent = new RectangleShape(-10786436, 3918518, -10769429, 3906002);
 
-            mapView.MapTools.Logo.Source = new BitmapImage(new Uri(@"..\..\..\Resources\ThinkGeoLogo.png", UriKind.RelativeOrAbsolute));
+            mapView.MapTools.Logo.Source = new BitmapImage(new Uri("/Resources/ThinkGeoLogo.png", UriKind.RelativeOrAbsolute));
             mapView.MapTools.Logo.IsEnabled = true;
 
             await mapView.RefreshAsync();
@@ -32,13 +32,13 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         private void thinkGeoLogo_CheckedChanged(object sender, EventArgs e)
         {
             if (sender is RadioButton toggled && !toggled.Checked) return;
-            mapView.MapTools.Logo.Source = new BitmapImage(new Uri(@"..\..\..\Resources\ThinkGeoLogo.png", UriKind.RelativeOrAbsolute));
+            mapView.MapTools.Logo.Source = new BitmapImage(new Uri("/Resources/ThinkGeoLogo.png", UriKind.RelativeOrAbsolute));
         }
 
         private void genericLogo_CheckedChanged(object sender, EventArgs e)
         {
             if (sender is RadioButton toggled && !toggled.Checked) return;
-            mapView.MapTools.Logo.Source = new BitmapImage(new Uri(@"..\..\..\Resources\generic-logo.png", UriKind.RelativeOrAbsolute));
+            mapView.MapTools.Logo.Source = new BitmapImage(new Uri("/Resources/generic-logo.png", UriKind.RelativeOrAbsolute));
         }
 
         #region Component Designer generated code

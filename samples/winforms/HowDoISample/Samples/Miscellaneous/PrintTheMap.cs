@@ -30,31 +30,38 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         /// </summary>
         private async void printMap_Click(object sender, EventArgs e)
         {
-            var printerOverlay = (PrinterInteractiveOverlay)mapView.InteractiveOverlays["printerOverlay"];
-            var pageLayer = (PagePrinterLayoutAsyncLayer)printerOverlay.PrinterLayoutAsyncLayers["pageLayer"];
-
-            // Create a printDocument that matches the size of our pageLayer
-            var printDocument = new PrintDocument
+            try
             {
-                DefaultPageSettings =
+                var printerOverlay = (PrinterInteractiveOverlay)mapView.InteractiveOverlays["printerOverlay"];
+                var pageLayer = (PagePrinterLayoutAsyncLayer)printerOverlay.PrinterLayoutAsyncLayers["pageLayer"];
+
+                // Create a printDocument that matches the size of our pageLayer
+                var printDocument = new PrintDocument
                 {
-                    Landscape = pageLayer.Orientation == PrinterOrientation.Landscape,
-                    PaperSize = new PaperSize("AnsiA", 850, 1100)
-                }
-            };
+                    DefaultPageSettings =
+                    {
+                        Landscape = pageLayer.Orientation == PrinterOrientation.Landscape,
+                        PaperSize = new PaperSize("AnsiA", 850, 1100)
+                    }
+                };
 
-            // Create a printerGeoCanvas that will allow us to print Layers onto the printDocument
-            var printerGeoCanvas = new PrinterGeoCanvas
+                // Create a printerGeoCanvas that will allow us to print Layers onto the printDocument
+                var printerGeoCanvas = new PrinterGeoCanvas
+                {
+                    DrawingArea = new Rectangle(0, 0, (int)printDocument.DefaultPageSettings.PrintableArea.Width, (int)printDocument.DefaultPageSettings.PrintableArea.Height)
+                };
+
+                // Start drawing on the printDocument
+                printerGeoCanvas.BeginDrawing(printDocument, pageLayer.GetPosition(), mapView.MapUnit);
+
+                // Draw the layout, then send the print commands to the printer
+                await BuildLayoutDocument(printerOverlay).DrawAsync(printerGeoCanvas);
+                printerGeoCanvas.EndDrawing();
+            }
+            catch (Exception ex)
             {
-                DrawingArea = new Rectangle(0, 0, (int)printDocument.DefaultPageSettings.PrintableArea.Width, (int)printDocument.DefaultPageSettings.PrintableArea.Height)
-            };
-
-            // Start drawing on the printDocument
-            printerGeoCanvas.BeginDrawing(printDocument, pageLayer.GetPosition(), mapView.MapUnit);
-
-            // Draw the layout, then send the print commands to the printer
-            await BuildLayoutDocument(printerOverlay).DrawAsync(printerGeoCanvas);
-            printerGeoCanvas.EndDrawing();
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         /// <summary>
@@ -62,22 +69,29 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         /// </summary>
         private async void exportPdf_Click(object sender, EventArgs e)
         {
-            var printerOverlay = (PrinterInteractiveOverlay)mapView.InteractiveOverlays["printerOverlay"];
-
-            var saveFileDialog = new SaveFileDialog
+            try
             {
-                Filter = "PDF Document|*.pdf",
-                FileName = "FriscoMosquitoReport.pdf"
-            };
-            if (saveFileDialog.ShowDialog() != DialogResult.OK) return;
+                var printerOverlay = (PrinterInteractiveOverlay)mapView.InteractiveOverlays["printerOverlay"];
 
-            // The PDF page takes the size of the layout's sheet.
-            using (var stream = File.Create(saveFileDialog.FileName))
-            {
-                await BuildLayoutDocument(printerOverlay).ExportPdfAsync(stream);
+                var saveFileDialog = new SaveFileDialog
+                {
+                    Filter = "PDF Document|*.pdf",
+                    FileName = "FriscoMosquitoReport.pdf"
+                };
+                if (saveFileDialog.ShowDialog() != DialogResult.OK) return;
+
+                // The PDF page takes the size of the layout's sheet.
+                using (var stream = File.Create(saveFileDialog.FileName))
+                {
+                    await BuildLayoutDocument(printerOverlay).ExportPdfAsync(stream);
+                }
+
+                Process.Start(new ProcessStartInfo(saveFileDialog.FileName) { UseShellExecute = true });
             }
-
-            Process.Start(new ProcessStartInfo(saveFileDialog.FileName) { UseShellExecute = true });
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         /// <summary>
@@ -135,7 +149,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         private void AddPageTitleLabel()
         {
             var printerOverlay = (PrinterInteractiveOverlay)mapView.InteractiveOverlays["printerOverlay"];
-            //var pageLayer = (PagePrinterLayoutAsyncLayer)printerOverlay.PrinterLayoutAsyncLayers["pageLayer"];
 
             var titleLabel = new LabelPrinterLayoutAsyncLayer("Frisco Mosquito Report - 5/5/2020", new GeoFont("Verdana", 8), GeoBrushes.Black)
             {

@@ -239,7 +239,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             queryLabel.Name = "queryLabel";
             queryLabel.Size = new System.Drawing.Size(192, 20);
             queryLabel.TabIndex = 0;
-            queryLabel.Text = "Perfom a 'Contains' Query";
+            queryLabel.Text = "Perform a 'Contains' Query";
             // 
             // clickLabel
             // 

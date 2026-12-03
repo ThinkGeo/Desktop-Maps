@@ -3,22 +3,18 @@ using System.Threading.Tasks;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// The hosted vector maps, each a style document: ThinkGeo Cloud binds its keyed
-    /// tile source to a published style, OpenFreeMap and any other MVT server are a
-    /// style URL alone. The keyed commercial providers are a page of their style URLs.
+    /// Show a hosted vector map - ThinkGeo Cloud, OpenFreeMap or any other MVT server - from its style document.
     /// </summary>
     public partial class VectorMapProviders
     {
         private readonly ThinkGeoVectorTileSource _thinkGeo =
             new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) };
 
-        private bool _ready;
 
         public VectorMapProviders()
         {
@@ -26,11 +22,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Map.MapUnit = GeographyUnit.Meter;
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_ready || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _ready = true;
             Map.CenterPoint = new PointShape(-10779700, 3912000);
             Map.CurrentScale = 18100;
             await ShowChosenAsync();
@@ -38,17 +31,17 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private async void Provider_Checked(object sender, RoutedEventArgs e)
         {
-            if (_ready) await ShowChosenAsync();
+            if (IsLoaded) await ShowChosenAsync();
         }
 
         private async void Load_Click(object sender, RoutedEventArgs e)
         {
-            if (_ready) await ShowChosenAsync();
+            if (IsLoaded) await ShowChosenAsync();
         }
 
         /// <summary>
-        /// A new provider is a new style over the same map: the basemap is restyled in
-        /// place and the camera holds. Light and dark share the one ThinkGeo tile source.
+        /// A new provider is a new style on the same basemap, so the camera holds. Light and
+        /// dark share the one ThinkGeo tile source.
         /// </summary>
         private async Task ShowChosenAsync()
         {
@@ -76,10 +69,16 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                     await Map.Basemap.SetStyleAsync(style);
                 }
 
+                var openFreeMap = OpenFreeMapLiberty.IsChecked == true || OpenFreeMapPositron.IsChecked == true || OpenFreeMapDark.IsChecked == true;
+                SampleAttribution.SetText(Map, openFreeMap
+                    ? "© OpenFreeMap · © OpenMapTiles · " + SampleAttribution.Default
+                    : null);
+
                 // A server whose coverage is unknown opens on the whole world.
                 if (CustomServer.IsChecked == true)
                 {
-                    Map.CurrentExtent = MaxExtents.SphericalMercator;
+                    Map.CenterPoint = new PointShape(0, 0);
+                    Map.CurrentScale = 150000000;
                 }
 
                 Status.Text = ThinkGeoLight.IsChecked == true || ThinkGeoDark.IsChecked == true

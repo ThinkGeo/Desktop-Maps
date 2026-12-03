@@ -19,58 +19,65 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async void Form_Load(object sender, EventArgs e)
         {
-            // Create the background world maps using vector tiles requested from the ThinkGeo Cloud Service. 
-            var thinkGeoVectorTileOverlay = new ThinkGeoVectorTileOverlay(SampleKeys.ApiKey);
-            mapView.Overlays.Add(thinkGeoVectorTileOverlay);
-
-            // Set the map's unit of measurement to meters (Spherical Mercator)
-            mapView.MapUnit = GeographyUnit.Meter;
-
-            // Create a new feature layer to display the service areas
-            var serviceAreasLayer = new InMemoryFeatureLayer();
-
-            // Add a class break style to display the service areas
-            // We will display a different color for 15, 30, 45, and 60 minute travel times
-            var serviceAreasClassBreaks = new Collection<ClassBreak>
+            try
             {
-                new ClassBreak(15, AreaStyle.CreateSimpleAreaStyle(GeoColor.FromArgb(60, GeoColors.Green), GeoColors.Green)),
-                new ClassBreak(30, AreaStyle.CreateSimpleAreaStyle(GeoColor.FromArgb(60, GeoColors.Yellow), GeoColors.Yellow)),
-                new ClassBreak(45, AreaStyle.CreateSimpleAreaStyle(GeoColor.FromArgb(60, GeoColors.Orange), GeoColors.Orange)),
-                new ClassBreak(60, AreaStyle.CreateSimpleAreaStyle(GeoColor.FromArgb(60, GeoColors.Red), GeoColors.Red))
-            };
+                // Create the background world maps using vector tiles requested from the ThinkGeo Cloud Service. 
+                var thinkGeoVectorTileOverlay = new ThinkGeoVectorTileOverlay(SampleKeys.ApiKey);
+                mapView.Overlays.Add(thinkGeoVectorTileOverlay);
 
-            var serviceAreasClassBreakStyle = new ClassBreakStyle("TravelTimeFromCenterPoint", BreakValueInclusion.IncludeValue, serviceAreasClassBreaks);
-            serviceAreasLayer.ZoomLevelSet.ZoomLevel01.CustomStyles.Add(serviceAreasClassBreakStyle);
-            serviceAreasLayer.ZoomLevelSet.ZoomLevel01.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
+                // Set the map's unit of measurement to meters (Spherical Mercator)
+                mapView.MapUnit = GeographyUnit.Meter;
 
-            // Set up the legend adornment
-            SetUpLegendAdornment(serviceAreasClassBreaks);
+                // Create a new feature layer to display the service areas
+                var serviceAreasLayer = new InMemoryFeatureLayer();
 
-            // Add the layer to an overlay, and add the overlay to the mapview
-            var serviceAreaOverlay = new LayerOverlay();
-            serviceAreaOverlay.Layers.Add("Service Area Layer", serviceAreasLayer);
-            mapView.Overlays.Add("Service Area Overlay", serviceAreaOverlay);
+                // Add a class break style to display the service areas
+                // We will display a different color for 15, 30, 45, and 60 minute travel times
+                var serviceAreasClassBreaks = new Collection<ClassBreak>
+                {
+                    new ClassBreak(15, AreaStyle.CreateSimpleAreaStyle(GeoColor.FromArgb(60, GeoColors.Green), GeoColors.Green)),
+                    new ClassBreak(30, AreaStyle.CreateSimpleAreaStyle(GeoColor.FromArgb(60, GeoColors.Yellow), GeoColors.Yellow)),
+                    new ClassBreak(45, AreaStyle.CreateSimpleAreaStyle(GeoColor.FromArgb(60, GeoColors.Orange), GeoColors.Orange)),
+                    new ClassBreak(60, AreaStyle.CreateSimpleAreaStyle(GeoColor.FromArgb(60, GeoColors.Red), GeoColors.Red))
+                };
 
-            // Add a simple marker overlay to display the center point of the service area
-            var serviceAreaMarkerOverlay = new SimpleMarkerOverlay();
-            mapView.Overlays.Add("Service Area Marker Overlay", serviceAreaMarkerOverlay);
+                var serviceAreasClassBreakStyle = new ClassBreakStyle("TravelTimeFromCenterPoint", BreakValueInclusion.IncludeValue, serviceAreasClassBreaks);
+                serviceAreasLayer.ZoomLevelSet.ZoomLevel01.CustomStyles.Add(serviceAreasClassBreakStyle);
+                serviceAreasLayer.ZoomLevelSet.ZoomLevel01.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
 
-            mapView.CurrentExtent = new RectangleShape(-10895153.061011, 4016319.51333112, -10653612.0529718, 3797709.61365001);
+                // Set up the legend adornment
+                SetUpLegendAdornment(serviceAreasClassBreaks);
 
-            // Create a new set of time spans for 15, 30, 45, 60 minutes. These will be used to create the class breaks for the routing service area request
-            serviceAreaIntervals = new Collection<TimeSpan>() {
-                new TimeSpan(0, 15, 0),
-                new TimeSpan(0, 30, 0),
-                new TimeSpan(0, 45, 0),
-                new TimeSpan(1, 0, 0)
-            };
+                // Add the layer to an overlay, and add the overlay to the mapview
+                var serviceAreaOverlay = new LayerOverlay();
+                serviceAreaOverlay.Layers.Add("Service Area Layer", serviceAreasLayer);
+                mapView.Overlays.Add("Service Area Overlay", serviceAreaOverlay);
 
-            // Initialize the RoutingCloudClient with our ThinkGeo Cloud Client credentials
-            routingCloudClient = new RoutingCloudClient(SampleKeys.ClientId2, SampleKeys.ClientSecret2);
+                // Add a simple marker overlay to display the center point of the service area
+                var serviceAreaMarkerOverlay = new SimpleMarkerOverlay();
+                mapView.Overlays.Add("Service Area Marker Overlay", serviceAreaMarkerOverlay);
 
-            // Run a sample query
-            var samplePoint = new PointShape(-10776836.140633, 3912350.714164);
-            await GetAndDrawServiceAreaAsync(samplePoint);
+                mapView.CurrentExtent = new RectangleShape(-10895153.061011, 4016319.51333112, -10653612.0529718, 3797709.61365001);
+
+                // Create a new set of time spans for 15, 30, 45, 60 minutes. These will be used to create the class breaks for the routing service area request
+                serviceAreaIntervals = new Collection<TimeSpan>() {
+                    new TimeSpan(0, 15, 0),
+                    new TimeSpan(0, 30, 0),
+                    new TimeSpan(0, 45, 0),
+                    new TimeSpan(1, 0, 0)
+                };
+
+                // Initialize the RoutingCloudClient with our ThinkGeo Cloud Client credentials
+                routingCloudClient = new RoutingCloudClient(SampleKeys.ClientId2, SampleKeys.ClientSecret2);
+
+                // Run a sample query
+                var samplePoint = new PointShape(-10776836.140633, 3912350.714164);
+                await GetAndDrawServiceAreaAsync(samplePoint);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         private async Task<CloudRoutingGetServiceAreaResult> GetServiceArea(PointShape centerpoint)
@@ -134,15 +141,9 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         /// </summary>
         private async Task GetAndDrawServiceAreaAsync(PointShape point)
         {
-            // Show a loading graphic to let users know the request is running
-            //loadingImage.Visibility = Visibility.Visible;
-
             // Run the service area query
             var getServiceAreaResult = await GetServiceArea(point);
             if (IsDisposed) return;
-
-            // Hide the loading graphic
-            //loadingImage.Visibility = Visibility.Hidden;
 
             // Handle an exception returned from the service
             if (getServiceAreaResult.Exception != null)
@@ -185,7 +186,14 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async void mapView_MapClick(object sender, MapClickMapViewEventArgs e)
         {
-            await GetAndDrawServiceAreaAsync(e.WorldLocation);
+            try
+            {
+                await GetAndDrawServiceAreaAsync(e.WorldLocation);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
         private Marker CreateNewMarker(PointShape point)
         {
@@ -252,7 +260,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(256, 40);
             this.label2.TabIndex = 1;
-            this.label2.Text = "Click On Map To Caculate A new\r\nService Area";
+            this.label2.Text = "Click On Map To Calculate A new\r\nService Area";
             // 
             // label1
             // 

@@ -14,7 +14,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             InitializeComponent();
         }
 
-        private async void Form_Load(object sender, EventArgs e)
+        private void Form_Load(object sender, EventArgs e)
         {
             _initialized = true;
             // It is important to set the map unit first to either feet, meters or decimal degrees.
@@ -43,7 +43,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             _ = mapView.RefreshAsync();
         }
 
-        private async void Radial_CheckChanged(object sender, EventArgs e)
+        private void Radial_CheckChanged(object sender, EventArgs e)
         {
             if (sender is RadioButton toggled && !toggled.Checked) return;
             if (!_initialized)
@@ -235,7 +235,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(152, 20);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Data Feed Controls:";
+            this.label1.Text = "Projection Controls:";
             // 
             // ProjectTheWorld
             // 

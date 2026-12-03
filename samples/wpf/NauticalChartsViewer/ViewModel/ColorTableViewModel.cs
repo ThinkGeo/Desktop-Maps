@@ -2,7 +2,7 @@
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
-using ThinkGeo.MapSuite;
+using NauticalChartsViewer.PresentationLib;
 using ThinkGeo.Core;
 
 
@@ -173,7 +173,7 @@ namespace NauticalChartsViewer
                 }
             }
             LoadCurrentSchemaColorItems();
-            MessageBox.Show("Commit succeed.", string.Empty, MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Commit succeeded.", string.Empty, MessageBoxButton.OK, MessageBoxImage.Information);
 
             // The edit was written to Globals.StyleFilePath, which the loaded charts are styled
             // from; reload them (keeping the current view) so the change shows on the map now.

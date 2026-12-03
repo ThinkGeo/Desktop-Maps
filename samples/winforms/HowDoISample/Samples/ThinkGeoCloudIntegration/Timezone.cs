@@ -17,48 +17,62 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async void Form_Load(object sender, EventArgs e)
         {
-            // Create the background world maps using vector tiles requested from the ThinkGeo Cloud Service. 
-            var thinkGeoVectorTileOverlay = new ThinkGeoVectorTileOverlay(SampleKeys.ApiKey);
-            mapView.Overlays.Add(thinkGeoVectorTileOverlay);
+            try
+            {
+                // Create the background world maps using vector tiles requested from the ThinkGeo Cloud Service. 
+                var thinkGeoVectorTileOverlay = new ThinkGeoVectorTileOverlay(SampleKeys.ApiKey);
+                mapView.Overlays.Add(thinkGeoVectorTileOverlay);
 
-            // Set the map's unit of measurement to meters (Spherical Mercator)
-            mapView.MapUnit = GeographyUnit.Meter;
+                // Set the map's unit of measurement to meters (Spherical Mercator)
+                mapView.MapUnit = GeographyUnit.Meter;
 
-            // Create a PopupOverlay to display time zone information based on locations input by the user
-            var timezoneInfoPopupOverlay = new PopupOverlay();
+                // Create a PopupOverlay to display time zone information based on locations input by the user
+                var timezoneInfoPopupOverlay = new PopupOverlay();
 
-            // Add the overlay to the map
-            mapView.Overlays.Add("Timezone Info Popup Overlay", timezoneInfoPopupOverlay);
+                // Add the overlay to the map
+                mapView.Overlays.Add("Timezone Info Popup Overlay", timezoneInfoPopupOverlay);
 
-            // Add a new InMemoryFeatureLayer to hold the timezone shapes
-            var timezonesFeatureLayer = new InMemoryFeatureLayer();
+                // Add a new InMemoryFeatureLayer to hold the timezone shapes
+                var timezonesFeatureLayer = new InMemoryFeatureLayer();
 
-            // Add a style to use to draw the timezone polygons
-            timezonesFeatureLayer.ZoomLevelSet.ZoomLevel01.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
-            timezonesFeatureLayer.ZoomLevelSet.ZoomLevel01.DefaultAreaStyle = AreaStyle.CreateSimpleAreaStyle(GeoColor.FromArgb(50, GeoColors.MediumPurple), GeoColors.MediumPurple, 2);
+                // Add a style to use to draw the timezone polygons
+                timezonesFeatureLayer.ZoomLevelSet.ZoomLevel01.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
+                timezonesFeatureLayer.ZoomLevelSet.ZoomLevel01.DefaultAreaStyle = AreaStyle.CreateSimpleAreaStyle(GeoColor.FromArgb(50, GeoColors.MediumPurple), GeoColors.MediumPurple, 2);
 
-            // Add the layer to an overlay, and add it to the map
-            var timezonesLayerOverlay = new LayerOverlay();
-            timezonesLayerOverlay.Layers.Add("Timezone Feature Layer", timezonesFeatureLayer);
-            mapView.Overlays.Add("Timezone Layer Overlay", timezonesLayerOverlay);
+                // Add the layer to an overlay, and add it to the map
+                var timezonesLayerOverlay = new LayerOverlay();
+                timezonesLayerOverlay.Layers.Add("Timezone Feature Layer", timezonesFeatureLayer);
+                mapView.Overlays.Add("Timezone Layer Overlay", timezonesLayerOverlay);
 
-            // Initialize the TimezoneCloudClient with our ThinkGeo Cloud credentials
-            timeZoneCloudClient = new TimeZoneCloudClient(SampleKeys.ClientId2, SampleKeys.ClientSecret2);
+                // Initialize the TimezoneCloudClient with our ThinkGeo Cloud credentials
+                timeZoneCloudClient = new TimeZoneCloudClient(SampleKeys.ClientId2, SampleKeys.ClientSecret2);
 
-            // Set the Map Extent
-            mapView.CenterPoint = new PointShape(-10618080, 4557170);
-            mapView.CurrentScale = 33258550;
+                // Set the Map Extent
+                mapView.CenterPoint = new PointShape(-10618080, 4557170);
+                mapView.CurrentScale = 33258550;
 
-            // Get Timezone info for Frisco, TX
-            await GetTimeZoneInfoAsync(-10779572.80, 3915268.68);
+                // Get Timezone info for Frisco, TX
+                await GetTimeZoneInfoAsync(-10779572.80, 3915268.68);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         private async void mapView_MapClick(object sender, MapClickMapViewEventArgs e)
         {
-            if (e.MouseButton == MapMouseButton.Left)
+            try
             {
-                // Run the timezone info query
-                await GetTimeZoneInfoAsync(e.WorldLocation.X, e.WorldLocation.Y);
+                if (e.MouseButton == MapMouseButton.Left)
+                {
+                    // Run the timezone info query
+                    await GetTimeZoneInfoAsync(e.WorldLocation.X, e.WorldLocation.Y);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
             }
         }
 
@@ -67,20 +81,11 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             CloudTimeZoneResult result;
             try
             {
-                // Show a loading graphic to let users know the request is running
-                //loadingImage.Visibility = Visibility.Visible;
-
                 // Get timezone info based on the lon, lat, and input projection (Spherical Mercator in this case)
                 result = await timeZoneCloudClient.GetTimeZoneByCoordinateAsync(lon, lat, 3857);
-
-                // Hide the loading graphic
-                //loadingImage.Visibility = Visibility.Hidden;
             }
             catch (Exception ex)
             {
-                // Hide the loading graphic
-                //loadingImage.Visibility = Visibility.Hidden;
-
                 MessageBox.Show(ex.Message, "Error");
                 return;
             }

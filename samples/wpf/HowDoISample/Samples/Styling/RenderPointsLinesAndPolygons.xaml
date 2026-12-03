@@ -12,7 +12,7 @@
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"/>
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel.Wide}">
             <DockPanel>
@@ -31,7 +31,9 @@
   "layers": [
 
     { "type": "background",
-      "paint": { "background-color": "#1E2329" } },
+      "paint": {
+          "background-color": "#1E2329" }
+    },
 
     { "type": "fill",
       "source-layer": "Parks",

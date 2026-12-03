@@ -4,11 +4,9 @@ using System.Globalization;
 using System.IO;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
@@ -18,19 +16,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// </summary>
     public partial class ExportAnImage
     {
-        private bool _initialized;
-        private bool _offScreen;
 
         public ExportAnImage()
         {
             InitializeComponent();
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-            _initialized = true;
-
             Map.MapUnit = GeographyUnit.Meter;
             Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
 
@@ -46,10 +39,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void Mode_Checked(object sender, RoutedEventArgs e)
         {
-            if (!_initialized) return;
+            if (ModeHint == null) return;
 
-            _offScreen = (string)((RadioButton)sender).Tag == "offscreen";
-            ModeHint.Text = _offScreen
+            ModeHint.Text = OffScreen.IsChecked == true
                 ? "The ThinkGeo raster basemap and Frisco's zoning drawn straight into an image with a GeoCanvas, at the map's extent and size. Nothing on screen is copied."
                 : "Everything on the map, the marker included, copied into an image the size of the map.";
         }
@@ -67,7 +59,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 if (saveFileDialog.ShowDialog() != true) return;
 
                 var extent = Map.CurrentExtent;
-                var image = _offScreen
+                var image = OffScreen.IsChecked == true
                     ? await DrawLayersOffScreenAsync(extent, (int)Map.MapWidth, (int)Map.MapHeight)
                     : Map.GetSnapshot();
                 image.Save(saveFileDialog.FileName);

@@ -5,8 +5,8 @@ using System.Threading.Tasks;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.UI.Wpf;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -25,18 +25,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         };
 
         private RectangleShape _subdivisionsBounds;
-        private bool _initialized;
 
         public ProjectFeatures()
         {
             InitializeComponent();
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
 
             // The converter belongs to the source, so it applies wherever the source is
@@ -46,9 +42,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 ProjectionConverter = new ProjectionConverter(2276, 3857),
             };
 
-            // Nothing is converted by hand: the extent the source reports, like every
-            // feature it reads, is already in web mercator. It is read before the tile
-            // cutter starts reading the same source on its own threads.
+            // Read before the tile cutter starts reading the same source on its own threads.
             subdivisions.Open();
             _subdivisionsBounds = subdivisions.GetBoundingBox();
             subdivisions.Close();
@@ -59,71 +53,49 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private async void Mode_Checked(object sender, RoutedEventArgs e)
         {
-            if (_initialized) await ShowModeAsync();
+            if (IsLoaded) await ShowModeAsync();
         }
 
         private async void Project_Click(object sender, RoutedEventArgs e)
         {
-            try
-            {
-                await ProjectTheWktAsync();
-            }
-            catch
-            {
-                // Because async void methods don't return a Task, unhandled exceptions cannot be awaited or caught from outside.
-                // Therefore, it's good practice to catch and handle (or log) all exceptions within these "fire-and-forget" methods.
-            }
+            await ProjectTheWktAsync();
         }
 
         private async Task ShowModeAsync()
         {
-            try
+            var fromSource = ModeSource.IsChecked == true;
+            WktPanel.Visibility = fromSource ? Visibility.Collapsed : Visibility.Visible;
+
+            var style = new MapStyle(ThinkGeoVectorStyles.Dark, _cloud);
+            if (fromSource)
             {
-                var fromSource = ModeSource.IsChecked == true;
-                WktPanel.Visibility = fromSource ? Visibility.Collapsed : Visibility.Visible;
-
-                var style = new MapStyle(ThinkGeoVectorStyles.Dark, _cloud);
-                if (fromSource)
-                {
-                    style.AddStyle((string)Resources["StyleJson"], _tiles);
-                }
-                else
-                {
-                    // The star the points are drawn with, registered under the name they ask for.
-                    style.Images.Add("star", new PointStyle(PointSymbolType.Star, 24, GeoBrushes.MediumPurple, GeoPens.Purple));
-                    style.AddDynamic(_projected);
-                }
-
-                if (Map.Basemap == null)
-                {
-                    Map.Basemap = new GpuBasemap(style);
-                }
-                else
-                {
-                    await Map.Basemap.SetStyleAsync(style);
-                }
-
-                if (fromSource)
-                {
-                    await ShowTheSourceProjectedAsItReadsAsync();
-                }
-                else
-                {
-                    await ProjectTheWktAsync();
-                }
+                style.AddStyle((string)Resources["StyleJson"], _tiles);
             }
-            catch
+            else
             {
-                // Because async void methods don't return a Task, unhandled exceptions cannot be awaited or caught from outside.
-                // Therefore, it's good practice to catch and handle (or log) all exceptions within these "fire-and-forget" methods.
+                style.Images.Add("star", new PointStyle(PointSymbolType.Star, 24, GeoBrushes.MediumPurple, GeoPens.Purple));
+                style.AddDynamic(_projected);
             }
-        }
 
-        private async Task ShowTheSourceProjectedAsItReadsAsync()
-        {
-            Map.CenterPoint = _subdivisionsBounds.GetCenterPoint();
-            Map.CurrentScale = MapUtil.GetScale(Map.MapUnit, _subdivisionsBounds, Map.MapWidth, Map.MapHeight) * 1.5;
-            await Map.RefreshAsync();
+            if (Map.Basemap == null)
+            {
+                Map.Basemap = new GpuBasemap(style);
+            }
+            else
+            {
+                await Map.Basemap.SetStyleAsync(style);
+            }
+
+            if (fromSource)
+            {
+                Map.CenterPoint = _subdivisionsBounds.GetCenterPoint();
+                Map.CurrentScale = MapUtil.GetScale(Map.MapUnit, _subdivisionsBounds, Map.MapWidth, Map.MapHeight) * 1.5;
+                await Map.RefreshAsync();
+            }
+            else
+            {
+                await ProjectTheWktAsync();
+            }
         }
 
         private static Collection<Feature> ConvertTheGeometryExplicitly(IEnumerable<Feature> decimalDegreeFeatures)
@@ -139,10 +111,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private async Task<Collection<Feature>> ConvertWithTheThinkGeoCloudAsync(IEnumerable<Feature> decimalDegreeFeatures)
         {
             Status.Text = "asking the ThinkGeo Cloud...";
-            var sphericalMercatorFeatures = await _projectionCloudClient.ProjectAsync(decimalDegreeFeatures, 4326, 3857);
-            Status.Text = string.Empty;
-
-            return sphericalMercatorFeatures;
+            return await _projectionCloudClient.ProjectAsync(decimalDegreeFeatures, 4326, 3857);
         }
 
         /// <summary>
@@ -181,8 +150,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 ? string.Empty
                 : errors.Count + " line(s) are not WKT and were skipped: " + string.Join("; ", errors);
 
-            // Each feature is added by its kind - the points as stars, the line as a
-            // ribbon, the polygon as a fill - and the Clear and the Adds land as one rebuild.
             _projected.Clear();
             for (var i = 0; i < sphericalMercatorFeatures.Count; i++)
             {

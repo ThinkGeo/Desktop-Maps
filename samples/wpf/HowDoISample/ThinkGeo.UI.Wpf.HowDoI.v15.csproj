@@ -15,21 +15,18 @@
     <RootNamespace>ThinkGeo.UI.Wpf.HowDoI</RootNamespace>
     <!-- ThinkGeo.FileGeoDatabase wraps Esri.FileGDBAPI.dll, which is AMD64-only. -->
     <PlatformTarget>x64</PlatformTarget>
-    <!-- Several samples were ported from the classic gallery and still use patterns
-         these analyzers flag; rewriting them would defeat the point of porting. -->
-    <NoWarn>$(NoWarn);CS0618;CS0612;CA1416</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="ThinkGeo.UI.Wpf" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.Gpu" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.Cad" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.FileGeoDatabase" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.Gdal" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.NauticalCharts" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.Oracle" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.PostgreSql" Version="15.0.1" />
-    <PackageReference Include="ThinkGeo.SqlServer" Version="15.0.1" />
+    <PackageReference Include="ThinkGeo.UI.Wpf" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.Gpu" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.Cad" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.FileGeoDatabase" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.Gdal" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.NauticalCharts" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.Oracle" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.PostgreSql" Version="15.1.0" />
+    <PackageReference Include="ThinkGeo.SqlServer" Version="15.1.0" />
     <!-- The documentation samples render markdown and show source. -->
     <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3800.47" />
@@ -60,6 +57,8 @@
     <EmbeddedResource Include="Samples\**\*.xaml" LogicalName="SampleSource.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Shell\HomePage.xaml.cs" LogicalName="SampleSource.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Shell\HomePage.xaml" LogicalName="SampleSource.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Shell\RendererGuidePage.xaml.cs" LogicalName="SampleSource.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Shell\RendererGuidePage.xaml" LogicalName="SampleSource.%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

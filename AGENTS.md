@@ -9,11 +9,13 @@ Repository root: `.`
 ## 2) Common Solutions
 
 - `quick-start-guide/QuickStartGuide_WinForms/WinFormsSample.sln`
-- `quick-start-guide/QuickStartGuide_WPF_VS/WpfSample.sln`
+- `quick-start-guide/QuickStartGuide_Wpf/WpfSample.sln`
 - `samples/winforms/HowDoISample/HowDoI.sln`
 - `samples/wpf/HowDoISample/HowDoI.v15.sln`
 - `samples/wpf/HowDoISample.Classic/HowDoI.sln`
 - `samples/wpf/NauticalChartsViewer/NauticalChartsViewer.sln`
+- `tools/ThinkGeo.Serialization/ThinkGeo.Serialization.sln`
+- `tools/MbTilesExtractor/MbTilesExtractor.sln`
 
 ## 3) Main Areas
 

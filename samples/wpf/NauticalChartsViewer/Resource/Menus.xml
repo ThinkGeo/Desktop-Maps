@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <!--
-isCheckable indicate if the MenuItem can checkable.
+isCheckable indicates whether the MenuItem can be checked.
 -->
 <menuSet>
   <menu header="FILE">
@@ -23,7 +23,7 @@ isCheckable indicate if the MenuItem can checkable.
       <separator />
       <menuItem header="Show Graticule" action="graticule" groupName="graticule" isCheckable="true" canToggle="true" icon="Resource/Image/graticule.png" />
       <separator />
-      <menuItem header="Show MetaObjects" action="metaobjects" groupName="metaobjects" isCheckable="true" canToggle="true" icon="Resource/Image/graticule.png" />
+      <menuItem header="Show MetaObjects" action="metaobjects" groupName="metaobjects" isCheckable="true" canToggle="true" icon="Resource/Image/metaobjects.png" />
       <separator />
       <menuItem header="Show Lights" action="lights" groupName="lights" isCheckable="true" isChecked="true" canToggle="true"  icon="Resource/Image/lighthouse.png" />
       <separator />
@@ -73,7 +73,7 @@ isCheckable indicate if the MenuItem can checkable.
 
   <menu header="HELP">
     <menuItems>
-      <menuItem header="Help?" action="thinkgeohomepage" groupName="homepage" />
+      <menuItem header="Documentation" action="thinkgeohomepage" groupName="homepage" />
     </menuItems>
   </menu>
 </menuSet>

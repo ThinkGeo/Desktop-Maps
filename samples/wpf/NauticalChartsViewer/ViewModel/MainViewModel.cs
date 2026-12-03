@@ -1,7 +1,7 @@
 ﻿/*===========================================
-   Backgrounds for this sample are powered by ThinkGeo Cloud Maps and require
-   a Client ID and Secret. These were sent to you via email when you signed up
-   with ThinkGeo, or you can register now at https://cloud.thinkgeo.com.
+   Backgrounds for this sample are powered by ThinkGeo Cloud Maps, using shared
+   ThinkGeo sample keys (see WorldMapShowingMenuItemMessageHandler); get your own
+   at https://cloud.thinkgeo.com.
 ===========================================*/
 using System;
 using System.Collections.Generic;
@@ -23,7 +23,6 @@ namespace NauticalChartsViewer
         private const string chartsOverlayName = "ChartsOverlay";
         private const string GraticuleOverlayName = "GraticuleOverlay";
         private const string highlightOverlayName = "highlight";
-        private const string ThinkGeoCloudMapsOverlayName = "ThinkGeoCloudMapsOverlay";
 
         private InMemoryFeatureLayer boundingBoxPreviewLayer;
         private ChartSelectedItem chartSelectedItem = new ChartSelectedItem(string.Empty, null);
@@ -84,9 +83,8 @@ namespace NauticalChartsViewer
             map.MapUnit = GeographyUnit.Meter;
             map.ZoomScales = new ThinkGeoCloudMapsZoomLevelSet().GetScales();
 
-            // Please input your ThinkGeo Cloud Client ID / Client Secret to enable the background map. 
-            //ThinkGeoCloudRasterMapsOverlay baseOverlay = new ThinkGeoCloudRasterMapsOverlay("ThinkGeo Cloud Client ID", "ThinkGeo Cloud Client Secret");
-            //map.Overlays.Add(ThinkGeoCloudMapsOverlayName, baseOverlay);
+            // The background map starts blank. Picking Light, Aerial or Hybrid adds a ThinkGeo Cloud
+            // overlay (WorldMapShowingMenuItemMessageHandler), signed in with the sample's Cloud keys.
 
             InitBoundingBoxPreviewOverlay(map);
         }
@@ -428,7 +426,6 @@ namespace NauticalChartsViewer
         {
             LayerOverlay highlightOverlay = new LayerOverlay();
             InMemoryFeatureLayer inMemoryFeatureLayer = new InMemoryFeatureLayer();
-            //GeoHatchBrush fillBrush = new GeoHatchBrush(GeoHatchStyle.Cross, GeoColor.FromArgb(100, 0, 255, 0));
             inMemoryFeatureLayer.ZoomLevelSet.ZoomLevel01.DefaultAreaStyle = AreaStyle.CreateHatchStyle(GeoHatchStyle.BackwardDiagonal, GeoColor.FromArgb(150, 254, 255, 39), GeoColors.Transparent);
             inMemoryFeatureLayer.ZoomLevelSet.ZoomLevel01.DefaultLineStyle = LineStyle.CreateSimpleLineStyle(GeoColor.FromArgb(50, GeoColors.Green), 3, false);
             inMemoryFeatureLayer.ZoomLevelSet.ZoomLevel01.ApplyUntilZoomLevel = ApplyUntilZoomLevel.Level20;
@@ -592,8 +589,6 @@ namespace NauticalChartsViewer
                     map.CurrentExtent = targetExtent;
                     preserveBoundingBox = targetExtent;
                 }
-
-                //SetupAnimationForOverlay(overlay);
 
                 ApplyOverlayOpacity();
 
@@ -824,19 +819,6 @@ namespace NauticalChartsViewer
             }
         }
 
-        //private void overlay_Drawing(object sender, DrawingOverlayEventArgs e)
-        //{
-        //    if (IsHydrographyLayerVisiable())
-        //    {
-        //        IsOnLoading = true;
-        //    }
-        //}
-
-        //private void overlay_Drawn(object sender, DrawnOverlayEventArgs e)
-        //{
-        //    IsOnLoading = false;
-        //}
-
         private void SetToolbarMenuItems()
         {
             areaDrawingModes = GetMenusByGroupName("s52areadrawingmode", menuItems);
@@ -886,14 +868,6 @@ namespace NauticalChartsViewer
             showSoundingText = GetMenuByAction("soundinglabel", menuItems);
             showLightDescriptions = GetMenuByAction("lightdescription", menuItems);
         }
-
-        //private void SetupAnimationForOverlay(LayerOverlay overlay)
-        //{
-        //    overlay.Drawing -= overlay_Drawing;
-        //    overlay.Drawing += overlay_Drawing;
-        //    overlay.Drawn -= overlay_Drawn;
-        //    overlay.Drawn += overlay_Drawn;
-        //}
 
         private async void WpfMap_MapClick(object sender, MapClickMapViewEventArgs e)
         {

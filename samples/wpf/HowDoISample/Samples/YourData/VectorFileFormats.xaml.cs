@@ -5,28 +5,22 @@ using System.Windows;
 using System.Windows.Media;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
 using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// Open a vector file - a shapefile, GeoJSON, KML, GPX, MapInfo TAB, TinyGeo, CAD,
-    /// a GeoPDF - or build features in memory, and draw them.
-    /// Reading the format is one line; everything after it is the same for all of
-    /// them, because a FeatureSource is a FeatureSource.
+    /// Draw a vector file - shapefile, GeoJSON, KML, GPX, MapInfo TAB, TinyGeo, CAD, GeoPDF - or features built in memory, where only the source line differs.
     /// </summary>
     public partial class VectorFileFormats
     {
-        // The basemap under the data. One source for the life of the sample: a
-        // restyle keeps the sources it recognizes, so the map below holds still
-        // while the layer above it changes file.
+        // One basemap source for the life of the sample: a restyle keeps the sources it
+        // recognizes, so the basemap holds still while the data above it changes.
         private readonly ThinkGeoVectorTileSource _cloud =
             new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) };
 
         private FeatureSourceVectorTileSource _current;
         private int _request;
-        private bool _ready;
 
         public VectorFileFormats()
         {
@@ -34,28 +28,21 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Map.MapUnit = GeographyUnit.Meter;
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_ready || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _ready = true;
             await ShowChosenAsync();
         }
 
         private async void Format_Checked(object sender, RoutedEventArgs e)
         {
-            if (_ready) await ShowChosenAsync();
+            if (IsLoaded) await ShowChosenAsync();
         }
 
         /// <summary>
-        /// The chosen file, read by whatever source understands it, cut into tiles and
-        /// laid over the cloud basemap. The style never learns which format it was.
+        /// The chosen file, cut into tiles and drawn over the basemap. Its bounds are read off
+        /// the UI thread - a GeoPDF or a DWG is tens of megabytes of parsing - and a click on
+        /// another format while one is still opening wins.
         /// </summary>
-        /// <remarks>
-        /// Opening the file to ask where it is happens off the UI thread: a GeoPDF or a
-        /// DWG is tens of megabytes of parsing. A click on another format while one is
-        /// still opening wins, and the late answer is dropped.
-        /// </remarks>
         private async Task ShowChosenAsync()
         {
             var request = ++_request;
@@ -86,9 +73,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 if (request != _request) return;
 
-                // The data comes from the HowDoI sample repo; without it there is
-                // nothing to draw, and saying so beats an empty window. Formats read
-                // through a plugin wrap the real reason, so unwrap to it.
+                // Formats read through a plugin wrap the real reason, so unwrap to it.
                 while (exception.InnerException != null)
                 {
                     exception = exception.InnerException;
@@ -98,9 +83,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 Status.Text = "Unavailable: " + exception.Message.Split('\n')[0];
             }
 
-            // Restyling in place, not a new basemap: assigning a basemap starts from
-            // an empty scene, and that blank moment is the flash a viewer sees when
-            // switching files.
+            // Restyle in place: a new basemap starts from an empty scene, which flashes.
             var retired = _current;
             _current = data;
             if (Map.Basemap == null)
@@ -117,7 +100,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 if (bounds != null && bounds.Width > 0 && bounds.Height > 0)
                 {
                     bounds.ScaleUp(20);
-                    Map.CurrentExtent = bounds;
+                    Map.CenterPoint = bounds.GetCenterPoint();
+                    Map.CurrentScale = MapUtil.GetScale(Map.MapUnit, bounds, Map.MapWidth, Map.MapHeight);
                 }
 
                 await Map.RefreshAsync();
@@ -127,9 +111,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         }
 
         /// <summary>
-        /// The line that differs. Each source converts from the plane its own format
-        /// stores - a GPS track is degrees, a Texas cadastral file is state plane, a
-        /// CAD drawing carries whatever the surveyor drew in.
+        /// The line that differs. Each source converts from the projection its own file stores.
         /// </summary>
         private FeatureSource OpenChosen()
         {
@@ -138,39 +120,38 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 { ProjectionConverter = new ProjectionConverter(2276, 3857) };
 
             if (FmtGeoJson.IsChecked == true)
-                return new GeoJsonFeatureSource(Data("GeoJson", "pittsburghpacity-designated-historic-districts.geojson"))
+                return new GeoJsonFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "GeoJson", "pittsburghpacity-designated-historic-districts.geojson"))
                 { ProjectionConverter = new ProjectionConverter(4326, 3857) };
 
             if (FmtKml.IsChecked == true)
-                return new KmlGdalFeatureSource(Data("Kml", "Frisco.kml"))
+                return new KmlGdalFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "Kml", "Frisco.kml"))
                 { ProjectionConverter = new ProjectionConverter(4326, 3857) };
 
             if (FmtGpx.IsChecked == true)
-                return new GpxFeatureSource(Data("Gpx", "Hike_Bike.gpx"))
+                return new GpxFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "Gpx", "Hike_Bike.gpx"))
                 { ProjectionConverter = new ProjectionConverter(4326, 3857) };
 
             if (FmtTab.IsChecked == true)
-                return new TabFeatureSource(Data("Tab", "City_ETJ.tab"))
+                return new TabFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "Tab", "City_ETJ.tab"))
                 { ProjectionConverter = new ProjectionConverter(2276, 3857) };
 
             if (FmtTinyGeo.IsChecked == true)
-                return new TinyGeoFeatureSource(Data("TinyGeo", "Zoning.tgeo"))
+                return new TinyGeoFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "TinyGeo", "Zoning.tgeo"))
                 { ProjectionConverter = new ProjectionConverter(2276, 3857) };
 
             if (FmtCad.IsChecked == true)
-                return new CadFeatureSource(Data("CAD", "Zipcodes.DWG"))
+                return new CadFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "CAD", "Zipcodes.DWG"))
                 { ProjectionConverter = new ProjectionConverter(103376, 3857) };
 
             if (FmtGeoPdf.IsChecked == true)
-                return new GeoPdfGdalFeatureSource(Data("GeoPdf", "bangalore.pdf"))
+                return new GeoPdfGdalFeatureSource(Path.Combine(AppContext.BaseDirectory, "Data", "GeoPdf", "bangalore.pdf"))
                 { ProjectionConverter = new ProjectionConverter(4326, 3857) };
 
             return BuildInMemory();
         }
 
         /// <summary>
-        /// Features made in code rather than read from a file - a block, a street through
-        /// it and three points in Frisco, TX - drawn through the identical style.
+        /// Features made in code rather than read from a file: a block, a street and three points in Frisco, TX.
         /// </summary>
         private static FeatureSource BuildInMemory()
         {
@@ -188,8 +169,5 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 ProjectionConverter = new ProjectionConverter(4326, 3857),
             };
         }
-
-        private static string Data(string folder, string file) =>
-            Path.Combine(AppContext.BaseDirectory, "Data", folder, file);
     }
 }

@@ -8,7 +8,7 @@
         WindowStyle="ToolWindow"
         ResizeMode="NoResize"
         xmlns:local="clr-namespace:NauticalChartsViewer"
-        Title="Charts Managment" Height="320" Width="500">
+        Title="Charts Management" Height="320" Width="500">
     <Window.Resources>
         <local:BooleanToVisibilityValueConverter x:Key="booleanToVisibilityValueConverter" />
         <Style x:Key="HeaderedContentControlStyle" TargetType="{x:Type HeaderedContentControl}">
@@ -55,8 +55,6 @@
             </ListBox.ItemTemplate>
             <i:Interaction.Triggers>
                 <i:EventTrigger EventName="MouseDoubleClick">
-                    <!--<Command:EventToCommand Command="{Binding DoubleClickCommand}" />-->
-
                     <i:InvokeCommandAction Command="{Binding DoubleClickCommand}" />
                 </i:EventTrigger>
             </i:Interaction.Triggers>
@@ -79,7 +77,7 @@
             <HeaderedContentControl Style="{DynamicResource HeaderedContentControlStyle}">
                 <HeaderedContentControl.Header>
                     <Grid>
-                        <Label Content="BoundingBox:" FontSize="14" />
+                        <Label Content="Bounding Box:" FontSize="14" />
                     </Grid>
                 </HeaderedContentControl.Header>
                 <Grid DataContext="{Binding SelectedItem.BoundingBox}">
@@ -108,7 +106,7 @@
                     <Label Content="Right:" Grid.Row="1" Grid.Column="0" />
                     <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding UpperRightPoint.X}" />
 
-                    <Label Content="Up:" Grid.Row="2" Grid.Column="0" />
+                    <Label Content="Top:" Grid.Row="2" Grid.Column="0" />
                     <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding UpperRightPoint.Y}" />
 
                     <Label Content="Bottom:" Grid.Row="3" Grid.Column="0" />
@@ -132,6 +130,6 @@
 				Command="{Binding CancelCommand}" Content="Cancel" />
         </StackPanel>
 
-        <local:BusyIndicator Grid.Row="2" Grid.ColumnSpan="2" BusyMessage="Create Index..." Margin="5" Visibility="{Binding IsProgressBarVisible, Converter={StaticResource booleanToVisibilityValueConverter}}" />
+        <local:BusyIndicator Grid.Row="2" Grid.ColumnSpan="2" BusyMessage="Building Index..." Margin="5" Visibility="{Binding IsProgressBarVisible, Converter={StaticResource booleanToVisibilityValueConverter}}" />
     </Grid>
 </Window>

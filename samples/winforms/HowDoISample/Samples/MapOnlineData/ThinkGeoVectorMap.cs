@@ -167,9 +167,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
                                              | AnchorStyles.Right;
             panel1.BackColor = System.Drawing.Color.Gray;
             panel1.Controls.Add(radioGroupPanel);
-            //panel1.Controls.Add(radioButton3);
-            //panel1.Controls.Add(radioButton2);
-            //panel1.Controls.Add(radioButton1);
             panel1.Controls.Add(lblCloudMapsLink);
             panel1.Controls.Add(label2);
             panel1.Controls.Add(label1);
@@ -198,7 +195,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             radioButton3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             radioButton3.ForeColor = System.Drawing.Color.White;
             radioButton3.Margin = new Padding(0, 0, 0, 6);
-            //radioButton3.Location = new System.Drawing.Point(23, 170);
             radioButton3.Name = "radioButton3";
             radioButton3.Size = new System.Drawing.Size(73, 24);
             radioButton3.TabIndex = 3;
@@ -212,7 +208,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             radioButton2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             radioButton2.ForeColor = System.Drawing.Color.White;
             radioButton2.Margin = new Padding(0, 0, 0, 6);
-            //radioButton2.Location = new System.Drawing.Point(23, 150);
             radioButton2.Name = "radioButton2";
             radioButton2.Size = new System.Drawing.Size(66, 24);
             radioButton2.TabIndex = 2;
@@ -227,7 +222,6 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             radioButton1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             radioButton1.ForeColor = System.Drawing.Color.White;
             radioButton1.Margin = new Padding(0, 0, 0, 6);
-            //radioButton1.Location = new System.Drawing.Point(23, 130);
             radioButton1.Name = "radioButton1";
             radioButton1.Size = new System.Drawing.Size(67, 24);
             radioButton1.TabIndex = 1;

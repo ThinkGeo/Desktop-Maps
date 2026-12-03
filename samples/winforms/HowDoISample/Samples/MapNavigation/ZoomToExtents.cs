@@ -92,7 +92,14 @@ namespace ThinkGeo.UI.WinForms.HowDoI
         /// </summary>
         private async void ZoomToScale_Click(object sender, EventArgs e)
         {
-            await mapView.ZoomToAsync(Convert.ToDouble(zoomScaleTextBox.Text));
+            try
+            {
+                await mapView.ZoomToAsync(Convert.ToDouble(zoomScaleTextBox.Text));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         /// <summary>

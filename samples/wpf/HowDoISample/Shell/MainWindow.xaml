@@ -80,11 +80,8 @@
                     <TextBlock x:Name="SearchStatus" DockPanel.Dock="Top" Margin="11,0,10,6"
                                FontSize="11" Foreground="{StaticResource Shell.TextDim}" Visibility="Collapsed" />
 
-                    <!-- Grouped by the classic HowDoI folder the sample came from, so the
-                         menu reads the same as the sample tree on disk, and every group
-                         folds away. Still one ListBox, so SelectedIndex still means the
-                         nth sample in the catalog - which is what the scripted checks
-                         drive the gallery with. -->
+                    <!-- Grouped by catalog category, and every group folds away. Still one
+                         ListBox, so SelectedIndex still means the nth sample in the catalog. -->
                     <ListBox x:Name="SampleList" SelectionChanged="SampleList_SelectionChanged"
                              Background="Transparent" BorderThickness="0"
                              ItemTemplate="{StaticResource Shell.SampleRow}"

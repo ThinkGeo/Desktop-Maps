@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace ThinkGeo.MapSuite
+namespace NauticalChartsViewer.PresentationLib
 {
     internal class SPSymbol : S52BaseSymbol
     {

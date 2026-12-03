@@ -1,4 +1,4 @@
-﻿namespace ThinkGeo.MapSuite
+﻿namespace NauticalChartsViewer.PresentationLib
 {
     internal class ArcAngleShape : DAIShape
     {
@@ -46,8 +46,13 @@
 
         public Vertex GetEndofVertex()
         {
-            // TODO : this method have not enough information to achieve
-            return null;
+            // The arc ends where the start vertex lands after rotating it around the center by the angle.
+            double radians = angle * System.Math.PI / 180;
+            double dx = start.X - center.X;
+            double dy = start.Y - center.Y;
+            int x = (int)System.Math.Round(center.X + dx * System.Math.Cos(radians) - dy * System.Math.Sin(radians));
+            int y = (int)System.Math.Round(center.Y + dx * System.Math.Sin(radians) + dy * System.Math.Cos(radians));
+            return new Vertex(x, y);
         }
     }
 }

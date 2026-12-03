@@ -39,6 +39,6 @@
             <Button x:Name="btnYes" Content="OK" Command="{Binding CreateCommand}" />
             <Button x:Name="btnNo" Content="Cancel" IsCancel="True" Margin="11 0 0 0" Command="{Binding CancelCommand}" />
         </StackPanel>
-        <local:BusyIndicator BusyMessage="Create Index..." HorizontalAlignment="Left" Grid.Row="4" Grid.ColumnSpan="2" Grid.Column="1" VerticalAlignment="Center" Visibility="{Binding IsProgressBarVisible, Converter={StaticResource booleanToVisibilityValueConverter}}" />
+        <local:BusyIndicator BusyMessage="Creating Symbol File..." HorizontalAlignment="Left" Grid.Row="4" Grid.ColumnSpan="2" Grid.Column="1" VerticalAlignment="Center" Visibility="{Binding IsProgressBarVisible, Converter={StaticResource booleanToVisibilityValueConverter}}" />
     </Grid>
 </Window>

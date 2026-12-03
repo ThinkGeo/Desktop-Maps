@@ -1,12 +1,11 @@
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.UI.Wpf;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -15,102 +14,91 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// </summary>
     public partial class FindFeaturesBySpatialRelation
     {
-        // Zoning is thousands of static polygons - the tile pipeline's case. The query
-        // shape and the matches are a handful of features that change on every click,
-        // which is the geometry source's case. Neither is drawn from a layer, so the
-        // query side is a FeatureSource: QueryTools takes one directly.
-        private QueryTools _zoningQuery;
-        private FeatureSource _zoning;
-
-        // The same file read in its own state-plane coordinates, and the converter out
-        // of them. Touching needs both - see the comment where it is used.
-        private QueryTools _nativeQuery;
-        private ShapeFileFeatureSource _native;
-        private ProjectionConverter _outward;
-
-        // Frisco's subdivision plats, also in state-plane coordinates: a lot platted again
-        // keeps its boundary under a new record, which is what equal finds.
-        private QueryTools _platsQuery;
-        private ShapeFileFeatureSource _plats;
-
         private readonly DynamicSource _query = new DynamicSource();
         private readonly DynamicSource _matches = new DynamicSource();
-        private bool _ready;
+
+        // Frisco's zoning in the map's projection, queried by every relation but touching and equal.
+        private FeatureSource _zoning;
+
+        // Touching and equal compare coordinates exactly, which reprojected coordinates never
+        // match, so they query the files in their own state-plane coordinates and convert only
+        // what they draw. The plats are Frisco's subdivisions: a lot platted again keeps its
+        // boundary under a new record, which is what equal finds.
+        private ShapeFileFeatureSource _statePlaneZoning;
+        private ShapeFileFeatureSource _statePlanePlats;
+        private ProjectionConverter _statePlaneToMap;
+
+        private BaseShape _lastQuery;
+        private bool _initialized;
 
         public FindFeaturesBySpatialRelation()
         {
             InitializeComponent();
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_ready || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
             Map.MapUnit = GeographyUnit.Meter;
 
-            // The tile cutter reads the source it is given on its own threads, so a source
-            // that is not safe to read from two threads at once is queried through a copy.
             var zoning = new ShapeFileFeatureSource(SampleShared.Shapefile("Zoning.shp"))
             {
                 ProjectionConverter = new ProjectionConverter(2276, 3857),
             };
             var tiles = new FeatureSourceVectorTileSource();
             tiles.FeatureSources.Add("zoning", zoning);
+
+            // The tile cutter reads the source it is given on its own threads, so a source
+            // that is not safe to read from two threads at once is queried through a copy.
             _zoning = zoning.ConcurrentAccess == ConcurrentAccess.Safe ? zoning : zoning.CloneDeep();
-            _zoningQuery = new QueryTools(_zoning);
 
-            var style = new MapStyle();
-            style.AddStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) });
-            style.AddStyle((string)Resources["StyleJson"], tiles);
+            var style = new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) })
+                .AddStyle((string)Resources["StyleJson"], tiles);
 
-            // A ringed circle is no shape the renderer has of its own, so it is drawn
-            // once and registered under the name the point marker asks for.
+            // The query point is drawn as the image registered under the icon name it asks for.
             style.Images.Add("pin", PointStyle.CreateSimpleCircleStyle(GeoColors.White, 8, GeoColors.Black, 2));
             style.AddDynamic(_matches);
             style.AddDynamic(_query);
             Map.Basemap = new GpuBasemap(style);
 
-            _native = new ShapeFileFeatureSource(SampleShared.Shapefile("Zoning.shp"));
-            _nativeQuery = new QueryTools(_native);
-            _plats = new ShapeFileFeatureSource(SampleShared.Shapefile("Subdivisions.shp"));
-            _platsQuery = new QueryTools(_plats);
-            _outward = new ProjectionConverter(2276, 3857);
-            _outward.Open();
+            _statePlaneZoning = new ShapeFileFeatureSource(SampleShared.Shapefile("Zoning.shp"));
+            _statePlanePlats = new ShapeFileFeatureSource(SampleShared.Shapefile("Subdivisions.shp"));
+            _statePlaneToMap = new ProjectionConverter(2276, 3857);
+            _statePlaneToMap.Open();
 
             Map.TrackOverlay.TrackEnded += (s, args) => Run(args.TrackShape);
-            Map.MapClick += (s, args) =>
-            {
-                if (Map.TrackOverlay.TrackMode == TrackMode.None)
-                {
-                    Run(args.WorldLocation);
-                }
-            };
 
-            _ready = true;
+            _initialized = true;
             ShowRelation();
             await Map.RefreshAsync();
         }
 
+        private void Map_MapClick(object sender, MapClickMapViewEventArgs e)
+        {
+            if (Map.TrackOverlay.TrackMode == TrackMode.None)
+            {
+                Run(e.WorldLocation);
+            }
+        }
+
         private void Relation_Checked(object sender, RoutedEventArgs e) => ShowRelation();
 
-        private void Radius_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e) => Run(_seed, fromSeed: true);
+        private void Radius_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e) => Run(_lastQuery);
 
         /// <summary>
-        /// Frames the chosen relation where it has something to show, seeds a query
+        /// Frames the chosen relation where it has something to show, queries a starting
         /// shape, and puts the map in the drawing mode that relation reads.
         /// </summary>
         private void ShowRelation()
         {
-            if (!_ready) return;
+            if (!_initialized) return;
 
             var pointQuery = RelContaining.IsChecked == true || RelWithinDistance.IsChecked == true || RelEqual.IsChecked == true;
             var lineQuery = RelCrossing.IsChecked == true || RelTouching.IsChecked == true;
-            RadiusPanel.Visibility = RelWithinDistance.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
             Hint.Text = RelEqual.IsChecked == true
                     ? "Equal asks Frisco's subdivision plats, where a lot platted again keeps its exact boundary under a new record. Click to query the smallest plat there."
                 : pointQuery ? "Click the map to query somewhere else."
                 : RelTouching.IsChecked == true
-                    ? "Touching is exact - the seed is one parcel's own edge. A line you draw yourself will almost always match nothing."
+                    ? "Touching is exact - the starting line is one parcel's own edge. A line you draw yourself will almost always match nothing."
                 : lineQuery ? "Draw a line to query somewhere else."
                 : "Draw a polygon to query somewhere else.";
 
@@ -122,7 +110,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Map.CenterPoint = center;
             Map.CurrentScale = scale;
 
-            Run(Seed(), fromSeed: true);
+            Run(StartingShape(), fromStartingShape: true);
         }
 
         private (PointShape Center, double Scale) Framing()
@@ -138,10 +126,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         }
 
         /// <summary>
-        /// A shape that gives the chosen relation something to match, so the sample
-        /// says something before it is clicked.
+        /// A shape that gives the chosen relation something to match before the map is clicked.
         /// </summary>
-        private BaseShape Seed()
+        private BaseShape StartingShape()
         {
             if (RelCrossing.IsChecked == true)
                 return new LineShape("LINESTRING(-10774628 3914024,-10776902 3915582,-10778030 3914368,-10778708 3914445)");
@@ -152,7 +139,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             if (RelOverlapping.IsChecked == true)
                 return new PolygonShape("POLYGON((-10779549 3915352,-10777495 3915859,-10776214 3914827,-10776081 3913384,-10777906 3912553,-10779702 3914110,-10779549 3915352))");
             if (RelTouching.IsChecked == true)
-                return TouchingSeed();
+                return FirstZoningEdge();
             if (RelWithin.IsChecked == true)
                 return new PolygonShape("POLYGON((-10779148 3916088,-10779960 3913862,-10777189 3911913,-10777179 3915754,-10779148 3916088))");
             if (RelEqual.IsChecked == true)
@@ -161,91 +148,37 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         }
 
         /// <summary>
-        /// One edge of one parcel, copied vertex for vertex out of the file - and read
-        /// in the file's own state-plane coordinates, not the map's. A line lying along
-        /// a polygon's boundary has nothing of its interior inside, which is exactly
-        /// what touching asks for, but only while the coordinates still match bit for
-        /// bit. See <see cref="FindTouchingFeatures"/>.
+        /// One edge of one parcel, copied vertex for vertex in the file's own coordinates,
+        /// so it lies exactly on that parcel's boundary.
         /// </summary>
-        private BaseShape TouchingSeed()
+        private BaseShape FirstZoningEdge()
         {
-            _native.Open();
-            var first = (MultipolygonShape)_native
+            _statePlaneZoning.Open();
+            var first = (MultipolygonShape)_statePlaneZoning
                 .GetAllFeatures(ReturningColumnsType.NoColumns).First().GetShape();
-            _native.Close();
+            _statePlaneZoning.Close();
 
             var vertices = first.Polygons.First().OuterRing.Vertices;
             return new LineShape(new Collection<Vertex> { vertices[0], vertices[1] });
         }
 
         /// <summary>
-        /// Touching, asked in the plane the data is stored in.
-        /// <para>
-        /// Touching means the boundaries coincide exactly, and coordinates converted between
-        /// projections never quite do, so a source with a ProjectionConverter answers a
-        /// touching query with no features by design. This one relation therefore asks the
-        /// data in its own state-plane coordinates and converts only what it draws.
-        /// </para>
-        /// </summary>
-        private void FindTouchingFeatures(BaseShape shape, bool alreadyNative)
-        {
-            var asked = alreadyNative ? shape : _outward.ConvertToInternalProjection(shape);
-
-            _native.Open();
-            var found = _nativeQuery.GetFeaturesTouching(asked, ReturningColumnsType.NoColumns).ToList();
-            _native.Close();
-
-            Paint(_outward.ConvertToExternalProjection(asked),
-                found.Select(feature => _outward.ConvertToExternalProjection(feature)).ToList());
-
-            Result.Text = found.Count + " features touching the query shape";
-        }
-
-        /// <summary>
-        /// Equal, asked of the plats in the plane they are stored in. Equal compares the
-        /// geometry exactly, so like touching it is asked without a ProjectionConverter.
-        /// The query is the smallest plat under the clicked point, so it is equal at
-        /// least to itself; any other match is the same lot recorded again.
-        /// </summary>
-        private void FindEqualFeatures(PointShape clicked)
-        {
-            var asked = _outward.ConvertToInternalProjection(clicked);
-
-            _plats.Open();
-            var plat = _platsQuery.GetFeaturesContaining(asked, ReturningColumnsType.NoColumns)
-                .OrderBy(feature => ((AreaBaseShape)feature.GetShape()).GetArea(GeographyUnit.Feet, AreaUnit.SquareFeet))
-                .FirstOrDefault();
-            var found = plat == null
-                ? new List<Feature>()
-                : _platsQuery.GetFeaturesTopologicalEqual(plat.GetShape(), ReturningColumnsType.NoColumns).ToList();
-            _plats.Close();
-
-            Paint(_outward.ConvertToExternalProjection(plat?.GetShape() ?? asked),
-                found.Select(feature => _outward.ConvertToExternalProjection(feature)).ToList());
-
-            Result.Text = plat == null
-                ? "No plat under the click"
-                : found.Count + " plats equal to the query shape";
-        }
-
-        private BaseShape _seed;
-
-        /// <summary>
         /// The query itself: one call, chosen by the relation, over the same shape.
         /// </summary>
-        /// <param name="fromSeed">
-        /// True when the shape came from <see cref="Seed"/> rather than from the map,
-        /// which for touching means it is still in the file's own coordinates.
+        /// <param name="fromStartingShape">
+        /// True when the shape came from <see cref="StartingShape"/> rather than from the map,
+        /// which for touching means it is already in the file's own coordinates.
         /// </param>
-        private void Run(BaseShape shape, bool fromSeed = false)
+        private void Run(BaseShape shape, bool fromStartingShape = false)
         {
-            if (!_ready || shape == null) return;
+            if (!_initialized) return;
 
-            _seed = shape;
+            _lastQuery = shape;
+            Map.TrackOverlay.TrackShapeLayer.InternalFeatures.Clear();
+
             if (RelTouching.IsChecked == true)
             {
-                FindTouchingFeatures(shape, fromSeed);
-                Map.TrackOverlay.TrackShapeLayer.InternalFeatures.Clear();
+                FindTouchingFeatures(fromStartingShape ? shape : _statePlaneToMap.ConvertToInternalProjection(shape));
                 return;
             }
 
@@ -255,59 +188,91 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 return;
             }
 
+            var queryTools = new QueryTools(_zoning);
             _zoning.Open();
-            IEnumerable<Feature> found;
+            Collection<Feature> found;
             string verb;
             if (RelContaining.IsChecked == true)
             {
-                found = _zoningQuery.GetFeaturesContaining(shape, ReturningColumnsType.NoColumns);
+                found = queryTools.GetFeaturesContaining(shape, ReturningColumnsType.NoColumns);
                 verb = "containing";
             }
             else if (RelCrossing.IsChecked == true)
             {
-                found = _zoningQuery.GetFeaturesCrossing(shape, ReturningColumnsType.NoColumns);
+                found = queryTools.GetFeaturesCrossing(shape, ReturningColumnsType.NoColumns);
                 verb = "crossing";
             }
             else if (RelDisjoint.IsChecked == true)
             {
-                found = _zoningQuery.GetFeaturesDisjointed(shape, ReturningColumnsType.NoColumns);
+                found = queryTools.GetFeaturesDisjointed(shape, ReturningColumnsType.NoColumns);
                 verb = "disjoint from";
             }
             else if (RelIntersecting.IsChecked == true)
             {
-                found = _zoningQuery.GetFeaturesIntersecting(shape, ReturningColumnsType.NoColumns);
+                found = queryTools.GetFeaturesIntersecting(shape, ReturningColumnsType.NoColumns);
                 verb = "intersecting";
             }
             else if (RelOverlapping.IsChecked == true)
             {
-                found = _zoningQuery.GetFeaturesOverlapping(shape, ReturningColumnsType.NoColumns);
+                found = queryTools.GetFeaturesOverlapping(shape, ReturningColumnsType.NoColumns);
                 verb = "overlapping";
             }
             else if (RelWithin.IsChecked == true)
             {
-                found = _zoningQuery.GetFeaturesWithin(shape, ReturningColumnsType.NoColumns);
+                found = queryTools.GetFeaturesWithin(shape, ReturningColumnsType.NoColumns);
                 verb = "within";
             }
             else
             {
-                found = _zoningQuery.GetFeaturesWithinDistanceOf(
+                found = queryTools.GetFeaturesWithinDistanceOf(
                     shape, GeographyUnit.Meter, DistanceUnit.Meter, Radius.Value, ReturningColumnsType.NoColumns);
                 verb = "within " + (int)Radius.Value + " m of";
             }
 
             _zoning.Close();
 
-            var matches = found.ToList();
-            Paint(shape, matches);
+            Paint(shape, found);
+            Result.Text = found.Count + " features " + verb + " the query shape";
+        }
 
-            Result.Text = matches.Count + " features " + verb + " the query shape";
-            Map.TrackOverlay.TrackShapeLayer.InternalFeatures.Clear();
+        private void FindTouchingFeatures(BaseShape statePlaneShape)
+        {
+            _statePlaneZoning.Open();
+            var found = new QueryTools(_statePlaneZoning).GetFeaturesTouching(statePlaneShape, ReturningColumnsType.NoColumns);
+            _statePlaneZoning.Close();
+
+            Paint(_statePlaneToMap.ConvertToExternalProjection(statePlaneShape), _statePlaneToMap.ConvertToExternalProjection(found));
+
+            Result.Text = found.Count + " features touching the query shape";
         }
 
         /// <summary>
-        /// Hands both results over. The query shape is whatever the relation reads - a
-        /// point, a line or a polygon - so it is added by its kind: an outline with no
-        /// fill, a white line, or the pin.
+        /// The query is the smallest plat under the clicked point, so it is equal at least
+        /// to itself; any other match is the same lot recorded again.
+        /// </summary>
+        private void FindEqualFeatures(PointShape clicked)
+        {
+            var asked = _statePlaneToMap.ConvertToInternalProjection(clicked);
+            var queryTools = new QueryTools(_statePlanePlats);
+
+            _statePlanePlats.Open();
+            var plat = queryTools.GetFeaturesContaining(asked, ReturningColumnsType.NoColumns)
+                .OrderBy(feature => ((AreaBaseShape)feature.GetShape()).GetArea(GeographyUnit.Feet, AreaUnit.SquareFeet))
+                .FirstOrDefault();
+            var found = plat == null
+                ? new Collection<Feature>()
+                : queryTools.GetFeaturesTopologicalEqual(plat.GetShape(), ReturningColumnsType.NoColumns);
+            _statePlanePlats.Close();
+
+            Paint(_statePlaneToMap.ConvertToExternalProjection(plat?.GetShape() ?? asked), _statePlaneToMap.ConvertToExternalProjection(found));
+
+            Result.Text = plat == null
+                ? "No plat under the click"
+                : found.Count + " plats equal to the query shape";
+        }
+
+        /// <summary>
+        /// Draws the matches in blue, and the query shape by its kind: an outline, a white line or the pin.
         /// </summary>
         private void Paint(BaseShape query, IEnumerable<Feature> matches)
         {

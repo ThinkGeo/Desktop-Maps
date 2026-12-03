@@ -13,7 +13,7 @@
       {
         "id": "ThinkGeo.UI.Wpf.HowDoI.FaqViewer",
         "title": "Frequently Asked Questions",
-        "description": "Which gallery to open, Cloud keys, tile caches, tiled or single-image overlays, zoom levels, touch, printing, cancelling async calls and click events.",
+        "description": "Which gallery to open, Cloud keys, tile caches, tiled or single-image overlays, zoom levels, touch, printing, canceling async calls and click events.",
         "source": "Samples/Documentation/FaqViewer",
         "keyApi": "",
         "aliases": "FAQ, SampleKeys, FileRasterTileCache, TileType, ApplyUntilZoomLevel, IsManipulationEnabled, OperationCanceledException, MapClickDoubleClickMode"
@@ -40,42 +40,42 @@
         "aliases": "ThinkGeo Raster Map, ThinkGeoRasterMap, Open Street Map, OpenStreetMap, Azure Map, AzureMap, Google Map, GoogleMap, Raster Map from XYZ Server, Display Raster from XYZ Server, RasterXyzServer, ThinkGeoCloudRasterMapsMapType, AzureMapsRasterOverlay, GoogleMapsStaticOverlay, GoogleMapTilesOverlay, XYZ, tile server, CustomServerUris"
       },
       {
-        "id": "ThinkGeo.UI.Wpf.HowDoI.WMS",
+        "id": "ThinkGeo.UI.Wpf.HowDoI.Wms",
         "title": "WMS",
         "description": "Show a Web Map Service, as a WmsAsyncLayer over a basemap or as a WmsOverlay of its own.",
-        "source": "Samples/MapsFromAService/WMS",
+        "source": "Samples/MapsFromAService/Wms",
         "keyApi": "WmsAsyncLayer, WmsOverlay",
         "aliases": "WMS, Web Map Service, WmsAsyncLayer, WmsOverlay, DisplayWmsOverlaySample, ActiveLayerNames, Crs"
       },
       {
-        "id": "ThinkGeo.UI.Wpf.HowDoI.WMTS",
+        "id": "ThinkGeo.UI.Wpf.HowDoI.Wmts",
         "title": "WMTS",
         "description": "Show a Web Map Tile Service in its own tile matrix set, as a WmtsOverlay or a WmtsAsyncLayer.",
-        "source": "Samples/MapsFromAService/WMTS",
+        "source": "Samples/MapsFromAService/Wmts",
         "keyApi": "WmtsOverlay, WmtsAsyncLayer, MapView.ZoomScales",
         "aliases": "WMTS, Display Raster from WMTS Server, WMTSAsXYZLayer, WmtsOverlay, WmtsAsyncLayer, TileMatrixSet, ZoomScales, swisstopo"
       },
       {
-        "id": "ThinkGeo.UI.Wpf.HowDoI.WFS",
+        "id": "ThinkGeo.UI.Wpf.HowDoI.Wfs",
         "title": "WFS",
         "description": "Show the land parcels of a Web Feature Service over a basemap.",
-        "source": "Samples/MapsFromAService/WFS",
+        "source": "Samples/MapsFromAService/Wfs",
         "keyApi": "WfsV2AsyncLayer",
         "aliases": "WFS, Web Feature Service, WfsV2AsyncLayer, WfsV2Overlay, cadastral parcels"
       },
       {
-        "id": "ThinkGeo.UI.Wpf.HowDoI.OGCAPIFeatureServer",
+        "id": "ThinkGeo.UI.Wpf.HowDoI.OgcApiFeatureServer",
         "title": "OGC API Feature Server",
-        "description": "Show the named places of the Spanish IGN OGC API - Features server as labelled points.",
-        "source": "Samples/MapsFromAService/OGCAPIFeatureServer",
+        "description": "Show the named places of the Spanish IGN OGC API - Features server as labeled points.",
+        "source": "Samples/MapsFromAService/OgcApiFeatureServer",
         "keyApi": "OgcApiAsyncLayer, OgcApiFeaturesOverlay",
         "aliases": "OGC API Feature Server, OGCAPIFeatureServer, OGC API Features, OgcApiAsyncLayer, OgcApiFeaturesOverlay, IGN Spain"
       },
       {
-        "id": "ThinkGeo.UI.Wpf.HowDoI.NOAAWeather",
+        "id": "ThinkGeo.UI.Wpf.HowDoI.NoaaWeather",
         "title": "NOAA Weather",
         "description": "Show the live NOAA weather stations or weather warnings; click a warning to read its title.",
-        "source": "Samples/MapsFromAService/NOAAWeather",
+        "source": "Samples/MapsFromAService/NoaaWeather",
         "keyApi": "NoaaWeatherStationFeatureLayer, NoaaWeatherWarningsFeatureLayer",
         "aliases": "NOAA Weather Stations, NOAAWeatherStations, NOAA Weather Warnings, NOAAWeatherWarnings, NoaaWeatherStationFeatureLayer, NoaaWeatherStationStyle, NoaaWeatherWarningsFeatureLayer, NoaaWeatherWarningsStyle, PopupOverlay, weather"
       }
@@ -95,10 +95,10 @@
       {
         "id": "ThinkGeo.UI.Wpf.HowDoI.RasterFileFormats",
         "title": "Raster File Formats",
-        "description": "Show a GeoTIFF, ECW, MrSID or JPEG 2000 file, any raster GDAL reads, or a plain image placed by its world file.",
+        "description": "Show a GeoTIFF, MrSID or JPEG 2000 file, any raster GDAL reads, or a plain image placed by its world file.",
         "source": "Samples/YourData/RasterFileFormats",
-        "keyApi": "GeoTiffRasterLayer, GdalRasterLayer, EcwGdalRasterLayer, MrSidGdalRasterLayer, Jpeg2000GdalRasterLayer, SkiaRasterLayer, WpfRasterLayer",
-        "aliases": "GeoTiff, Display a GeoTiff File, DisplayGeoTiffFile, Gdal, Display a Gdal File, DisplayGdalFile, ECW, Display an ECW File, DisplayECWFile, JPEG2000, Display a JPEG2000 File, DisplayJPEG2000File, MrSid, Display a MrSid File, DisplayMrSidFile, Common Raster, Display Common Raster Files, DisplayCommonRasterFile, world file, jpg, tif"
+        "keyApi": "GeoTiffRasterLayer, GdalRasterLayer, MrSidGdalRasterLayer, Jpeg2000GdalRasterLayer, SkiaRasterLayer, WpfRasterLayer",
+        "aliases": "GeoTiff, Display a GeoTiff File, DisplayGeoTiffFile, Gdal, Display a Gdal File, DisplayGdalFile, JPEG2000, Display a JPEG2000 File, DisplayJPEG2000File, MrSid, Display a MrSid File, DisplayMrSidFile, Common Raster, Display Common Raster Files, DisplayCommonRasterFile, world file, jpg, tif"
       },
       {
         "id": "ThinkGeo.UI.Wpf.HowDoI.Databases",
@@ -125,10 +125,10 @@
         "aliases": "Display a S57 (Nautical Charts) File, DisplayS57File, S-57, S57, ENC, nautical chart"
       },
       {
-        "id": "ThinkGeo.UI.Wpf.HowDoI.GenerateESRIGridFile",
+        "id": "ThinkGeo.UI.Wpf.HowDoI.GenerateEsriGridFile",
         "title": "Generate an ESRI Grid File",
         "description": "Interpolate soil pH sample points into an ESRI ASCII grid file and show the grid.",
-        "source": "Samples/YourData/GenerateESRIGridFile",
+        "source": "Samples/YourData/GenerateEsriGridFile",
         "keyApi": "GridFeatureSource.GenerateGrid, InverseDistanceWeightedGridInterpolationModel, GridOverlay",
         "aliases": "Generate an ESRI Grid File, GenerateESRIGridFile, GridDefinition, AscGridSource, GridFillStyle, GridOverlay, ASCII grid, asc, IDW, interpolation"
       }
@@ -263,10 +263,10 @@
         "aliases": "heat map, heatmap, HeatStyle"
       },
       {
-        "id": "ThinkGeo.UI.Wpf.HowDoI.DisplayISOLine",
+        "id": "ThinkGeo.UI.Wpf.HowDoI.DisplayIsoLine",
         "title": "Display ISOLine",
         "description": "Draw lines of equal mosquito counts, interpolated from sample points, with a DynamicIsoLineLayer.",
-        "source": "Samples/Styling/DisplayISOLine",
+        "source": "Samples/Styling/DisplayIsoLine",
         "keyApi": "DynamicIsoLineLayer",
         "aliases": "IsoLineLayer, isolines, contours, GetIsoLineLevels, InverseDistanceWeightedGridInterpolationModel"
       }

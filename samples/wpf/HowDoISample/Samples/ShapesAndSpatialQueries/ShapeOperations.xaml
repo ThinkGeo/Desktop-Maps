@@ -7,13 +7,17 @@
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800"
              Unloaded="Sample_Unloaded">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="VisibleWhenChecked"/>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" MinWidth="240"/>
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded" MapClick="Map_MapClick"/>
 
         <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">
             <DockPanel>
@@ -28,15 +32,20 @@
                     <RadioButton x:Name="OpEnvelope" Content="Envelope" Checked="Operation_Checked"/>
                     <RadioButton x:Name="OpIntersection" Content="Intersection with the blue area" Checked="Operation_Checked"/>
                     <RadioButton x:Name="OpDifference" Content="Difference from the blue area" Checked="Operation_Checked"/>
-
-                    <!-- Last, because it is the only one that reads more than one shape. -->
                     <RadioButton x:Name="OpUnion" Content="Union of all the pieces" Checked="Operation_Checked"/>
 
-                    <StackPanel x:Name="UnionPanel" Margin="0,10,0,0" Visibility="Collapsed">
+                    <StackPanel Margin="0,10,0,0" Visibility="{Binding IsChecked, ElementName=OpUnion, Converter={StaticResource VisibleWhenChecked}}">
                         <TextBlock x:Name="UnionCount" FontWeight="SemiBold" TextWrapping="Wrap"/>
                         <Button x:Name="MergeOne" Content="Merge them into one" Height="24" Margin="0,6,0,0" Click="MergeOne_Click"/>
                         <Button x:Name="MergeReset" Content="Separate them again" Height="24" Margin="0,4,0,0" Click="MergeReset_Click"/>
                     </StackPanel>
+
+                    <TextBlock Text="Measurement" FontWeight="SemiBold" FontSize="11.5" Margin="0,10,0,4"/>
+                    <RadioButton x:Name="MeaArea" Content="Area" Checked="Operation_Checked"/>
+                    <RadioButton x:Name="MeaPerimeter" Content="Perimeter" Checked="Operation_Checked"/>
+                    <RadioButton x:Name="MeaCenter" Content="Center point" Checked="Operation_Checked"/>
+                    <RadioButton x:Name="MeaShortest" Content="Shortest line to where you click" Checked="Operation_Checked"/>
+                    <RadioButton x:Name="MeaStretch" Content="A stretch of the boundary" Checked="Operation_Checked"/>
 
                     <StackPanel x:Name="ParameterPanel" Margin="0,10,0,0" Visibility="Collapsed">
                         <TextBlock x:Name="ParameterLabel" FontSize="11.5"/>
@@ -49,8 +58,10 @@
                                   Checked="Animate_Changed" Unchecked="Animate_Changed"/>
                     </StackPanel>
 
+                    <TextBlock x:Name="Result" FontWeight="SemiBold" FontSize="15" Margin="0,8,0,0" TextWrapping="Wrap" Visibility="Collapsed"/>
+
                     <TextBlock TextWrapping="Wrap" FontSize="11" Margin="0,10,0,0"
-                               Text="Orange is what the operation reads; green is what it returned. Only the shapes an operation actually uses are drawn, so most of these show one piece of Frisco's city limits and nothing else."/>
+                               Text="Orange is what the operation reads; green is what it returned or measured. Only the shapes an operation actually uses are drawn, so most of these show one piece of Frisco's city limits and nothing else."/>
                 </StackPanel>
             </DockPanel>
         </Border>

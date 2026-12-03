@@ -15,7 +15,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// <summary>
     /// The same shapefile drawn twice, projected by the CPU as it is read on the left and by the GPU as it is drawn on the right.
     /// </summary>
-    public partial class CpuVsGpuProjection : UserControl
+    public partial class CpuVsGpuProjection
     {
         private const string CountriesFile = "Countries02.shp";
         private const int SourceSrid = 4326;
@@ -34,20 +34,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             };
 
         private ShapeFileFeatureLayer _cpuLayer;
-        private bool _ready;
 
         public CpuVsGpuProjection()
         {
             InitializeComponent();
         }
 
-        private async void Maps_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_ready || CpuMap.ActualWidth <= 0 || CpuMap.ActualHeight <= 0 || GpuMap.ActualWidth <= 0 || GpuMap.ActualHeight <= 0)
-            {
-                return;
-            }
-
             CpuMap.MapUnit = GeographyUnit.Meter;
             GpuMap.MapUnit = GeographyUnit.Meter;
 
@@ -72,13 +66,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             });
             GpuMap.Basemap = new GpuBasemap(new MapStyle((string)Resources["StyleJson"], tiles));
 
-            _ready = true;
             await ApplyAsync(Choices["RdoRobinson"]);
         }
 
         private async void Projection_Checked(object sender, RoutedEventArgs e)
         {
-            if (!_ready || sender is not RadioButton button || !Choices.TryGetValue(button.Name, out var projString))
+            if (!IsLoaded || sender is not RadioButton button || !Choices.TryGetValue(button.Name, out var projString))
             {
                 return;
             }
@@ -95,7 +88,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             _cpuLayer.FeatureSource.ProjectionConverter = new ProjectionConverter(SourceSrid, projString);
             _cpuLayer.Open();
             var projectedExtent = _cpuLayer.GetBoundingBox();
-            CpuMap.CurrentExtent = projectedExtent;
+            CpuMap.CenterPoint = projectedExtent.GetCenterPoint();
+            CpuMap.CurrentScale = MapUtil.GetScale(CpuMap.MapUnit, projectedExtent, CpuMap.MapWidth, CpuMap.MapHeight);
             await CpuMap.RefreshAsync();
             cpuClock.Stop();
 
@@ -104,29 +98,16 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             // ---- the GPU side: a different shader, and not one byte of data ----
             var gpuClock = Stopwatch.StartNew();
-            var failed = string.Empty;
-            try
-            {
-                var projection = DisplayProjection.FromProjString(projString);
-                GpuMap.Basemap.DisplayProjection = projection;
-                GpuMap.CurrentExtent = ProjectedWorldBounds(projection);
-                await GpuMap.RefreshAsync();
-            }
-            catch (NotSupportedException ex)
-            {
-                failed = ex.Message;
-            }
-
+            var projection = DisplayProjection.FromProjString(projString);
+            GpuMap.Basemap.DisplayProjection = projection;
+            var projectedWorld = ProjectedWorldBounds(projection);
+            GpuMap.CenterPoint = projectedWorld.GetCenterPoint();
+            GpuMap.CurrentScale = MapUtil.GetScale(GpuMap.MapUnit, projectedWorld, GpuMap.MapWidth, GpuMap.MapHeight);
+            await GpuMap.RefreshAsync();
             gpuClock.Stop();
-            GpuReadout.Text = failed.Length > 0
-                ? "not a family this side implements - see the message on the right"
-                : string.Create(CultureInfo.InvariantCulture,
-                    $"switch {gpuClock.ElapsedMilliseconds,4} ms   data read and reprojected again: no");
 
-            if (failed.Length > 0)
-            {
-                DatumReadout.Text = failed;
-            }
+            GpuReadout.Text = string.Create(CultureInfo.InvariantCulture,
+                $"switch {gpuClock.ElapsedMilliseconds,4} ms   data read and reprojected again: no");
         }
 
         /// <summary>
@@ -161,22 +142,15 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 Sample(edge, t);
             }
 
-            if (minX > maxX || minY > maxY)
-            {
-                return new RectangleShape(-WorldHalfSize, WorldHalfSize, WorldHalfSize, -WorldHalfSize);
-            }
-
             var marginX = (maxX - minX) * 0.03;
             var marginY = (maxY - minY) * 0.03;
             return new RectangleShape(minX - marginX, maxY + marginY, maxX + marginX, minY - marginY);
         }
 
         /// <summary>
-        /// The same historic datum asked of both sides. The point is not that one
-        /// throws - it is WHY: the CPU side owns the data, so it can shift it; the
-        /// GPU side only owns the drawing, and a shader has nowhere to put a datum - so such a
-        /// definition leaves the shader families and is drawn through the PROJ grid path, with
-        /// a warning in the log.
+        /// The same historic datum asked of both sides: the CPU side owns the data, so it shifts it;
+        /// a shader has nowhere to put a datum shift, so the GPU side draws such a definition
+        /// through the PROJ grid path and logs a warning.
         /// </summary>
         private void Datum_Click(object sender, RoutedEventArgs e)
         {
@@ -197,16 +171,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 cpu = "CPU: " + ex.Message;
             }
 
-            string gpu;
-            try
-            {
-                DisplayProjection.FromProjString(historic);
-                gpu = "GPU: grid path - no shader family can apply a datum shift, so the definition is drawn through PROJ; the log carries a warning saying so";
-            }
-            catch (NotSupportedException ex)
-            {
-                gpu = "GPU: refused - " + ex.Message;
-            }
+            // Accepted, not refused: the definition takes the PROJ grid path.
+            DisplayProjection.FromProjString(historic);
+            const string gpu = "GPU: grid path - no shader family can apply a datum shift, so the definition is drawn through PROJ; the log carries a warning saying so";
 
             DatumReadout.Text = cpu + Environment.NewLine + Environment.NewLine + gpu;
         }

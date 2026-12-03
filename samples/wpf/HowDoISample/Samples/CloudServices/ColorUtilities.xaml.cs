@@ -8,7 +8,6 @@ using System.Windows.Controls;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
 using ThinkGeo.UI.Wpf;
-using ThinkGeo.Gpu;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -17,7 +16,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
     /// </summary>
     public partial class ColorUtilities
     {
-        private bool _initialized;
         private ColorCloudClient _colorCloudClient;
         private ShapeFileFeatureLayer _housingUnitsLayer;
         private LayerOverlay _housingUnitsOverlay;
@@ -28,11 +26,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             InitializeComponent();
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-            _initialized = true;
-
             try
             {
                 Map.Basemap = new GpuBasemap(new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) }));
@@ -61,8 +56,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 var extent = _housingUnitsLayer.GetBoundingBox();
                 _housingUnitsLayer.Close();
                 Map.CenterPoint = extent.GetCenterPoint();
-                Map.CurrentScale = MapUtil.GetScale(Map.MapUnit, extent, Map.MapWidth, Map.MapHeight);
-                await Map.ZoomOutAsync();
+                // Twice the scale that fits the data, for a margin around it.
+                Map.CurrentScale = MapUtil.GetScale(Map.MapUnit, extent, Map.MapWidth, Map.MapHeight) * 2;
 
                 _colorCloudClient = new ColorCloudClient
                 {

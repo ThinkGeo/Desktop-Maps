@@ -35,7 +35,7 @@
       {
         "id": "FaqViewer",
         "title": "Frequently Asked Questions",
-        "description": "Which gallery to open, API keys, tile caches, blank maps, style.json errors, touch, cancelling async calls and click events",
+        "description": "Which gallery to open, style document or classic overlays, API keys, tile caches, blank maps, style.json errors, touch, canceling async calls and click events",
         "source": "Samples/StartHere/FaqViewer",
         "keyApi": "MarkdownDocumentViewer",
         "aliases": "FAQ, CloudApiKey, ClientId, ClientSecret, VectorTileCache, FileTileCache, TileLoadFailed, OperationCanceledException, MapClickDoubleClickMode",
@@ -58,30 +58,30 @@
         "service": "OpenFreeMap"
       },
       {
-        "id": "WFS",
+        "id": "Wfs",
         "title": "WFS",
         "description": "Dutch cadastral parcels from PDOK's WFS V2 service merged into the basemap style, numbered from their own attributes once you zoom in",
-        "source": "Samples/MapsFromAServiceVector/WFS",
+        "source": "Samples/MapsFromAServiceVector/Wfs",
         "keyApi": "WfsV2AsyncFeatureSource",
         "aliases": "Web Feature Service, WfsV2AsyncFeatureSource, WfsV2FeatureSource, MinDataZoom, FeatureSourceVectorTileSource, PDOK, cadastre",
         "draws": "Style",
         "service": "PDOK"
       },
       {
-        "id": "OGCAPIFeatureServer",
+        "id": "OgcApiFeatureServer",
         "title": "OGC API Feature Server",
         "description": "The named places of Spain from IGN's OGC API Features service, merged into the basemap style as dots labeled from their own attributes",
-        "source": "Samples/MapsFromAServiceVector/OGCAPIFeatureServer",
+        "source": "Samples/MapsFromAServiceVector/OgcApiFeatureServer",
         "keyApi": "OgcApiAsyncFeatureSource",
         "aliases": "OGC API Features, OgcApiAsyncFeatureSource, OgcApiFeatureSource, MinDataZoom, IGN, named places",
         "draws": "Style",
         "service": "IGN Spain"
       },
       {
-        "id": "NOAAWeather",
+        "id": "NoaaWeather",
         "title": "NOAA Weather",
         "description": "NOAA's live feeds over the basemap - weather stations as dots colored by their current temperature, or the active weather warnings as areas colored by severity",
-        "source": "Samples/MapsFromAServiceVector/NOAAWeather",
+        "source": "Samples/MapsFromAServiceVector/NoaaWeather",
         "keyApi": "NoaaWeatherStationFeatureSource",
         "aliases": "NOAA Weather Stations, NOAA Weather Warnings, NOAAWeatherStations, NOAAWeatherWarnings, NoaaWeatherStationFeatureSource, NoaaWeatherWarningsFeatureSource, temperature, step, circle-color, severity, match",
         "draws": "Style",
@@ -103,20 +103,20 @@
         "service": "OpenStreetMap"
       },
       {
-        "id": "WMS",
+        "id": "Wms",
         "title": "WMS",
         "description": "NASA GIBS true-color imagery of the Earth two days ago over the basemap - one GetMap request per web-mercator tile",
-        "source": "Samples/MapsFromAServiceRaster/WMS",
+        "source": "Samples/MapsFromAServiceRaster/Wms",
         "keyApi": "WmsRasterTileSource",
         "aliases": "Web Map Service, WmsRasterTileSource, WmsClient, SendingHttpRequest, authentication, credentials, StyleLayerSlot, NASA GIBS",
         "draws": "Style",
         "service": "NASA GIBS"
       },
       {
-        "id": "WMTS",
+        "id": "Wmts",
         "title": "WMTS",
         "description": "The Swiss national map from swisstopo's WMTS server as the basemap, read through its web-mercator tile matrix set",
-        "source": "Samples/MapsFromAServiceRaster/WMTS",
+        "source": "Samples/MapsFromAServiceRaster/Wmts",
         "keyApi": "WmtsRasterTileSource",
         "aliases": "Web Map Tile Service, WmtsRasterTileSource, TileMatrixSetName, swisstopo",
         "draws": "Style",
@@ -140,10 +140,10 @@
       {
         "id": "RasterFileFormats",
         "title": "Raster File Formats",
-        "description": "Open a raster file - GeoTIFF, JPEG 2000, a plain JPEG, MrSID or ECW, or a plain JPEG read by GdalRasterSource itself - warped to Web Mercator once and served as tiles",
+        "description": "Open a raster file - GeoTIFF, JPEG 2000, MrSID, or a plain JPEG with its world file read by GdalRasterSource itself - warped to Web Mercator once and served as tiles",
         "source": "Samples/YourData/RasterFileFormats",
         "keyApi": "ClassicRasterTileSource",
-        "aliases": "GdalRasterSource, GeoTiffGdalRasterSource, Jpeg2000GdalRasterSource, MrSidRasterSource, EcwGdalRasterSource, WarpProjection, world file, GeoTIFF",
+        "aliases": "GdalRasterSource, GeoTiffGdalRasterSource, Jpeg2000GdalRasterSource, MrSidRasterSource, WarpProjection, world file, GeoTIFF",
         "draws": "Style",
         "service": ""
       },
@@ -185,7 +185,7 @@
       {
         "id": "RenderPointsLinesAndPolygons",
         "title": "Render Points, Lines and Polygons",
-        "description": "Parks, streets and hotels styled and labelled from the style document beside the map, editable while it runs, and exported from the same document to a vector PDF",
+        "description": "Parks, streets and hotels styled and labeled from the style document beside the map, editable while it runs, and exported from the same document to a vector PDF",
         "source": "Samples/Styling/RenderPointsLinesAndPolygons",
         "keyApi": "GpuBasemap",
         "aliases": "Render Points, Render Lines, Render Areas, circle, line, fill, symbol, export PDF, PdfGeoCanvas, MapStyleFeatureAsyncLayer",
@@ -235,20 +235,10 @@
       {
         "id": "RenderBasedOnCode",
         "title": "Render Based on Code",
-        "description": "Day and night sweep the world's capitals as the clock switches code-built layers on and off, and a C# paint lambda shades the US states by population density under the basemap's roads and labels",
+        "description": "Day and night sweep the world's capitals as the clock switches code-built layers on and off, a C# paint lambda shades the US states by population density, or dots generated as data show owners and renters in each state - and every basemap layer has its own switch",
         "source": "Samples/Styling/RenderBasedOnCode",
         "keyApi": "StyleLayer.CreateFill",
-        "aliases": "Custom Styles, Render Based on Regex, paint delegate, StyleLayer.CreateCircle, SetLayerVisibility, choropleth",
-        "draws": "Style",
-        "service": ""
-      },
-      {
-        "id": "StyleLayerToggles",
-        "title": "Style Layer Toggles",
-        "description": "Turn individual style.json layers on and off while the map is live",
-        "source": "Samples/Styling/StyleLayerToggles",
-        "keyApi": "MapStyle.SetLayerVisibility",
-        "aliases": "layer visibility, IsVisible",
+        "aliases": "Custom Styles, Render Based on Regex, paint delegate, StyleLayer.CreateCircle, SetLayerVisibility, choropleth, Style Layer Toggles, StyleLayerToggles, MapStyle.SetLayerVisibility, MapStyle.StyleLayers, layer visibility, IsVisible, Display Dot Density, DisplayDotDensity, DotDensityStyle, dot density, InMemoryFeatureSource",
         "draws": "Style",
         "service": ""
       },
@@ -275,20 +265,10 @@
       {
         "id": "Isolines",
         "title": "Isolines",
-        "description": "Contour lines interpolated from mosquito counts at scattered points, labelled, with filled bands, levels, line width and interpolation on live controls",
+        "description": "Contour lines interpolated from mosquito counts at scattered points, labeled, with filled bands, levels, line width and interpolation on live controls",
         "source": "Samples/Styling/Isolines",
         "keyApi": "AddIsolines",
         "aliases": "GpuIsolines, DisplayISOLine, DynamicIsoLineLayer, IsoLineLayer, contour lines, PointValueSource, IsolineStyle",
-        "draws": "Style",
-        "service": ""
-      },
-      {
-        "id": "DisplayDotDensity",
-        "title": "Display Dot Density",
-        "description": "Two colors of dot mixed inside each state - countable, and a composition a heatmap cannot show - with the dots generated once as data",
-        "source": "Samples/Styling/DisplayDotDensity",
-        "keyApi": "GpuBasemap",
-        "aliases": "DotDensityStyle",
         "draws": "Style",
         "service": ""
       }
@@ -318,42 +298,32 @@
         "service": "OpenSky"
       },
       {
-        "id": "VehicleNavigation",
-        "title": "Vehicle Navigation",
+        "id": "GpsNavigation",
+        "title": "GPS Navigation",
         "description": "A car drives a recorded GPS route to the Empire State Building, the camera following and turning with it, or holding still over the whole route",
-        "source": "Samples/DynamicData/VehicleNavigation",
+        "source": "Samples/DynamicData/GpsNavigation",
         "keyApi": "DynamicSource.SetLine",
-        "aliases": "vehicle tracking, GPS track, follow camera, ZoomToAsync, CurrentExtentChangedInAnimation, DynamicSource.SetPoint, DynamicSource.SetArea",
+        "aliases": "Vehicle Navigation, VehicleNavigation, navigation, GPS, vehicle tracking, GPS track, follow camera, ZoomToAsync, CurrentExtentChangedInAnimation, DynamicSource.SetPoint, DynamicSource.SetArea",
         "draws": "Style",
         "service": ""
       },
       {
-        "id": "NexradRadar",
-        "title": "NEXRAD Weather Radar",
+        "id": "WeatherRadar",
+        "title": "Weather Radar",
         "description": "The latest US radar composite over the basemap, looping through the last half hour",
-        "source": "Samples/DynamicData/NexradRadar",
+        "source": "Samples/DynamicData/WeatherRadar",
         "keyApi": "GeoImageRasterTileSource",
-        "aliases": "radar, weather, georeferenced image, GeoImageRasterTileSource.Update, AddRaster",
+        "aliases": "NEXRAD Weather Radar, NexradRadar, NEXRAD, radar, weather, georeferenced image, GeoImageRasterTileSource.Update, AddRaster",
         "draws": "Style",
         "service": "Iowa Environmental Mesonet"
       },
       {
-        "id": "NdfdWindField",
-        "title": "Wind as a Vector Field",
-        "description": "NDFD surface wind over the US as streaming particles colored by speed, or as arrows from the same field",
-        "source": "Samples/DynamicData/NdfdWindField",
-        "keyApi": "VectorFieldSource",
-        "aliases": "wind, NDFD, AddParticleFlow, AddVectorField, FlowVector, particles, arrows",
-        "draws": "Style",
-        "service": ""
-      },
-      {
-        "id": "NdfdSkyGridAnimation",
-        "title": "Animate a Weather Grid",
-        "description": "An NDFD sky-cover forecast over the US, one forecast hour at a time with its valid time; play it, drag through the hours, or switch color ramps",
-        "source": "Samples/DynamicData/NdfdSkyGridAnimation",
+        "id": "WeatherGrids",
+        "title": "Weather Grids",
+        "description": "Two NDFD forecasts over the US: sky cover played hour by hour - drag through the hours or switch color ramps - and surface wind as streaming particles or arrows",
+        "source": "Samples/DynamicData/WeatherGrids",
         "keyApi": "InMemoryGridSource",
-        "aliases": "GridSource, AddGridFill, SetValues, GdalGrid, NDFD, GRIB, sky cover, color ramp, ColorStop",
+        "aliases": "Animate a Weather Grid, NdfdSkyGridAnimation, Wind as a Vector Field, NdfdWindField, GridSource, AddGridFill, SetValues, GdalGrid, NDFD, GRIB, sky cover, color ramp, ColorStop, wind, VectorFieldSource, AddParticleFlow, AddVectorField, FlowVector, particles, arrows",
         "draws": "Style",
         "service": ""
       }
@@ -363,23 +333,23 @@
     "title": "3D & Camera",
     "children": [
       {
-        "id": "PerspectiveTilt",
-        "title": "Perspective Tilt",
-        "description": "Tilt the camera over midtown Manhattan in vector tiles, with the basemap style's buildings on or off, or over a raster basemap of the San Francisco Bay",
-        "source": "Samples/3DAndCamera/PerspectiveTilt",
+        "id": "BuildingsIn3D",
+        "title": "Buildings in 3D",
+        "description": "Manhattan's buildings standing up from the basemap style on a map that opens tilted over Fifth Avenue and Central Park; switch between the light and the dark theme",
+        "source": "Samples/3DAndCamera/BuildingsIn3D",
         "keyApi": "TiltAngle",
-        "aliases": "3D Buildings, Buildings3DInteractive, GpuBasemap, GpuBasemap.IsExtrusionDrawingEnabled, IsExtrusionDrawingEnabled, fill-extrusion, buildings, TiltToAsync, IsTiltEnabled, pitch",
+        "aliases": "Perspective Tilt, PerspectiveTilt, 3D Buildings, Buildings3DInteractive, GpuBasemap, SetStyleAsync, ThinkGeoVectorStyles.Light, ThinkGeoVectorStyles.Dark, dark theme, fill-extrusion, buildings, IsTiltEnabled, pitch",
         "draws": "Style",
         "service": ""
       },
       {
-        "id": "Terrain3D",
-        "title": "3D Terrain",
-        "description": "Aerial imagery draped over the Grand Canyon's terrain with relief shading; click two points for an elevation profile along the ground",
-        "source": "Samples/3DAndCamera/Terrain3D",
+        "id": "TerrainAndHillshade",
+        "title": "Terrain and Hillshade",
+        "description": "Aerial imagery draped over Mount Rainier's terrain, or a vector map of the same ground shaded by a hillshade layer; click two points for an elevation profile along the ground",
+        "source": "Samples/3DAndCamera/TerrainAndHillshade",
         "keyApi": "MapStyle.SetTerrain",
-        "aliases": "RasterDemSource, DemEncoding.Terrarium, hillshade, DEM, elevation profile, GetElevationProfileAsync, GetElevationAsync, RemoveTerrain, GpuBasemap",
-        "draws": "Style",
+        "aliases": "3D Terrain, Terrain3D, RasterDemSource, DemEncoding.Terrarium, AddHillshade, HillshadePaint, hillshade, SetSky, DEM, elevation profile, GetElevationProfileAsync, GetElevationAsync, SimpleMarkerOverlay, GpuBasemap",
+        "draws": "Style + overlay",
         "service": "AWS Terrain Tiles"
       },
       {
@@ -400,40 +370,20 @@
       {
         "id": "MapNavigation",
         "title": "Map Navigation",
-        "description": "Pan, zoom, rotate and tilt around the Empire State Building with the mouse - or with fingers once Touch screen is on - and watch MapClick, MapDoubleClick, CurrentScaleChanged and CurrentExtentChanged arrive in a log",
+        "description": "Pan, zoom, rotate and tilt around the Empire State Building with the mouse, touch or code - zoom in and out, to a typed scale, to a layer's extent or to a point, rotate with a slider, make the wheel stop at printed-map scales, choose what a resize keeps - and watch the map's events arrive in a log",
         "source": "Samples/MapNavigation/MapNavigation",
         "keyApi": "ZoomToAsync",
-        "aliases": "pan, zoom, rotate, tilt, compass, reset north, touch, touch screen, Navigate on Touch Screen, NavigateOnTouchScreen, IsManipulationEnabled, map events, Basic Map Events, MapClick, MapDoubleClick, CurrentExtentChanged, CurrentScaleChanged, RotationAngle",
+        "aliases": "pan, zoom, rotate, tilt, compass, reset north, touch, touch screen, Navigate on Touch Screen, NavigateOnTouchScreen, IsManipulationEnabled, map events, Basic Map Events, MapClick, MapDoubleClick, CurrentExtentChanged, CurrentScaleChanged, RotationAngle, RotationAngleChanging, Zoom to Extents and Scales, Zoom to Extents, ZoomToExtents, ZoomScales, CurrentExtent, CenterAtAsync, ZoomInAsync, ZoomOutAsync, GetBoundingBox, MapUtil.GetScale, zoom to scale, zoom to layer, printed scales, Resize the Map, ResizeTheMap, MapResizeMode, PreserveScale, PreserveScaleAndCenter, PreserveExtent, resize",
         "draws": "Style + overlay",
-        "service": ""
-      },
-      {
-        "id": "ZoomToExtents",
-        "title": "Zoom to Extents and Scales",
-        "description": "Zoom in and out, to a typed scale, to the Frisco boundary's extent and to a point, rotate with a slider, and make the wheel stop at printed-map scales",
-        "source": "Samples/MapNavigation/ZoomToExtents",
-        "keyApi": "ZoomToAsync",
-        "aliases": "Zoom to Extents, ZoomToExtents, ZoomScales, CurrentExtent, CenterAtAsync, ZoomInAsync, ZoomOutAsync, GetBoundingBox, zoom to scale, zoom to layer",
-        "draws": "Style",
         "service": ""
       },
       {
         "id": "RestrictMapExtent",
         "title": "Restrict Map Extent",
-        "description": "Pan and zoom inside a red box around Dallas: RestrictExtent keeps the view inside it, MaximumScale and MinimumScale bound the zoom, and each can be switched off",
+        "description": "Pan, zoom and tilt inside a red box over downtown Dallas: RestrictExtent keeps the view inside it, MaximumScale and MinimumScale hold the zoom between 1:2,000 and 1:50,000, and each can be switched off",
         "source": "Samples/MapNavigation/RestrictMapExtent",
         "keyApi": "RestrictExtent",
         "aliases": "MaximumScale, MinimumScale, limit panning, zoom range, map bounds",
-        "draws": "Style",
-        "service": ""
-      },
-      {
-        "id": "ResizeTheMap",
-        "title": "Resize the Map",
-        "description": "Drag the bar beside the map to resize it and see what each MapResizeMode keeps: the scale, the scale and the center, or the extent",
-        "source": "Samples/MapNavigation/ResizeTheMap",
-        "keyApi": "MapResizeMode",
-        "aliases": "PreserveScale, PreserveScaleAndCenter, PreserveExtent, resize",
         "draws": "Style",
         "service": ""
       },
@@ -444,16 +394,6 @@
         "source": "Samples/MapNavigation/OverviewMap",
         "keyApi": "CurrentExtentChanged",
         "aliases": "overview, mini map, inset map, locator map, DynamicSource, MapMouseDown, RotationAngleChanging",
-        "draws": "Style",
-        "service": ""
-      },
-      {
-        "id": "ZoomToBlackHole",
-        "title": "Zoom to the Black Hole",
-        "description": "Fly with an animated ZoomToAsync from the galaxy M87 down to the shadow of its black hole, through ten pictures nested inside each other",
-        "source": "Samples/MapNavigation/ZoomToBlackHole",
-        "keyApi": "ZoomToAsync",
-        "aliases": "fly to, animation, MapAnimationSettings, DefaultAnimationSettings, GeoImageRasterTileSource, powers of ten, M87",
         "draws": "Style",
         "service": ""
       }
@@ -518,32 +458,22 @@
         "service": ""
       },
       {
-        "id": "ScaleLineScaleBar",
-        "title": "ScaleLine and ScaleBar",
-        "description": "A scale line and a scale bar given the map's projection so they report ground distance; switch the scale line's unit system and text styles",
-        "source": "Samples/MapToolsAndAdornments/ScaleLineScaleBar",
+        "id": "ScaleLineAndScaleBar",
+        "title": "Scale Line and Scale Bar",
+        "description": "A scale line and a scale bar given the map's projection so they report ground distance; switch both between metric, imperial and nautical units, and the scale line's text styles",
+        "source": "Samples/MapToolsAndAdornments/ScaleLineAndScaleBar",
         "keyApi": "ScaleLineAdornmentLayer",
-        "aliases": "ScaleBarAdornmentLayer, ScaleLineUnitSystem, scale bar, scale line units",
+        "aliases": "ScaleLine and ScaleBar, ScaleLineScaleBar, ScaleBarAdornmentLayer, ScaleLineUnitSystem, UnitFamily, UnitSystem, scale bar, scale line units",
         "draws": "Style + overlay",
         "service": ""
       },
       {
-        "id": "Legend",
-        "title": "Legend",
-        "description": "Build a legend whose swatches are the styles the map draws with",
-        "source": "Samples/MapToolsAndAdornments/Legend",
+        "id": "GraticuleLinesAndLegend",
+        "title": "Graticule Lines and Legend",
+        "description": "US states shaded by population under a degree grid labeled at the map's edges, with a legend whose swatches are the styles the map draws with",
+        "source": "Samples/MapToolsAndAdornments/GraticuleLinesAndLegend",
         "keyApi": "LegendAdornmentLayer",
-        "aliases": "LegendItem, ClassBreakStyle legend, map key",
-        "draws": "Style + overlay",
-        "service": ""
-      },
-      {
-        "id": "DisplayGraticuleLines",
-        "title": "Display Graticule Lines",
-        "description": "Display graticule lines - a latitude/longitude grid",
-        "source": "Samples/MapToolsAndAdornments/DisplayGraticuleLines",
-        "keyApi": "GraticuleLineStyle",
-        "aliases": "GraticuleFeatureLayer, lat/lon grid, grid lines",
+        "aliases": "Legend, Display Graticule Lines, DisplayGraticuleLines, GraticuleAdornmentLayer, GraticuleLineStyle, GraticuleFeatureLayer, LegendItem, ClassBreakStyle legend, map key, lat/lon grid, grid lines",
         "draws": "Style + overlay",
         "service": ""
       },
@@ -573,22 +503,12 @@
         "service": ""
       },
       {
-        "id": "EditWithSnapping",
-        "title": "Edit Features with Snapping",
-        "description": "Drag a vertex into a circle, and it will snap to its center",
-        "source": "Samples/DrawAndEdit/EditWithSnapping",
+        "id": "EditWithSnappingAndConstraints",
+        "title": "Edit with Snapping and Constraints",
+        "description": "Snap a dragged vertex onto a nearby school, or keep vertices at least 300 m apart on the ground, keep a rectangle rectangular and type exact coordinates - each rule a vertex event that adjusts or cancels the edit",
+        "source": "Samples/DrawAndEdit/EditWithSnappingAndConstraints",
         "keyApi": "VertexMovingEditInteractiveOverlayEventArgs",
-        "aliases": "snap, snapping, VertexMoving, tolerance",
-        "draws": "Style + overlay",
-        "service": ""
-      },
-      {
-        "id": "EditWithConstraints",
-        "title": "Edit with Constraints",
-        "description": "Keep vertices at least 300 m apart on the ground, keep a rectangle rectangular, type exact coordinates",
-        "source": "Samples/DrawAndEdit/EditWithConstraints",
-        "keyApi": "VertexAddingEditInteractiveOverlayEventArgs",
-        "aliases": "VertexAdding, Cancel, minimum vertex spacing, rectangle constraint, exact coordinates",
+        "aliases": "Edit Features with Snapping, EditWithSnapping, Edit with Constraints, EditWithConstraints, VertexAddingEditInteractiveOverlayEventArgs, snap, snapping, VertexMoving, VertexAdding, VertexMoved, Cancel, tolerance, minimum vertex spacing, rectangle constraint, exact coordinates",
         "draws": "Style + overlay",
         "service": ""
       }
@@ -620,20 +540,10 @@
       {
         "id": "ShapeOperations",
         "title": "Shape Operations",
-        "description": "Transform a shape - union, buffer, simplify, rotate, scale, translate, convex hull, envelope, intersection or difference - each one a single call on the shape",
+        "description": "Transform a shape - union, buffer, simplify, rotate, scale, translate, convex hull, envelope, intersection or difference - or measure it - area, perimeter, center point in longitude and latitude, the shortest line to where you click, or a stretch of its boundary - each one a single call on the shape",
         "source": "Samples/ShapesAndSpatialQueries/ShapeOperations",
         "keyApi": "BaseShape",
-        "aliases": "Buffer, Simplify, Rotate, ScaleTo, TranslateByOffset, GetConvexHull, GetBoundingBox, GetIntersection, GetDifference, Union",
-        "draws": "Style",
-        "service": ""
-      },
-      {
-        "id": "ShapeMeasurements",
-        "title": "Shape Measurements",
-        "description": "Click a park or a trail and measure it - area, length, center point in longitude and latitude, the shortest line to the stadium, or a stretch of a line starting a given distance along",
-        "source": "Samples/ShapesAndSpatialQueries/ShapeMeasurements",
-        "keyApi": "BaseShape",
-        "aliases": "GetArea, GetLength, GetCenterPoint, GetShortestLineTo, GetLineOnALine",
+        "aliases": "Buffer, Simplify, Rotate, ScaleTo, TranslateByOffset, GetConvexHull, GetBoundingBox, GetIntersection, GetDifference, Union, Shape Measurements, ShapeMeasurements, GetArea, GetPerimeter, GetLength, GetCenterPoint, GetShortestLineTo, GetLineOnALine, measure a shape",
         "draws": "Style",
         "service": ""
       },
@@ -673,22 +583,12 @@
         "service": "OpenStreetMap"
       },
       {
-        "id": "AnyProjection",
-        "title": "Any Projection",
-        "description": "A vector or satellite map in any of ten projections - zoom and pan as usual - animated from one projection to the next",
-        "source": "Samples/Projections/AnyProjection",
+        "id": "GlobeAndProjections",
+        "title": "Globe and Projections",
+        "description": "Satellite imagery or vector streets morphing between a globe, Web Mercator, Robinson, Mollweide and more projections - zoom and pan as usual",
+        "source": "Samples/Projections/GlobeAndProjections",
         "keyApi": "DisplayProjection",
-        "aliases": "Any Projection, Vector Tiles, Any Projection, Satellite Imagery, MorphBetweenProjectionsMvt, AnyProjectionRaster, AnimateDisplayProjectionAsync, FromProjString, proj4, Robinson, Mollweide, Albers, morph",
-        "draws": "Style",
-        "service": ""
-      },
-      {
-        "id": "TheGlobe",
-        "title": "The Globe",
-        "description": "The same tiles on a sphere, and what it does when you zoom in far enough to let go",
-        "source": "Samples/Projections/TheGlobe",
-        "keyApi": "DisplayProjection.Globe",
-        "aliases": "",
+        "aliases": "The Globe, TheGlobe, Any Projection, AnyProjection, DisplayProjection.Globe, globe, sphere, Vector Tiles, Satellite Imagery, MorphBetweenProjectionsMvt, AnyProjectionRaster, AnimateDisplayProjectionAsync, GlobeHandoverFactor, FromProjString, proj4, Robinson, Mollweide, Albers, morph",
         "draws": "Style",
         "service": ""
       },

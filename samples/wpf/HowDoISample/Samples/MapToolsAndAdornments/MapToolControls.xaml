@@ -10,7 +10,7 @@
         <Border DockPanel.Dock="Right" Style="{DynamicResource Shell.SamplePanel}">
             <StackPanel>
                 <TextBlock FontSize="11" TextWrapping="Wrap" Margin="0,0,0,12"
-                           Text="Map.MapTools are WPF controls laid over the map, shown here. An AdornmentLayer is drawn by the map into one of its corners, like the scale line, scale bar, legend and north arrow in Drag/Resize Adornments and ScaleLine and ScaleBar. The measure overlay is interactive: it draws and labels as you drag, in Measure Distance and Area."/>
+                           Text="Map.MapTools are WPF controls laid over the map, shown here. An AdornmentLayer is drawn by the map into one of its corners, like the scale line, scale bar, legend and north arrow in Drag/Resize Adornments and Scale Line and Scale Bar. The measure overlay is interactive: it draws and labels as you drag, in Measure Distance and Area."/>
 
                 <TextBlock Text="Map tools" FontWeight="SemiBold" Margin="0,0,0,6"/>
                 <CheckBox Content="Pan zoom bar" Margin="0,2"
@@ -27,6 +27,6 @@
             </StackPanel>
         </Border>
 
-        <thinkGeoUi:MapView x:Name="Map" SizeChanged="Map_SizeChanged"/>
+        <thinkGeoUi:MapView x:Name="Map" Loaded="Map_Loaded"/>
     </DockPanel>
 </UserControl>

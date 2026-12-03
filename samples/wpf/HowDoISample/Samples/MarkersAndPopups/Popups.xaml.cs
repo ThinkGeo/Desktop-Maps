@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Windows;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
@@ -14,18 +14,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private readonly PopupOverlay _popupOverlay = new PopupOverlay();
         private readonly List<Popup> _hotelPopups = new List<Popup>();
         private Popup _clickedPopup;
-        private bool _initialized;
 
         public Popups()
         {
             InitializeComponent();
         }
 
-        private void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_initialized || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
-            _initialized = true;
             Map.MapUnit = GeographyUnit.Meter;
             // Tilt with the right mouse button: a popup stays on its ground point under perspective.
             Map.IsTiltEnabled = true;
@@ -39,19 +35,16 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 ProjectionConverter = new ProjectionConverter(2276, 3857)
             };
             hotels.Open();
-            foreach (var feature in hotels.GetAllFeatures(ReturningColumnsType.AllColumns))
+            foreach (var feature in hotels.GetAllFeatures(new[] { "NAME" }))
             {
-                _hotelPopups.Add(new Popup(feature.GetShape().GetCenterPoint())
+                var popup = new Popup(feature.GetShape().GetCenterPoint())
                 {
                     Content = feature.ColumnValues["NAME"]
-                });
-            }
-            hotels.Close();
-
-            foreach (var popup in _hotelPopups)
-            {
+                };
+                _hotelPopups.Add(popup);
                 _popupOverlay.Popups.Add(popup);
             }
+            hotels.Close();
 
             Map.Overlays.Add(_popupOverlay);
             _ = Map.RefreshAsync();
@@ -59,7 +52,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void ShowHotels_Changed(object sender, RoutedEventArgs e)
         {
-            if (!_initialized) return;
+            if (!IsLoaded) return;
 
             foreach (var popup in _hotelPopups)
             {

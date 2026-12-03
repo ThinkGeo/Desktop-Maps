@@ -13,7 +13,7 @@ namespace ThinkGeo.UI.Wpf.Serialization.HowDoITest;
 /// Reflection-driven fixed-point sweep over every sample in the HowDoI assembly.
 /// Each UserControl becomes one Theory row. Outcomes:
 ///
-///   <c>Passed</c>              — <c>ToJson == ApplyJson∘ToJson</c>. Snapshot coverage verified.
+///   <c>Passed</c>              — <c>Serialize == Serialize∘Deserialize∘Serialize</c>. Snapshot coverage verified.
 ///   <c>SkippedNoMapView</c>    — the UserControl isn't a map sample (reusable subcontrol etc.).
 ///   <c>SkippedNoBootstrap</c>  — the sample adds overlays only on a button click; can't drive
 ///                                 without simulating user input. Not a snapshot bug.
@@ -80,7 +80,7 @@ public class SampleBatchTests
         }
         catch (Exception ex) when (IsEnvironmental(ex))
         {
-            // Some samples (DisplayCADFile with missing OdSwig native DLL, SQL / FileGDB samples
+            // Some samples (DisplayCadFile with missing OdSwig native DLL, SQL / FileGDB samples
             // without their server / data files) throw synchronously during bootstrap. These
             // escape the dispatcher-level handler because they happen on the test body's stack
             // directly. Not a snapshot tool bug; catch here and skip.

@@ -1,51 +1,46 @@
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
-using System.Linq;
 using System.Windows;
 using System.Windows.Threading;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
-using ThinkGeo.UI.Wpf;
 using ThinkGeo.Gpu;
+using ThinkGeo.UI.Wpf;
 
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// Transform a shape - buffer, simplify, rotate, scale, translate, convex hull, envelope, intersection, difference or union - with one call on the shape.
+    /// Transform a shape - buffer, simplify, rotate, scale, translate, convex hull, envelope, intersection, difference or union - or measure it - area, perimeter, center point, shortest line, a stretch of its boundary - with one call on the shape.
     /// </summary>
     public partial class ShapeOperations
     {
-        // The area the intersection and difference work against, drawn in blue.
-        private const string WestRegionWkt =
-            "POLYGON((-10780139 3918539, -10780206 3915600, -10780037 3913978, -10779176 3913336, " +
-            "-10778280 3911934, -10778263 3910684, -10778382 3909569, -10778280 3907356, " +
-            "-10785595 3904045, -10786034 3904822, -10786001 3908150, -10785933 3909315, " +
-            "-10786001 3911275, -10785832 3914485, -10785832 3917728, -10785460 3919012, " +
-            "-10782233 3918995, -10780139 3918539))";
-
         private static readonly GeoColor SourceColor = new GeoColor(128, GeoColors.LightOrange);
         private static readonly GeoColor ResultColor = new GeoColor(96, GeoColors.Green);
         private static readonly GeoColor RegionColor = new GeoColor(64, GeoColors.DodgerBlue);
 
-        private readonly PolygonShape _westRegion = new PolygonShape(WestRegionWkt);
+        // One color per piece, so the pieces a union merges can be told apart.
+        private static readonly GeoColor[] PieceColors = { SourceColor, new GeoColor(128, GeoColors.MediumPurple) };
 
-        // What the operation reads, what it works against, and what it returned. All
-        // three change as you move down the list, and the result changes on every frame
-        // of the animation - which is what this channel is for. A Clear and a fresh set
-        // of Add calls land as one rebuild, on screen the next frame, with nothing re-cut.
+        // The area the intersection and difference work against, drawn in blue.
+        private readonly PolygonShape _westRegion = new PolygonShape(
+            "POLYGON((-10780139 3918539, -10780206 3915600, -10780037 3913978, -10779176 3913336, " +
+            "-10778280 3911934, -10778263 3910684, -10778382 3909569, -10778280 3907356, " +
+            "-10785595 3904045, -10786034 3904822, -10786001 3908150, -10785933 3909315, " +
+            "-10786001 3911275, -10785832 3914485, -10785832 3917728, -10785460 3919012, " +
+            "-10782233 3918995, -10780139 3918539))");
+
         private readonly DynamicSource _sourceArea = new DynamicSource();
         private readonly DynamicSource _regionArea = new DynamicSource();
-        private readonly DynamicSource _resultArea = new DynamicSource();
+        private readonly DynamicSource _result = new DynamicSource();
+        private readonly DispatcherTimer _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(33) };
+
+        // The other end of the shortest line, moved by clicking the map; it starts outside the piece.
+        private PointShape _target = new PointShape(-10772000, 3912000);
 
         private Collection<Feature> _pieces;
-        private DispatcherTimer _timer;
         private double _phase;
-        private bool _ready;
-
-        // Whether union has been asked to run yet. It opens showing what it is about to
-        // read, because that is the half of the operation you cannot see afterwards.
+        private bool _initialized;
         private bool _merged;
 
         public ShapeOperations()
@@ -53,20 +48,19 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             InitializeComponent();
         }
 
-        private async void Map_SizeChanged(object sender, SizeChangedEventArgs e)
+        private async void Map_Loaded(object sender, RoutedEventArgs e)
         {
-            if (_ready || e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;
-
             Map.MapUnit = GeographyUnit.Meter;
 
-            var style = new MapStyle();
-            style.AddStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) });
-            style.AddDynamic(_sourceArea).AddDynamic(_regionArea).AddDynamic(_resultArea);
+            var style = new MapStyle(ThinkGeoVectorStyles.Dark, new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) })
+                .AddDynamic(_sourceArea).AddDynamic(_regionArea).AddDynamic(_result);
+
+            // The point markers are drawn as the images registered under the icon names they ask for.
+            style.Images.Add("target", PointStyle.CreateSimpleCircleStyle(GeoColors.Blue, 14, GeoColors.White, 3));
+            style.Images.Add("measured", PointStyle.CreateSimpleCircleStyle(GeoColors.LimeGreen, 12, GeoColors.White, 3));
             Map.Basemap = new GpuBasemap(style);
 
-            // The city limits arrive cut into pieces, which is what gives Union
-            // something to do. Read once and kept, then handed to whichever operation
-            // is chosen - ten polygons do not need a tile pipeline.
+            // Two polygons do not need a tile pipeline: read once and kept.
             var source = new ShapeFileFeatureSource(SampleShared.Shapefile("FriscoCityLimitsDivided.shp"))
             {
                 ProjectionConverter = new ProjectionConverter(2276, 3857),
@@ -79,12 +73,17 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Map.CenterPoint = bounds.GetCenterPoint();
             Map.CurrentScale = MapUtil.GetScale(Map.MapUnit, bounds, Map.MapWidth, Map.MapHeight) * 1.5;
 
-            _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(33) };
             _timer.Tick += (s, args) => Advance();
 
-            _ready = true;
+            _initialized = true;
             ShowOperation();
             await Map.RefreshAsync();
+        }
+
+        private void Map_MapClick(object sender, MapClickMapViewEventArgs e)
+        {
+            _target = e.WorldLocation;
+            if (MeaShortest.IsChecked == true) Apply();
         }
 
         private void Operation_Checked(object sender, RoutedEventArgs e) => ShowOperation();
@@ -94,10 +93,8 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private void Animate_Changed(object sender, RoutedEventArgs e) => SyncAnimation();
 
         /// <summary>
-        /// A union drawn on its own looks like the shapes it came from, so it says
-        /// nothing: the pieces are adjacent and the merged outline is the same outline.
-        /// What tells you it happened is that two shapes in two colors became one
-        /// shape in one - so the sample shows the before, and this runs it.
+        /// The pieces are adjacent, so their union keeps their outline: what shows the merge
+        /// is two shapes in two colors becoming one shape in one color.
         /// </summary>
         private void MergeOne_Click(object sender, RoutedEventArgs e)
         {
@@ -111,20 +108,24 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             Apply();
         }
 
+        private void Sample_Unloaded(object sender, RoutedEventArgs e)
+        {
+            _timer.Stop();
+        }
+
         /// <summary>
-        /// Reveals the parameters the chosen operation takes - most take none - and
-        /// runs it. Only an operation with a number to sweep can be animated.
+        /// Reveals the parameters the chosen operation takes - most take none - and runs it.
         /// </summary>
         private void ShowOperation()
         {
-            if (!_ready) return;
+            if (!_initialized) return;
 
             var (first, firstValue, second, secondValue) = Parameters();
             ParameterPanel.Visibility = first == null ? Visibility.Collapsed : Visibility.Visible;
             if (first != null)
             {
                 ParameterLabel.Text = first;
-                ParameterBox.Text = firstValue;
+                ParameterBox.Text = firstValue.ToString(CultureInfo.InvariantCulture);
             }
 
             SecondParameterLabel.Visibility = SecondParameterBox.Visibility =
@@ -132,25 +133,21 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             if (second != null)
             {
                 SecondParameterLabel.Text = second;
-                SecondParameterBox.Text = secondValue;
+                SecondParameterBox.Text = secondValue.ToString(CultureInfo.InvariantCulture);
             }
 
-            UnionPanel.Visibility = OpUnion.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
             _merged = false;
-
             _phase = 0;
             SyncAnimation();
             Apply();
         }
 
         /// <summary>
-        /// The timer runs when the box is ticked and the chosen operation has something
-        /// to sweep. Either can change without the other, so this is asked rather than
-        /// tracked.
+        /// Runs the timer while the box is ticked and the chosen operation has a number to sweep.
         /// </summary>
         private void SyncAnimation()
         {
-            if (!_ready) return;
+            if (!_initialized) return;
 
             if (Animate.IsChecked == true && ParameterPanel.Visibility == Visibility.Visible)
             {
@@ -162,14 +159,18 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             }
         }
 
-        private (string First, string FirstValue, string Second, string SecondValue) Parameters()
+        /// <summary>
+        /// The labels and default values of the numbers the chosen operation takes.
+        /// </summary>
+        private (string First, double FirstValue, string Second, double SecondValue) Parameters()
         {
-            if (OpBuffer.IsChecked == true) return ("Distance (meters)", "1000", null, null);
-            if (OpSimplify.IsChecked == true) return ("Tolerance (meters)", "500", null, null);
-            if (OpRotate.IsChecked == true) return ("Degrees", "90", null, null);
-            if (OpScale.IsChecked == true) return ("Percentage", "50", null, null);
-            if (OpTranslate.IsChecked == true) return ("X offset (meters)", "3000", "Y offset (meters)", "3000");
-            return (null, null, null, null);
+            if (OpBuffer.IsChecked == true) return ("Distance (meters)", 1000, null, 0);
+            if (OpSimplify.IsChecked == true) return ("Tolerance (meters)", 500, null, 0);
+            if (OpRotate.IsChecked == true) return ("Degrees", 90, null, 0);
+            if (OpScale.IsChecked == true) return ("Percentage", 50, null, 0);
+            if (OpTranslate.IsChecked == true) return ("X offset (meters)", 3000, "Y offset (meters)", 3000);
+            if (MeaStretch.IsChecked == true) return ("Start this far along (meters)", 0, "and run this far (meters)", 5000);
+            return (null, 0, null, 0);
         }
 
         /// <summary>
@@ -182,22 +183,21 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             if (OpSimplify.IsChecked == true) return (0, 4000, false);
             if (OpRotate.IsChecked == true) return (0, 360, true);
             if (OpScale.IsChecked == true) return (20, 200, false);
+            if (MeaStretch.IsChecked == true) return (0, 50000, true);
             return (-6000, 6000, false);
         }
 
         /// <summary>
-        /// One frame: move the number along and write it back. Nothing else - the box
-        /// already recomputes the shape when its text changes, so the animation and a
-        /// typed value take the same path.
+        /// Moves the number one step along its sweep and writes it to the box, whose
+        /// TextChanged runs the operation - the same path a typed value takes.
         /// </summary>
         private void Advance()
         {
             var (from, to, wraps) = Sweep();
             _phase = (_phase + 0.006) % 1.0;
 
-            // Bouncing is the triangle wave; wrapping is the ramp itself.
             var travel = wraps ? _phase : 1 - Math.Abs((2 * _phase) - 1);
-            ParameterBox.Text = (from + ((to - from) * travel)).ToString("0", CultureInfo.CurrentCulture);
+            ParameterBox.Text = (from + ((to - from) * travel)).ToString("0", CultureInfo.InvariantCulture);
         }
 
         /// <summary>
@@ -205,30 +205,33 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         /// </summary>
         private void Apply()
         {
-            if (!_ready) return;
+            if (!_initialized) return;
 
-            var first = _pieces[0];
-            var shape = first.GetShape();
+            var piece = _pieces[0];
+            var shape = piece.GetShape();
             var union = OpUnion.IsChecked == true;
             var paired = OpIntersection.IsChecked == true || OpDifference.IsChecked == true;
+            var measured = MeaArea.IsChecked == true || MeaPerimeter.IsChecked == true || MeaCenter.IsChecked == true ||
+                           MeaShortest.IsChecked == true || MeaStretch.IsChecked == true;
+
+            // A half-typed number is one the user is still writing, not an error: the operation's default stands in.
+            var (_, firstDefault, _, secondDefault) = Parameters();
+            var parameter = double.TryParse(ParameterBox.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var typed) ? typed : firstDefault;
+            var secondParameter = double.TryParse(SecondParameterBox.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var typedSecond) ? typedSecond : secondDefault;
 
             BaseShape result;
-            if (OpBuffer.IsChecked == true) result = shape.Buffer(Number(ParameterBox, 1000), GeographyUnit.Meter, DistanceUnit.Meter);
-            else if (OpSimplify.IsChecked == true) result = AreaBaseShape.Simplify((AreaBaseShape)shape, Number(ParameterBox, 500), SimplificationType.DouglasPeucker);
-            else if (OpRotate.IsChecked == true) result = BaseShape.Rotate(shape, shape.GetCenterPoint(), (float)Number(ParameterBox, 90));
-            else if (OpScale.IsChecked == true) result = BaseShape.ScaleTo(shape, Number(ParameterBox, 50) / 100.0);
-            else if (OpTranslate.IsChecked == true) result = BaseShape.TranslateByOffset(shape, Number(ParameterBox, 3000), Number(SecondParameterBox, 3000), GeographyUnit.Meter, DistanceUnit.Meter);
-            else if (OpConvexHull.IsChecked == true) result = first.GetConvexHull().GetShape();
+            if (OpBuffer.IsChecked == true) result = shape.Buffer(parameter, GeographyUnit.Meter, DistanceUnit.Meter);
+            else if (OpSimplify.IsChecked == true) result = AreaBaseShape.Simplify((AreaBaseShape)shape, parameter, SimplificationType.DouglasPeucker);
+            else if (OpRotate.IsChecked == true) result = BaseShape.Rotate(shape, shape.GetCenterPoint(), (float)parameter);
+            else if (OpScale.IsChecked == true) result = BaseShape.ScaleTo(shape, parameter / 100.0);
+            else if (OpTranslate.IsChecked == true) result = BaseShape.TranslateByOffset(shape, parameter, secondParameter, GeographyUnit.Meter, DistanceUnit.Meter);
+            else if (OpConvexHull.IsChecked == true) result = piece.GetConvexHull().GetShape();
             else if (OpEnvelope.IsChecked == true) result = shape.GetBoundingBox();
             else if (OpIntersection.IsChecked == true) result = ((AreaBaseShape)shape).GetIntersection(_westRegion);
             else if (OpDifference.IsChecked == true) result = ((AreaBaseShape)shape).GetDifference(_westRegion);
-            else result = _merged ? AreaBaseShape.Union(_pieces) : null;
+            else if (union) result = _merged ? AreaBaseShape.Union(_pieces) : null;
+            else result = Measure((AreaBaseShape)shape, parameter, secondParameter);
 
-            // Union is the only one that reads more than one shape, and so the only one
-            // drawn with more than the polygon it worked on. Until it runs, its pieces
-            // are shown in a color each - two shapes look like one blob otherwise, and
-            // then merging them would look like nothing at all. The blue area appears
-            // for the two operations that have a second operand, and not otherwise.
             _sourceArea.Clear();
             if (union && !_merged)
             {
@@ -248,52 +251,90 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 _regionArea.SetArea("region", new Feature(_westRegion), RegionColor);
             }
 
-            // The result carries an outline: what an operation returned is easier to
-            // read against what it read when its edge is drawn. An operation that
-            // returns nothing - an intersection of things that do not meet - draws nothing.
-            _resultArea.Clear();
-            if (result is AreaBaseShape)
+            _result.Clear();
+            switch (result)
             {
-                _resultArea.SetArea("result", new Feature(result), ResultColor, GeoColors.LimeGreen, 2f);
+                case AreaBaseShape:
+                    _result.SetArea("result", new Feature(result), ResultColor, GeoColors.LimeGreen, 2f);
+                    break;
+                case LineBaseShape:
+                    _result.SetLine("result", new Feature(result), GeoColors.LimeGreen, 5f);
+                    break;
+                case PointShape:
+                    _result.SetPoint("result", new Feature(result), sizeInPixel: 16f, iconName: "measured");
+                    break;
             }
+
+            if (MeaShortest.IsChecked == true)
+            {
+                _result.SetPoint("target", new Feature(_target), sizeInPixel: 18f, iconName: "target");
+            }
+
+            Result.Visibility = measured ? Visibility.Visible : Visibility.Collapsed;
 
             if (union)
             {
                 UnionCount.Text = _merged
-                    ? _pieces.Count + " shapes became " + Polygons(result).Count() + " - one color, one outline"
+                    ? _pieces.Count + " shapes became " + ((MultipolygonShape)result).Polygons.Count + " - one color, one outline"
                     : _pieces.Count + " separate shapes, each its own color";
                 MergeOne.IsEnabled = !_merged;
                 MergeReset.IsEnabled = _merged;
             }
         }
 
-        /// <summary>One color per piece, so "separate" is something you can see.</summary>
-        private static readonly GeoColor[] PieceColors =
+        /// <summary>
+        /// Measures the piece and writes the answer to the readout. Each measurement is given
+        /// the map's projection, web mercator, so it answers in distances on the ground.
+        /// </summary>
+        private BaseShape Measure(AreaBaseShape shape, double start, double run)
         {
-            new GeoColor(128, GeoColors.LightOrange),
-            new GeoColor(128, GeoColors.MediumPurple),
-        };
+            var mercator = new Projection(3857);
+            var outer = shape is MultipolygonShape multipolygon ? multipolygon.Polygons[0].OuterRing : ((PolygonShape)shape).OuterRing;
+            var boundary = new LineShape(outer.Vertices);
 
-        /// <summary>The polygons of whatever the operation returned, for the count the union shows.</summary>
-        private static IEnumerable<PolygonShape> Polygons(BaseShape shape)
-        {
-            switch (shape)
+            if (MeaArea.IsChecked == true)
             {
-                case PolygonShape polygon: return new[] { polygon };
-                case MultipolygonShape multipolygon: return multipolygon.Polygons;
-                case RectangleShape rectangle: return new[] { rectangle.ToPolygon() };
-                case RingShape ring: return new[] { new PolygonShape(ring) };
-                default: return Enumerable.Empty<PolygonShape>();
+                Result.Text = shape.GetArea(mercator, AreaUnit.SquareKilometers).ToString("f3", CultureInfo.InvariantCulture) + " sq km";
+                return shape;
             }
-        }
 
-        /// <summary>A half-typed number is a number the user is still writing, not an error.</summary>
-        private static double Number(System.Windows.Controls.TextBox box, double fallback) =>
-            double.TryParse(box.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out var value) ? value : fallback;
+            if (MeaPerimeter.IsChecked == true)
+            {
+                Result.Text = shape.GetPerimeter(mercator, DistanceUnit.Kilometer).ToString("f3", CultureInfo.InvariantCulture) + " km";
+                return boundary;
+            }
 
-        private void Sample_Unloaded(object sender, RoutedEventArgs e)
-        {
-            _timer?.Stop();
+            if (MeaCenter.IsChecked == true)
+            {
+                var center = shape.GetCenterPoint();
+                var toLonLat = new ProjectionConverter(3857, 4326);
+                toLonLat.Open();
+                var lonLat = (PointShape)toLonLat.ConvertToExternalProjection(center);
+                toLonLat.Close();
+                Result.Text = "lon " + lonLat.X.ToString("f5", CultureInfo.InvariantCulture) +
+                              ", lat " + lonLat.Y.ToString("f5", CultureInfo.InvariantCulture);
+                return center;
+            }
+
+            if (MeaShortest.IsChecked == true)
+            {
+                if (shape.Contains(_target))
+                {
+                    Result.Text = "Inside the shape - click outside it";
+                    return null;
+                }
+
+                var line = shape.GetShortestLineTo(_target, GeographyUnit.Meter);
+                Result.Text = line.GetLength(mercator, DistanceUnit.Kilometer).ToString("f3", CultureInfo.InvariantCulture) + " km";
+                return line;
+            }
+
+            var stretch = boundary.GetLineOnALine(StartingPoint.FirstPoint, start, run, mercator, DistanceUnit.Meter);
+            var length = stretch?.GetLength(mercator, DistanceUnit.Meter) ?? 0;
+            Result.Text = length > 0
+                ? length.ToString("f0", CultureInfo.InvariantCulture) + " m of it"
+                : "Nothing there - the boundary is " + boundary.GetLength(mercator, DistanceUnit.Meter).ToString("f0", CultureInfo.InvariantCulture) + " m long";
+            return length > 0 ? stretch : null;
         }
     }
 }

@@ -62,21 +62,28 @@ namespace ThinkGeo.UI.WinForms.HowDoI
 
         private async void bufferShape_Click(object sender, EventArgs e)
         {
-            // Query the cityLimits layer to get all the features
-            cityLimits.Open();
-            var features = cityLimits.QueryTools.GetAllFeatures(ReturningColumnsType.NoColumns);
-            cityLimits.Close();
+            try
+            {
+                // Query the cityLimits layer to get all the features
+                cityLimits.Open();
+                var features = cityLimits.QueryTools.GetAllFeatures(ReturningColumnsType.NoColumns);
+                cityLimits.Close();
 
-            // Buffer the first feature by the amount of the bufferDistance TextBox
-            var buffer = features[0].Buffer(Convert.ToInt32(bufferDistance.Text), GeographyUnit.Meter, DistanceUnit.Meter);
+                // Buffer the first feature by the amount of the bufferDistance TextBox
+                var buffer = features[0].Buffer(Convert.ToInt32(bufferDistance.Text), GeographyUnit.Meter, DistanceUnit.Meter);
 
-            // Add the buffer shape into an InMemoryFeatureLayer to display the result.
-            // If this were to be a permanent change to the cityLimits FeatureSource, you would modify the underlying data using BeginTransaction and CommitTransaction instead.
-            bufferLayer.InternalFeatures.Clear();
-            bufferLayer.InternalFeatures.Add(buffer);
+                // Add the buffer shape into an InMemoryFeatureLayer to display the result.
+                // If this were to be a permanent change to the cityLimits FeatureSource, you would modify the underlying data using BeginTransaction and CommitTransaction instead.
+                bufferLayer.InternalFeatures.Clear();
+                bufferLayer.InternalFeatures.Add(buffer);
 
-            // Redraw the layerOverlay to see the buffered features on the map
-            await layerOverlay.RefreshAsync();
+                // Redraw the layerOverlay to see the buffered features on the map
+                await layerOverlay.RefreshAsync();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
         }
 
         #region Component Designer generated code
@@ -140,7 +147,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(210, 25);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Buffer Shape Contorls:";
+            this.label1.Text = "Buffer Shape Controls:";
             // 
             // lblbufferDistance
             // 

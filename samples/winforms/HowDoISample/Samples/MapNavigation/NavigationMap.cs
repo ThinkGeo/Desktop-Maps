@@ -56,10 +56,9 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             mapView.CurrentScale = 100000;
             mapView.CenterPoint = _empireStateBuildingPosition;
 
-            // Create a marker with both label and image content
+            // Create a marker with image content
             var marker = new Marker(_empireStateBuildingPosition)
             {
-                //Content = markerContent,
                 ImageSource = new BitmapImage(new Uri("/Resources/empire_state_building.png", UriKind.RelativeOrAbsolute)),
                 Width = 32,
                 Height = 64,
