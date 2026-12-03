@@ -93,24 +93,14 @@
         "service": "OpenStreetMap"
       },
       {
-        "id": "Wms",
-        "title": "WMS",
-        "description": "NASA GIBS true-color imagery of the Earth two days ago over the basemap - one GetMap request per web-mercator tile",
-        "source": "Samples/MapsFromAServiceRaster/Wms",
+        "id": "WmsAndWmts",
+        "title": "WMS and WMTS",
+        "description": "A WMS layer picked from the server's capabilities and asked for a day of your choosing, or a WMTS server's tiles as the basemap",
+        "source": "Samples/MapsFromAServiceRaster/WmsAndWmts",
         "keyApi": "WmsRasterTileSource",
-        "aliases": "Web Map Service, WmsRasterTileSource, WmsClient, SendingHttpRequest, authentication, credentials, StyleLayerSlot, NASA GIBS",
+        "aliases": "WMS, WMTS, Web Map Service, Web Map Tile Service, WmsRasterTileSource, WmsClient, GetServerLayers, GetCapabilities, TIME, SendingHttpRequest, authentication, credentials, StyleLayerSlot, NASA GIBS, WmtsRasterTileSource, TileMatrixSetName, swisstopo",
         "draws": "Style",
-        "service": "NASA GIBS"
-      },
-      {
-        "id": "Wmts",
-        "title": "WMTS",
-        "description": "The Swiss national map from swisstopo's WMTS server as the basemap, read through its web-mercator tile matrix set",
-        "source": "Samples/MapsFromAServiceRaster/Wmts",
-        "keyApi": "WmtsRasterTileSource",
-        "aliases": "Web Map Tile Service, WmtsRasterTileSource, TileMatrixSetName, swisstopo",
-        "draws": "Style",
-        "service": "swisstopo"
+        "service": "NASA GIBS, swisstopo"
       }
     ]
   },

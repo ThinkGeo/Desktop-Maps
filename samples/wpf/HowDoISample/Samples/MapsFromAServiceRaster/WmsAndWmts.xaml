@@ -1,0 +1,56 @@
+<UserControl x:Class="ThinkGeo.UI.Wpf.HowDoI.Samples.WmsAndWmts"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:thinkGeoUi="clr-namespace:ThinkGeo.UI.Wpf;assembly=ThinkGeo.UI.Wpf"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="VisibleWhenChecked"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"/>
+
+        <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">
+            <DockPanel Width="270">
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="Service" FontWeight="SemiBold" Margin="0,8,0,4"/>
+                    <RadioButton x:Name="WmsService" Content="WMS - NASA GIBS, the Earth by day" GroupName="service" IsChecked="True" Margin="0,2" Checked="Service_Checked"/>
+                    <RadioButton x:Name="WmtsService" Content="WMTS - swisstopo, Switzerland" GroupName="service" Margin="0,2" Checked="Service_Checked"/>
+                    <TextBlock x:Name="Status" TextWrapping="Wrap" FontSize="11" Margin="0,8,0,0"/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Top" Visibility="{Binding IsChecked, ElementName=WmtsService, Converter={StaticResource VisibleWhenChecked}}">
+                    <TextBlock Text="Layer" FontWeight="SemiBold" Margin="0,12,0,4"/>
+                    <RadioButton x:Name="SwissColor" Content="National map, color" Tag="ch.swisstopo.pixelkarte-farbe image/png" GroupName="swiss" IsChecked="True" Margin="0,2" Checked="SwissLayer_Checked"/>
+                    <RadioButton Content="National map, gray" Tag="ch.swisstopo.pixelkarte-grau image/png" GroupName="swiss" Margin="0,2" Checked="SwissLayer_Checked"/>
+                    <RadioButton Content="SWISSIMAGE aerial imagery" Tag="ch.swisstopo.swissimage image/jpeg" GroupName="swiss" Margin="0,2" Checked="SwissLayer_Checked"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="11" Margin="0,8,0,0"
+                               Text="A WMTS server cuts its own tiles: the source picks the server's web-mercator tile matrix set, and the map draws the tiles as they come."/>
+                </StackPanel>
+
+                <DockPanel Visibility="{Binding IsChecked, ElementName=WmsService, Converter={StaticResource VisibleWhenChecked}}">
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock Text="Day" FontWeight="SemiBold" Margin="0,12,0,2"/>
+                        <TextBlock x:Name="DayText" FontSize="15"/>
+                        <Slider x:Name="DaySlider" Minimum="-60" Maximum="-2" Value="-2" TickFrequency="1" IsSnapToTickEnabled="True"
+                                Margin="0,2,0,0" ValueChanged="DaySlider_ValueChanged"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="11" Margin="0,4,0,0"
+                                   Text="The day goes to the server as the WMS TIME parameter. The newest two days are left out: their mosaic can still be empty while it is assembled."/>
+                        <TextBlock x:Name="LayerCount" FontWeight="SemiBold" Margin="0,12,0,4" Text="Reading the server's capabilities…"/>
+                        <TextBox x:Name="LayerSearch" Margin="0,0,0,4" TextChanged="LayerSearch_TextChanged" ToolTip="Filter the layers by title"/>
+                    </StackPanel>
+                    <ListBox x:Name="LayerList" DisplayMemberPath="Title" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             SelectionChanged="LayerList_SelectionChanged"/>
+                </DockPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

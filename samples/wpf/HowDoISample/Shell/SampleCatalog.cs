@@ -115,16 +115,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "ThinkGeoRasterTileSource", SampleDraws.Style, typeof(Samples.RasterMapProviders), () => new Samples.RasterMapProviders(),
                 aliases: "XYZ Tile Server, XyzTileServer, XyzRasterTileSource, OpenStreetMapRasterTileSource, custom XYZ URL, tile URL template, UserAgent, AddRaster, ThinkGeo Raster Map, Azure Maps, Google Maps, HERE, Mapbox",
                 service: "OpenStreetMap"),
-            new SampleEntry("Maps from a Service - Raster", "WMS", "Wms.xaml.cs",
-                "NASA GIBS true-color imagery of the Earth two days ago over the basemap - one GetMap request per web-mercator tile",
-                "WmsRasterTileSource", SampleDraws.Style, typeof(Samples.Wms), () => new Samples.Wms(),
-                aliases: "Web Map Service, WmsRasterTileSource, WmsClient, SendingHttpRequest, authentication, credentials, StyleLayerSlot, NASA GIBS",
-                service: "NASA GIBS"),
-            new SampleEntry("Maps from a Service - Raster", "WMTS", "Wmts.xaml.cs",
-                "The Swiss national map from swisstopo's WMTS server as the basemap, read through its web-mercator tile matrix set",
-                "WmtsRasterTileSource", SampleDraws.Style, typeof(Samples.Wmts), () => new Samples.Wmts(),
-                aliases: "Web Map Tile Service, WmtsRasterTileSource, TileMatrixSetName, swisstopo",
-                service: "swisstopo"),
+            // "WMS" and "WMTS" merged: the two OGC map services, each read the way the standard
+            // works - a WMS asked for an image per tile, a WMTS for its own tiles.
+            new SampleEntry("Maps from a Service - Raster", "WMS and WMTS", "WmsAndWmts.xaml.cs",
+                "A WMS layer picked from the server's capabilities and asked for a day of your choosing, or a WMTS server's tiles as the basemap",
+                "WmsRasterTileSource", SampleDraws.Style, typeof(Samples.WmsAndWmts), () => new Samples.WmsAndWmts(),
+                aliases: "WMS, WMTS, Web Map Service, Web Map Tile Service, WmsRasterTileSource, WmsClient, GetServerLayers, GetCapabilities, TIME, " +
+                    "SendingHttpRequest, authentication, credentials, StyleLayerSlot, NASA GIBS, WmtsRasterTileSource, TileMatrixSetName, swisstopo",
+                service: "NASA GIBS, swisstopo"),
 
             // ---- Your Data ----
             // The store you own: files on disk, your own databases, tiles you cut

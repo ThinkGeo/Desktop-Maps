@@ -1,6 +1,6 @@
 # The How Do I Gallery for WPF
 
-One WPF app with a menu of 64 samples, each covering one kind of task a ThinkGeo map can do, with its
+One WPF app with a menu of 63 samples, each covering one kind of task a ThinkGeo map can do, with its
 source beside the map. Every sample draws its map on the GPU, from a style document, through
 `GpuBasemap` - `ThinkGeo.UI.Wpf` and `ThinkGeo.Gpu` **15.1.0**.
 
@@ -22,8 +22,7 @@ source beside the map. Every sample draws its map on the GPU, from a style docum
 |  | [WFS](Samples/MapsFromAServiceVector/Wfs.xaml.cs) | Dutch cadastral parcels from PDOK's WFS V2 service merged into the basemap style, numbered from their own attributes once you zoom in | `WfsV2AsyncFeatureSource` |
 |  | [OGC API Feature Server](Samples/MapsFromAServiceVector/OgcApiFeatureServer.xaml.cs) | The named places of Spain from IGN's OGC API Features service, merged into the basemap style as dots labeled from their own attributes | `OgcApiAsyncFeatureSource` |
 | Maps from a Service - Raster | [Raster Map Providers](Samples/MapsFromAServiceRaster/RasterMapProviders.xaml.cs) | ThinkGeo Cloud (light, dark, aerial, hybrid), OpenStreetMap and any {z}/{x}/{y} tile server you type the URL of, one tile source each, and the keyed providers - Azure Maps, Google Maps, HERE and Mapbox - as a page of their classes and one-line usage | `ThinkGeoRasterTileSource` |
-|  | [WMS](Samples/MapsFromAServiceRaster/Wms.xaml.cs) | NASA GIBS true-color imagery of the Earth two days ago over the basemap - one GetMap request per web-mercator tile | `WmsRasterTileSource` |
-|  | [WMTS](Samples/MapsFromAServiceRaster/Wmts.xaml.cs) | The Swiss national map from swisstopo's WMTS server as the basemap, read through its web-mercator tile matrix set | `WmtsRasterTileSource` |
+|  | [WMS and WMTS](Samples/MapsFromAServiceRaster/WmsAndWmts.xaml.cs) | A WMS layer picked from the server's capabilities and asked for a day of your choosing, or a WMTS server's tiles as the basemap | `WmsRasterTileSource` |
 | Your Data | [Vector File Formats](Samples/YourData/VectorFileFormats.xaml.cs) | Open a vector file - a shapefile, GeoJSON, KML, GPX, MapInfo TAB, TinyGeo, CAD, a GeoPDF - or features built in code, all drawn by one style; reading the format is the only line that differs | `FeatureSourceVectorTileSource` |
 |  | [Raster File Formats](Samples/YourData/RasterFileFormats.xaml.cs) | Open a raster file - GeoTIFF, JPEG 2000, MrSID, or a plain JPEG with its world file read by GdalRasterSource itself - warped to Web Mercator once and served as tiles | `ClassicRasterTileSource` |
 |  | [Databases](Samples/YourData/Databases.xaml.cs) | Open a table from a database - SQLite, a GeoPackage, an Esri file geodatabase, PostgreSQL / PostGIS or SQL Server; the connection is the only line that differs | `FeatureSourceVectorTileSource` |
