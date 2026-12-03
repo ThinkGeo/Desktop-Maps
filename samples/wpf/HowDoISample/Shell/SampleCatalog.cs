@@ -293,21 +293,19 @@ namespace ThinkGeo.UI.Wpf.HowDoI
                 "Turn the map's built-in tools on and off - pan zoom bar, logo, mouse coordinates - format the coordinates, and read how MapTools differ from adornment layers and the measure overlay",
                 "MapTools", SampleDraws.Style, typeof(Samples.MapToolControls), () => new Samples.MapToolControls(),
                 aliases: "MouseCoordinateMapTool, PanZoomBar, Logo, MouseCoordinateType, CustomFormatted, AdornmentLayer, MeasureInteractiveOverlay, map tools vs adornments"),
-            new SampleEntry("Map Tools & Adornments", "Drag/Resize Adornments", "DragResizeAdornments.xaml.cs",
-                "Let the user drag and resize the scale line, scale bar, logo, legend and a compass showing true north and magnetic north",
-                "AdornmentLayer", SampleDraws.StyleAndOverlay, typeof(Samples.DragResizeAdornments), () => new Samples.DragResizeAdornments(),
-                aliases: "Magnetic North, MagneticNorth, MagneticDeclinationAdornmentLayer, compass, north arrow, True North, Grid North, AdornmentDragMode, AdornmentResizeMode"),
-            new SampleEntry("Map Tools & Adornments", "Scale Line and Scale Bar", "ScaleLineAndScaleBar.xaml.cs",
-                "A scale line and a scale bar given the map's projection so they report ground distance; switch both between metric, imperial and nautical units, and the scale line's text styles",
-                "ScaleLineAdornmentLayer", SampleDraws.StyleAndOverlay, typeof(Samples.ScaleLineAndScaleBar), () => new Samples.ScaleLineAndScaleBar(),
-                aliases: "ScaleLine and ScaleBar, ScaleLineScaleBar, ScaleBarAdornmentLayer, ScaleLineUnitSystem, UnitFamily, UnitSystem, scale bar, scale line units"),
             // A legend is an adornment - it sits in the map's corner like the scale bar
             // and the north arrow, not in the style document - so it belongs here rather
-            // than among the styling samples. The graticule frames the map the same way.
-            new SampleEntry("Map Tools & Adornments", "Graticule Lines and Legend", "GraticuleLinesAndLegend.xaml.cs",
-                "US states shaded by population under a degree grid labeled at the map's edges, with a legend whose swatches are the styles the map draws with",
-                "LegendAdornmentLayer", SampleDraws.StyleAndOverlay, typeof(Samples.GraticuleLinesAndLegend), () => new Samples.GraticuleLinesAndLegend(),
-                aliases: "Legend, Display Graticule Lines, DisplayGraticuleLines, GraticuleAdornmentLayer, GraticuleLineStyle, GraticuleFeatureLayer, LegendItem, ClassBreakStyle legend, map key, lat/lon grid, grid lines"),
+            // than among the styling samples.
+            new SampleEntry("Map Tools & Adornments", "Scale Bar, Legend and North Arrow", "ScaleBarLegendAndNorthArrow.xaml.cs",
+                "A scale line and scale bar in metric, imperial or nautical units, a legend that shares the map's styles, a compass with true and magnetic north and a logo - drag and resize any of them",
+                "AdornmentLayer", SampleDraws.StyleAndOverlay, typeof(Samples.ScaleBarLegendAndNorthArrow), () => new Samples.ScaleBarLegendAndNorthArrow(),
+                aliases: "Drag/Resize Adornments, DragResizeAdornments, Magnetic North, MagneticNorth, MagneticDeclinationAdornmentLayer, compass, north arrow, True North, Grid North, AdornmentDragMode, AdornmentResizeMode, " +
+                    "Scale Line and Scale Bar, ScaleLineAndScaleBar, ScaleLine and ScaleBar, ScaleLineScaleBar, ScaleLineAdornmentLayer, ScaleBarAdornmentLayer, ScaleLineUnitSystem, UnitFamily, UnitSystem, scale bar, scale line units, " +
+                    "Legend, LegendAdornmentLayer, LegendItem, ClassBreakStyle legend, map key, LogoAdornmentLayer"),
+            new SampleEntry("Map Tools & Adornments", "Graticule Lines", "GraticuleLines.xaml.cs",
+                "A latitude and longitude grid labeled in degrees at the map's edges, finer as you zoom in",
+                "GraticuleAdornmentLayer", SampleDraws.StyleAndOverlay, typeof(Samples.GraticuleLines), () => new Samples.GraticuleLines(),
+                aliases: "Graticule Lines and Legend, GraticuleLinesAndLegend, Display Graticule Lines, DisplayGraticuleLines, GraticuleLineStyle, GraticuleFeatureLayer, lat/lon grid, grid lines"),
             new SampleEntry("Map Tools & Adornments", "Measure Distance and Area", "MeasureDistanceAndArea.xaml.cs",
                 "Measure distance and area on the map with the overlay that annotates as you draw",
                 "MeasureInteractiveOverlay", SampleDraws.StyleAndOverlay, typeof(Samples.MeasureDistanceAndArea), () => new Samples.MeasureDistanceAndArea(),

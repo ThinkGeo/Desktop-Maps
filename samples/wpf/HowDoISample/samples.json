@@ -398,32 +398,22 @@
         "service": ""
       },
       {
-        "id": "DragResizeAdornments",
-        "title": "Drag/Resize Adornments",
-        "description": "Let the user drag and resize the scale line, scale bar, logo, legend and a compass showing true north and magnetic north",
-        "source": "Samples/MapToolsAndAdornments/DragResizeAdornments",
+        "id": "ScaleBarLegendAndNorthArrow",
+        "title": "Scale Bar, Legend and North Arrow",
+        "description": "A scale line and scale bar in metric, imperial or nautical units, a legend that shares the map's styles, a compass with true and magnetic north and a logo - drag and resize any of them",
+        "source": "Samples/MapToolsAndAdornments/ScaleBarLegendAndNorthArrow",
         "keyApi": "AdornmentLayer",
-        "aliases": "Magnetic North, MagneticNorth, MagneticDeclinationAdornmentLayer, compass, north arrow, True North, Grid North, AdornmentDragMode, AdornmentResizeMode",
+        "aliases": "Drag/Resize Adornments, DragResizeAdornments, Magnetic North, MagneticNorth, MagneticDeclinationAdornmentLayer, compass, north arrow, True North, Grid North, AdornmentDragMode, AdornmentResizeMode, Scale Line and Scale Bar, ScaleLineAndScaleBar, ScaleLine and ScaleBar, ScaleLineScaleBar, ScaleLineAdornmentLayer, ScaleBarAdornmentLayer, ScaleLineUnitSystem, UnitFamily, UnitSystem, scale bar, scale line units, Legend, LegendAdornmentLayer, LegendItem, ClassBreakStyle legend, map key, LogoAdornmentLayer",
         "draws": "Style + overlay",
         "service": ""
       },
       {
-        "id": "ScaleLineAndScaleBar",
-        "title": "Scale Line and Scale Bar",
-        "description": "A scale line and a scale bar given the map's projection so they report ground distance; switch both between metric, imperial and nautical units, and the scale line's text styles",
-        "source": "Samples/MapToolsAndAdornments/ScaleLineAndScaleBar",
-        "keyApi": "ScaleLineAdornmentLayer",
-        "aliases": "ScaleLine and ScaleBar, ScaleLineScaleBar, ScaleBarAdornmentLayer, ScaleLineUnitSystem, UnitFamily, UnitSystem, scale bar, scale line units",
-        "draws": "Style + overlay",
-        "service": ""
-      },
-      {
-        "id": "GraticuleLinesAndLegend",
-        "title": "Graticule Lines and Legend",
-        "description": "US states shaded by population under a degree grid labeled at the map's edges, with a legend whose swatches are the styles the map draws with",
-        "source": "Samples/MapToolsAndAdornments/GraticuleLinesAndLegend",
-        "keyApi": "LegendAdornmentLayer",
-        "aliases": "Legend, Display Graticule Lines, DisplayGraticuleLines, GraticuleAdornmentLayer, GraticuleLineStyle, GraticuleFeatureLayer, LegendItem, ClassBreakStyle legend, map key, lat/lon grid, grid lines",
+        "id": "GraticuleLines",
+        "title": "Graticule Lines",
+        "description": "A latitude and longitude grid labeled in degrees at the map's edges, finer as you zoom in",
+        "source": "Samples/MapToolsAndAdornments/GraticuleLines",
+        "keyApi": "GraticuleAdornmentLayer",
+        "aliases": "Graticule Lines and Legend, GraticuleLinesAndLegend, Display Graticule Lines, DisplayGraticuleLines, GraticuleLineStyle, GraticuleFeatureLayer, lat/lon grid, grid lines",
         "draws": "Style + overlay",
         "service": ""
       },

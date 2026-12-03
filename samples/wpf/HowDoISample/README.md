@@ -1,6 +1,6 @@
 # The How Do I Gallery for WPF
 
-One WPF app with a menu of 60 samples, each covering one kind of task a ThinkGeo map can do, with its
+One WPF app with a menu of 59 samples, each covering one kind of task a ThinkGeo map can do, with its
 source beside the map. Every sample draws its map on the GPU, from a style document, through
 `GpuBasemap` - `ThinkGeo.UI.Wpf` and `ThinkGeo.Gpu` **15.1.0**.
 
@@ -49,9 +49,8 @@ source beside the map. Every sample draws its map on the GPU, from a style docum
 | Markers & Popups | [Markers and Popups](Samples/MarkersAndPopups/MarkersAndPopups.xaml.cs) | Frisco's hotels as markers that open a popup with their data; add, drag and remove markers, one of them an animated WPF control, and tilt the map - they keep their ground points | `SimpleMarkerOverlay` |
 |  | [Cluster Markers](Samples/MarkersAndPopups/ClusterMarkers.xaml.cs) | Points clustered into markers recomputed for the view: zoom and the clusters split, click one to zoom into it | `SimpleMarkerOverlay` |
 | Map Tools & Adornments | [Map Tool Controls](Samples/MapToolsAndAdornments/MapToolControls.xaml.cs) | Turn the map's built-in tools on and off - pan zoom bar, logo, mouse coordinates - format the coordinates, and read how MapTools differ from adornment layers and the measure overlay | `MapTools` |
-|  | [Drag/Resize Adornments](Samples/MapToolsAndAdornments/DragResizeAdornments.xaml.cs) | Let the user drag and resize the scale line, scale bar, logo, legend and a compass showing true north and magnetic north | `AdornmentLayer` |
-|  | [Scale Line and Scale Bar](Samples/MapToolsAndAdornments/ScaleLineAndScaleBar.xaml.cs) | A scale line and a scale bar given the map's projection so they report ground distance; switch both between metric, imperial and nautical units, and the scale line's text styles | `ScaleLineAdornmentLayer` |
-|  | [Graticule Lines and Legend](Samples/MapToolsAndAdornments/GraticuleLinesAndLegend.xaml.cs) | US states shaded by population under a degree grid labeled at the map's edges, with a legend whose swatches are the styles the map draws with | `LegendAdornmentLayer` |
+|  | [Scale Bar, Legend and North Arrow](Samples/MapToolsAndAdornments/ScaleBarLegendAndNorthArrow.xaml.cs) | A scale line and scale bar in metric, imperial or nautical units, a legend that shares the map's styles, a compass with true and magnetic north and a logo - drag and resize any of them | `AdornmentLayer` |
+|  | [Graticule Lines](Samples/MapToolsAndAdornments/GraticuleLines.xaml.cs) | A latitude and longitude grid labeled in degrees at the map's edges, finer as you zoom in | `GraticuleAdornmentLayer` |
 |  | [Measure Distance and Area](Samples/MapToolsAndAdornments/MeasureDistanceAndArea.xaml.cs) | Measure distance and area on the map with the overlay that annotates as you draw | `MeasureInteractiveOverlay` |
 | Draw & Edit | [Edit Features](Samples/DrawAndEdit/EditFeatures.xaml.cs) | Draw points, lines and polygons, edit them with handles and vertices, delete them, measure them, and watch the TrackOverlay and EditOverlay events in a log | `EditOverlay` |
 |  | [Edit with Snapping and Constraints](Samples/DrawAndEdit/EditWithSnappingAndConstraints.xaml.cs) | Snap a dragged vertex onto a nearby school, or keep vertices at least 300 m apart on the ground, keep a rectangle rectangular and type exact coordinates - each rule a vertex event that adjusts or cancels the edit | `VertexMovingEditInteractiveOverlayEventArgs` |
