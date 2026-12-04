@@ -81,8 +81,12 @@
                                FontSize="11" Foreground="{StaticResource Shell.TextDim}" Visibility="Collapsed" />
 
                     <!-- Grouped by catalog category, and every group folds away. Still one
-                         ListBox, so SelectedIndex still means the nth sample in the catalog. -->
+                         ListBox, so SelectedIndex still means the nth sample in the catalog.
+                         Not synchronized with the view's current item: a filter that hides the
+                         open sample would otherwise select the first match without opening it,
+                         and clicking that row would then do nothing. -->
                     <ListBox x:Name="SampleList" SelectionChanged="SampleList_SelectionChanged"
+                             IsSynchronizedWithCurrentItem="False"
                              Background="Transparent" BorderThickness="0"
                              ItemTemplate="{StaticResource Shell.SampleRow}"
                              ItemContainerStyle="{StaticResource Shell.SampleItem}"
