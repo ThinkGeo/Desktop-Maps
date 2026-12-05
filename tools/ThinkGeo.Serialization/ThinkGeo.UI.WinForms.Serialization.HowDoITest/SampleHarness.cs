@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Windows.Forms;
 using ThinkGeo.UI.WinForms;
 using ThinkGeo.UI.WinForms.Serialization;
@@ -15,31 +14,10 @@ internal static class SampleHarness
 {
     public enum Outcome { Passed, SkippedNoMapView, SkippedNoBootstrap, SkippedSampleError }
 
-    /// <summary>
-    /// Samples that synchronously trigger a fatal AccessViolationException in GDAL native code
-    /// from the MapView's async render pipeline. AV is a fast-fail — no managed handler can
-    /// suppress it, no cancellation token can stop the in-flight native call. The render starts
-    /// when the form is shown and outlives the test; the next test's process dies. The only
-    /// reliable fix is to never instantiate these samples in the harness.
-    /// </summary>
-    private static readonly HashSet<string> KnownNativeCrashSamples = new()
-    {
-        // Uses GdalProjectionConverter(4326, 2163) — EPSG:2163 is deprecated and GDAL fails the
-        // raster warp with err=2050, then ReadRaster reads invalid memory and the process AVs.
-        "ProjectARaster",
-    };
-
     public static (Outcome outcome, string? firstJson, string? secondJson, string? reason) FixedPoint(
         Type sampleType, DispatcherStaRunner.Context ctx, TimeSpan? bootstrapTimeout = null)
     {
         var timeout = bootstrapTimeout ?? TimeSpan.FromSeconds(10);
-
-        if (KnownNativeCrashSamples.Contains(sampleType.Name))
-        {
-            return (Outcome.SkippedSampleError, null, null,
-                $"{sampleType.Name}: skipped — known to trigger native AccessViolationException in GDAL " +
-                "during async render. Cannot be exercised in a shared test process.");
-        }
 
         UserControl sample;
         try
