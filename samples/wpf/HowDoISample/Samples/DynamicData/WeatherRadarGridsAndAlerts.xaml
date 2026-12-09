@@ -134,6 +134,11 @@
 
                     <TextBlock TextWrapping="Wrap" FontSize="11" Margin="0,10,0,6"
                                Text="Each layer is a different kind of source in one style document: the radar a georeferenced image per frame, the forecasts a grid and a vector field read from NDFD files, the warnings and stations FeatureSources that download NOAA's current data. They stack in a fixed order, and switching one rebuilds the style without downloading anything again."/>
+
+                    <!-- The map credits the radar, which is a raster source, but not a grid, a vector
+                         field or a FeatureSource, so NOAA's credit is here. -->
+                    <TextBlock TextWrapping="Wrap" FontSize="11" Margin="0,0,0,6"
+                               Text="Forecasts, warnings and stations: NOAA / National Weather Service."/>
                 </StackPanel>
             </ScrollViewer>
         </Border>

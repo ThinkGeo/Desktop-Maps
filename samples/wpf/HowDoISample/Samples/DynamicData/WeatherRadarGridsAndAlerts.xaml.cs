@@ -103,7 +103,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             // Bottom to top, so a layer switched on later still lands in its place.
             var style = new MapStyle(ThinkGeoVectorStyles.Dark, _basemapTiles);
-            var credits = new List<string>();
             if (sky != null)
             {
                 style.AddGridFill(sky, new GridFillStyle { ColorStops = SkyRampStops(((ComboBoxItem)SkyRamp.SelectedItem).Content.ToString()) });
@@ -116,8 +115,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                     style.AddRaster(radar[i], new RasterPaint(0.75f), $"radar-{i}");
                     style.SetLayerVisibility($"radar-{i}", i == _radarFrame);
                 }
-
-                credits.Add("Radar © Iowa State Mesonet");
             }
 
             if (wind != null)
@@ -134,12 +131,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             if (warnings.Tiles != null) style.AddStyle((string)Resources["WarningsStyle"], warnings.Tiles);
             if (stations.Tiles != null) style.AddStyle((string)Resources["StationsStyle"], stations.Tiles);
-            if (sky != null || wind != null || warnings.Tiles != null || stations.Tiles != null) credits.Add("NOAA / National Weather Service");
-            credits.Add(SampleAttribution.Default);
 
             _style = style;
             await Map.Basemap.SetStyleAsync(style);
-            SampleAttribution.SetText(Map, string.Join(" · ", credits));
 
             if (radar != null) _radarTimer.Start(); else _radarTimer.Stop();
             if (sky != null) _skyTimer.Start(); else _skyTimer.Stop();
@@ -177,8 +171,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 RadarText.Text = FormattableString.Invariant($"Reading the radar, {i + 1} of {RadarFrameCount}…");
                 var png = await HttpClient.GetByteArrayAsync(string.Format(RadarUrlTemplate, RadarFrameCount - 1 - i));
 
-                // The mosaic is a black-backed palette PNG; black is its "no echo".
-                frames[i] = new GeoImageRasterTileSource(png, RadarExtent, new Projection(4326)) { TransparentColor = GeoColors.Black };
+                // The mosaic is a black-backed palette PNG; black is its "no echo". The map
+                // shows the credit once, however many frames ask for it.
+                frames[i] = new GeoImageRasterTileSource(png, RadarExtent, new Projection(4326))
+                {
+                    TransparentColor = GeoColors.Black,
+                    Attribution = "Radar © Iowa State Mesonet",
+                };
             }
 
             ShowRadarTime();

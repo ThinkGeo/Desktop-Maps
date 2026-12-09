@@ -1,10 +1,12 @@
 using System;
+using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Navigation;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
 using ThinkGeo.Gpu;
@@ -21,12 +23,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         // summit lands a third of the way down the view with the south face under it.
         private static readonly PointShape StartCenter = new PointShape(-13_554_290, 5_911_000);
 
-        // The AWS Terrain Tiles are built from a dozen national elevation sets, each of which asks
-        // for credit; the link opens the full list.
-        private const string ElevationAttribution = "Elevation: <a href=\"https://github.com/tilezen/joerd/blob/master/docs/attribution.md\">AWS Terrain Tiles</a>";
-        private const string ImageryAttribution = ElevationAttribution + " · Imagery © ThinkGeo · " + SampleAttribution.Default;
-        private const string VectorAttribution = ElevationAttribution + " · " + SampleAttribution.Default;
-
         private readonly MapStyle _imageryStyle;
         private readonly MapStyle _vectorStyle;
 
@@ -42,7 +38,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             Map.MapUnit = GeographyUnit.Meter;
             Map.IsTiltEnabled = true;
-            SampleAttribution.SetText(Map, ImageryAttribution);
 
             // Two quick clicks are a double click: under the default MutuallyExclusive the
             // second click raises only MapDoubleClick, so the profile would never get its end.
@@ -91,7 +86,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             {
                 var vector = VectorMap.IsChecked == true;
                 await Map.Basemap.SetStyleAsync(vector ? _vectorStyle : _imageryStyle);
-                SampleAttribution.SetText(Map, vector ? VectorAttribution : ImageryAttribution);
                 _ = Map.RefreshAsync();
             }
             catch (Exception ex)
@@ -186,6 +180,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 "{0:0.0} km, {1:0} - {2:0} m",
                 profile.LengthInMeters / 1000.0, min, max);
             ChartPanel.Visibility = Visibility.Visible;
+        }
+
+        private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+            e.Handled = true;
         }
     }
 }

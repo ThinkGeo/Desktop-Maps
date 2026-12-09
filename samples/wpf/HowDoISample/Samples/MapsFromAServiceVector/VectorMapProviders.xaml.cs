@@ -69,11 +69,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                     await Map.Basemap.SetStyleAsync(style);
                 }
 
-                var openFreeMap = OpenFreeMapLiberty.IsChecked == true || OpenFreeMapPositron.IsChecked == true || OpenFreeMapDark.IsChecked == true;
-                SampleAttribution.SetText(Map, openFreeMap
-                    ? "© OpenFreeMap · © OpenMapTiles · " + SampleAttribution.Default
-                    : null);
-
                 // A server whose coverage is unknown opens on the whole world.
                 if (CustomServer.IsChecked == true)
                 {

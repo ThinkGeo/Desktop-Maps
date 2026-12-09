@@ -92,6 +92,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                     imagery.Client.OutputFormat = "image/png";
                     imagery.Client.ActiveLayerNames.Add(_gibsLayer);
                     imagery.Client.Parameters["TIME"] = SelectedDay().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+                    imagery.Attribution = "Imagery: NASA GIBS";
                     // A server that needs credentials gets them on every request here, for example:
                     // imagery.SendingHttpRequest += (_, e) => e.HttpRequestMessage.Headers.Authorization =
                     //     new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", "your-token");
@@ -100,7 +101,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                     var style = new MapStyle().AddRaster(imagery);
                     style.AddStyle(ThinkGeoVectorStyles.Dark, _basemapTiles, StyleLayerType.Line, StyleLayerType.Symbol);
                     await ShowStyleAsync(style);
-                    SampleAttribution.SetText(Map, "Imagery: NASA GIBS · " + SampleAttribution.Default);
                     if (reframe)
                     {
                         Map.CenterPoint = new PointShape(-10500000, 4500000);
@@ -117,12 +117,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                         ActiveStyleName = "default",
                         OutputFormat = layer[1],
                         TileMatrixSetName = "3857_19",
+                        Attribution = "© swisstopo",
                     };
                     await tiles.OpenAsync();
                     if (request != _request) return;
 
                     await ShowStyleAsync(new MapStyle().AddRaster(tiles));
-                    SampleAttribution.SetText(Map, "© swisstopo");
                     if (reframe)
                     {
                         var bounds = tiles.GetBoundingBox();

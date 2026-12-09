@@ -69,6 +69,7 @@
                     <TextBlock Text="Service" FontWeight="SemiBold" Margin="0,8,0,4"/>
                     <RadioButton x:Name="WfsService" Content="WFS - PDOK, the Dutch cadastral map" GroupName="service" IsChecked="True" Margin="0,2" Checked="Service_Checked"/>
                     <RadioButton x:Name="OgcService" Content="OGC API Features - IGN, Spain" GroupName="service" Margin="0,2" Checked="Service_Checked"/>
+                    <TextBlock x:Name="DataCredit" FontSize="11" Margin="0,2,0,0"/>
 
                     <TextBlock x:Name="LayerCaption" FontWeight="SemiBold" Margin="0,14,0,4"/>
                     <ListBox x:Name="LayerList" Height="100" SelectionChanged="LayerList_SelectionChanged"/>

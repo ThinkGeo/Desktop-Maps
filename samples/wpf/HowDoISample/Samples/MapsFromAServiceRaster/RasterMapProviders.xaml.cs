@@ -67,9 +67,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                     await Map.Basemap.SetStyleAsync(style);
                 }
 
-                SampleAttribution.SetText(Map, ThinkGeoAerial.IsChecked == true ? "Imagery © ThinkGeo"
-                    : ThinkGeoHybrid.IsChecked == true ? "Imagery © ThinkGeo · " + SampleAttribution.Default
-                    : null);
                 Status.Text = source.GetType().Name;
             }
             catch (Exception exception)
@@ -94,7 +91,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             if (Osm.IsChecked == true)
                 return new OpenStreetMapRasterTileSource(UserAgent);
 
-            return new XyzRasterTileSource(XyzUrlBox.Text.Trim()) { UserAgent = UserAgent };
+            // ThinkGeo Cloud and OpenStreetMap credit their own data. Any other server's credit
+            // is the text its terms ask for; the URL in the box is OpenStreetMap's.
+            return new XyzRasterTileSource(XyzUrlBox.Text.Trim())
+            {
+                UserAgent = UserAgent,
+                Attribution = "© OpenStreetMap contributors",
+            };
         }
     }
 }

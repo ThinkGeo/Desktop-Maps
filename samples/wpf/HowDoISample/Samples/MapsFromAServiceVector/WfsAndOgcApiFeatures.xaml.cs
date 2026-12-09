@@ -153,7 +153,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             if (Map.Basemap == null) Map.Basemap = new GpuBasemap(style);
             else await Map.Basemap.SetStyleAsync(style);
-            SampleAttribution.SetText(Map, (IsWfs ? "Data © Kadaster · " : "Data © IGN España · ") + SampleAttribution.Default);
+
+            // The map credits the basemap, but not a FeatureSource's data, so the service's credit is here.
+            DataCredit.Text = IsWfs ? "Data © Kadaster" : "Data © IGN España";
             await Map.RefreshAsync();
         }
 
