@@ -2,7 +2,7 @@
 
 One WPF app with a menu of 61 samples, each covering one kind of task a ThinkGeo map can do, with its
 source beside the map. Every sample draws its map on the GPU, from a style document, through
-`GpuBasemap` - `ThinkGeo.UI.Wpf` and `ThinkGeo.Gpu` **15.1.0**.
+`GpuBasemap` - `ThinkGeo.UI.Wpf` and `ThinkGeo.Gpu` **15.1.1**.
 
 | Terrain and Hillshade | Buildings in 3D | Weather Radar, Grids and Alerts: forecasts | Lane-Level Navigation |
 |---|---|---|---|

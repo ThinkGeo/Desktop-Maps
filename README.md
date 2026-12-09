@@ -28,7 +28,7 @@ drawn on .NET Framework.
 
 | | |
 |---|---|
-| Packages | `ThinkGeo.UI.Wpf` or `ThinkGeo.UI.WinForms`, on [nuget.org](https://www.nuget.org/packages/ThinkGeo.UI.Wpf). Everything in this repository is built against **15.1.0**. |
+| Packages | `ThinkGeo.UI.Wpf` or `ThinkGeo.UI.WinForms`, on [nuget.org](https://www.nuget.org/packages/ThinkGeo.UI.Wpf). Everything in this repository is built against **15.1.1**. |
 | Requires | Windows. The GPU map needs .NET 8 or later; the classic overlays also run on .NET Framework 4.6.2 or later. The galleries here target .NET 10, and the classic ones .NET Framework 4.8 as well. |
 
 ## What is here

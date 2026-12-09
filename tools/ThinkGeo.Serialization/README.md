@@ -51,7 +51,7 @@ WinForms has the same `MapSerializer` API in `ThinkGeo.UI.WinForms.Serialization
 
 ## Coverage
 
-Tested against `ThinkGeo.Core`, `ThinkGeo.UI.Wpf` and `ThinkGeo.UI.WinForms` **15.1.0**
+Tested against `ThinkGeo.Core`, `ThinkGeo.UI.Wpf` and `ThinkGeo.UI.WinForms` **15.1.1**
 (project was originally built against 14.5.0-beta116; SDK API changes since then needed small mapper
 updates).
 
