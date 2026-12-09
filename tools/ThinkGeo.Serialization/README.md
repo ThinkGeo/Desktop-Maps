@@ -4,6 +4,11 @@ JSON-based serialization for `ThinkGeo.UI.Wpf` and `ThinkGeo.UI.WinForms` `MapVi
 features, projections, and adornments to a portable string that can be persisted and later
 re-applied to a fresh `MapView`.
 
+**It serves the classic overlay model only.** It was built for code that keeps its map in
+`MapView.Overlays`, such as the classic WPF and WinForms galleries and code moving off
+`BinaryFormatter`. The ThinkGeo 15 model, a `GpuBasemap` with a style document, is not supported
+and not tested: the v15 WPF How Do I gallery puts its maps in `MapView.Basemap`.
+
 **`MapView.Basemap` is not captured.** The ThinkGeo 15 style-document basemap that the quick starts
 teach (`mapView.Basemap = new GpuBasemap(new MapStyle(...))`) is not part of the snapshot, and
 restoring a snapshot leaves it untouched — set it again in code. What round-trips is the classic

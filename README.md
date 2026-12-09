@@ -40,7 +40,7 @@ drawn on .NET Framework.
 | [`samples/wpf/HowDoISample.Classic`](samples/wpf/HowDoISample.Classic) | The How Do I gallery for the classic overlays, for .NET 10 and .NET Framework 4.8. |
 | [`samples/winforms/HowDoISample`](samples/winforms) | The How Do I gallery for WinForms, on the classic overlays, for .NET 10 and .NET Framework 4.8. |
 | [`samples/wpf/NauticalChartsViewer`](samples/wpf/NauticalChartsViewer) | A viewer for S-57 nautical charts drawn with their S-52 styling. |
-| [`tools`](tools) | ThinkGeo.Serialization, which saves and restores a `MapView` as JSON, and the MbTiles Extractor (no longer maintained). |
+| [`tools`](tools) | ThinkGeo.Serialization, which saves and restores a `MapView`'s classic overlays as JSON (not the ThinkGeo 15 `Basemap`), and the MbTiles Extractor (no longer maintained). |
 
 ## The How Do I Gallery for WPF
 
