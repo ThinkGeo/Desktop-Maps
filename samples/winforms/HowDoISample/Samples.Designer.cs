@@ -148,7 +148,7 @@ namespace ThinkGeo.UI.WinForms.HowDoI
             // 
             splitContainerMain.Panel2.BackColor = System.Drawing.Color.FromArgb(61, 61, 62);
             splitContainerMain.Panel2.Controls.Add(SplitContainerRight);
-            splitContainerMain.Size = new System.Drawing.Size(1554, 825);
+            splitContainerMain.Size = new System.Drawing.Size(1554, 816);
             splitContainerMain.SplitterDistance = 302;
             splitContainerMain.TabIndex = 0;
             // 
