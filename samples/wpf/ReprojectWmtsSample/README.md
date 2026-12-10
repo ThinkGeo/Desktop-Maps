@@ -5,7 +5,7 @@ In today’s project, we show how to create your own projection class that allow
 
 Please refer to [Wiki](http://wiki.thinkgeo.com/wiki/map_suite_desktop_for_wpf) for the details.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/raw/support/v10/samples/wpf/ReprojectWmtsSample/Screenshot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/raw/10.6.7/samples/wpf/ReprojectWmtsSample/Screenshot.png)
 
 ### About the Code
 ```csharp

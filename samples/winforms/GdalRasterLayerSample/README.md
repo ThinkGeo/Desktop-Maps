@@ -5,7 +5,7 @@ This sample demonstrates how you can load raster format data supported by Gdal.
 
 Please refer to [Wiki](http://wiki.thinkgeo.com/wiki/map_suite_desktop_for_winforms) for the details.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/raw/support/v10/samples/winforms/GdalRasterLayerSample/Screenshot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/raw/10.6.7/samples/winforms/GdalRasterLayerSample/Screenshot.png)
 
 ### About the Code
 ```csharp

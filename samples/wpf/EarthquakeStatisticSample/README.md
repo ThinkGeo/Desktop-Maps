@@ -5,7 +5,7 @@ The Earthquake Statistics sample template is a statistical report system for ear
 
 Please refer to [Wiki](http://wiki.thinkgeo.com/wiki/map_suite_desktop_for_wpf) for the details.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/raw/support/v10/samples/wpf/EarthquakeStatisticSample/Screenshot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/raw/10.6.7/samples/wpf/EarthquakeStatisticSample/Screenshot.gif)
 
 ### Requirements
 This sample makes use of the following NuGet Packages

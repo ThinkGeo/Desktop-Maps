@@ -6,7 +6,7 @@ In today’s Wpf project, we demonstrate the extensibility of ThinkGeo API by cr
 
 Please refer to [Wiki](http://wiki.thinkgeo.com/wiki/map_suite_desktop_for_wpf) for the details.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/raw/support/v10/samples/wpf/DefaultValueStyleSample/Screenshot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/raw/10.6.7/samples/wpf/DefaultValueStyleSample/Screenshot.gif)
 
 ### Requirements
 

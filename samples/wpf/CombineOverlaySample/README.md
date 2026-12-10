@@ -6,7 +6,7 @@ In today’s Wpf project, we show a technique of using a common FeatureSource fo
 
 Please refer to [Wiki](http://wiki.thinkgeo.com/wiki/map_suite_desktop_for_wpf) for the details.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/raw/support/v10/samples/wpf/CombineOverlaySample/Screenshot.gif)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/raw/10.6.7/samples/wpf/CombineOverlaySample/Screenshot.gif)
 
 ### Requirements
 

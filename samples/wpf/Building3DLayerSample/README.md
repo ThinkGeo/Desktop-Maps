@@ -5,7 +5,7 @@ This project shows to create simulated 3D buildings on WPF map control and OsmBu
 
 Please refer to [Wiki](http://wiki.thinkgeo.com/wiki/map_suite_desktop_for_wpf) for the details.
 
-![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/raw/support/v10/samples/wpf/Building3DLayerSample/Screenshot.png)
+![Screenshot](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/raw/10.6.7/samples/wpf/Building3DLayerSample/Screenshot.png)
 
 ### Requirements
 This sample makes use of the following NuGet Packages
