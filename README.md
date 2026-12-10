@@ -65,4 +65,3 @@ your own.
   [quick start](https://docs.thinkgeo.com/products/desktop-maps/quickstart/) there builds the
   projects in [`quick-start-guide`](quick-start-guide) step by step.
 - Questions: [https://community.thinkgeo.com](https://community.thinkgeo.com/c/thinkgeo-ui-for-desktop)
-- ThinkGeo 10 samples: the [`support/v10`](https://gitlab.com/thinkgeo/public/thinkgeo-desktop-maps/-/tree/support/v10) branch.
