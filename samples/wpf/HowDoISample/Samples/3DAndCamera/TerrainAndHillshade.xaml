@@ -47,13 +47,6 @@
                         </Canvas>
                     </StackPanel>
                 </Border>
-
-                <!-- The map credits the imagery and the vector map, but not an elevation source,
-                     so the terrain's credit is here. The AWS Terrain Tiles are built from a dozen
-                     national elevation sets, each of which asks for credit; the link opens the list. -->
-                <TextBlock TextWrapping="Wrap" FontSize="11" Margin="0,16,0,0">
-                    Elevation: <Hyperlink NavigateUri="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" RequestNavigate="Hyperlink_RequestNavigate">AWS Terrain Tiles</Hyperlink> (terrarium encoding). Imagery: ThinkGeo Cloud aerial.
-                </TextBlock>
             </StackPanel>
         </Border>
     </Grid>

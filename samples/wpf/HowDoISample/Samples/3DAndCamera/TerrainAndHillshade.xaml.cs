@@ -1,12 +1,10 @@
 using System;
-using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using System.Windows.Navigation;
 using ThinkGeo.Core;
 using ThinkGeo.Core.Styling;
 using ThinkGeo.Gpu;
@@ -43,7 +41,13 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             // second click raises only MapDoubleClick, so the profile would never get its end.
             Map.ClickDoubleClickMode = MapClickDoubleClickMode.RaiseClickThenDoubleClick;
 
-            var dem = new RasterDemSource("https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png", DemEncoding.Terrarium);
+            // The AWS Terrain Tiles are built from a dozen national elevation sets, each of which
+            // asks for credit; the credit goes into the style, the map shows it with the others,
+            // and its link opens the list.
+            var dem = new RasterDemSource("https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png", DemEncoding.Terrarium)
+            {
+                Attribution = "Elevation: <a href=\"https://github.com/tilezen/joerd/blob/master/docs/attribution.md\">AWS Terrain Tiles</a>",
+            };
             var cloud = new ThinkGeoVectorTileSource(SampleShared.CloudApiKey) { VectorTileCache = new FileTileCache(SampleShared.VectorTileCacheFolder) };
 
             // Only the roads and buildings over the photograph: a label is drawn in screen
@@ -180,12 +184,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 "{0:0.0} km, {1:0} - {2:0} m",
                 profile.LengthInMeters / 1000.0, min, max);
             ChartPanel.Visibility = Visibility.Visible;
-        }
-
-        private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
-        {
-            Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
-            e.Handled = true;
         }
     }
 }
