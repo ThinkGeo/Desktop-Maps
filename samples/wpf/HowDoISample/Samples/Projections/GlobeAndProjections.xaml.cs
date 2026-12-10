@@ -72,7 +72,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             try
             {
                 Map.Basemap = new GpuBasemap(BuildStyle()) { DisplayProjection = DisplayProjection.Globe };
-                SampleAttribution.SetText(Map, "Imagery © ThinkGeo");
                 Frame(_choice);
                 await Map.RefreshAsync();
                 _ready = true;
@@ -92,7 +91,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             try
             {
                 await Map.Basemap.SetStyleAsync(BuildStyle());
-                SampleAttribution.SetText(Map, MapSatellite.IsChecked == true ? "Imagery © ThinkGeo" : SampleAttribution.Default);
             }
             catch (Exception ex)
             {

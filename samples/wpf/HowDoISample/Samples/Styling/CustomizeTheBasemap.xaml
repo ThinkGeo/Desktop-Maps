@@ -1,0 +1,67 @@
+<UserControl x:Class="ThinkGeo.UI.Wpf.HowDoI.Samples.CustomizeTheBasemap"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:thinkGeoUi="clr-namespace:ThinkGeo.UI.Wpf;assembly=ThinkGeo.UI.Wpf"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"/>
+
+        <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="Ground" FontWeight="SemiBold" Margin="0,8,0,4"/>
+                    <RadioButton x:Name="VectorGround" Content="The basemap's own fills" GroupName="ground" IsChecked="True" Margin="0,2" Checked="Option_Changed"/>
+                    <RadioButton x:Name="AerialGround" Content="Aerial imagery under its roads and labels" GroupName="ground" Margin="0,2" Checked="Option_Changed"/>
+
+                    <TextBlock Text="Colors" FontWeight="SemiBold" Margin="0,12,0,4"/>
+                    <!-- Tag: land, water, green areas, buildings. -->
+                    <ComboBox x:Name="Palette" SelectedIndex="0" SelectionChanged="Palette_SelectionChanged">
+                        <ComboBoxItem Content="As published"/>
+                        <ComboBoxItem Content="Atlas" Tag="#EFE6CC #8FB8DE #C5DDA5 #D8C9AE"/>
+                        <ComboBoxItem Content="Sand and sea" Tag="#F3E9D2 #4F9BD9 #9CCB86 #E0CFB1"/>
+                        <ComboBoxItem Content="Monochrome" Tag="#F4F4F4 #C9D3DC #E2E2E2 #CFCFCF"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Your layer: a white wash" FontWeight="SemiBold" Margin="0,12,0,4"/>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Width="40" Margin="6,0,0,0" VerticalAlignment="Center"
+                                   Text="{Binding Value, ElementName=WashSlider, StringFormat=P0}"/>
+                        <Slider x:Name="WashSlider" Minimum="0" Maximum="0.9" Value="0.35" TickFrequency="0.05"
+                                IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="WashSlider_ValueChanged"/>
+                    </DockPanel>
+                    <RadioButton x:Name="WashUnderLabels" Content="Under the labels (StyleLayerSlot.UnderLabels)" GroupName="wash" IsChecked="True" Margin="0,4,0,2" Checked="Option_Changed"/>
+                    <RadioButton x:Name="WashUnderRoads" Content="Under the roads (MoveLayer)" GroupName="wash" Margin="0,2" Checked="Option_Changed"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="11" Margin="0,6,0,0"
+                               Text="An overlay is always above everything, labels included. A layer of the style goes anywhere in its stack: in a slot, or under a layer you name."/>
+
+                    <TextBlock x:Name="LayerCount" FontWeight="SemiBold" Margin="0,14,0,2"/>
+                    <TextBlock FontSize="11" TextWrapping="Wrap" Margin="0,0,0,6"
+                               Text="Each switch is one SetLayerVisibility call; nothing is rebuilt."/>
+                </StackPanel>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="LayerList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="True" Margin="2,1,0,1" Checked="Layer_Changed" Unchecked="Layer_Changed">
+                                    <TextBlock TextTrimming="CharacterEllipsis">
+                                        <Run Text="{Binding Id, Mode=OneWay}"/>
+                                        <Run Text="{Binding Type, Mode=OneWay, StringFormat=' ({0})'}"/>
+                                    </TextBlock>
+                                </CheckBox>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

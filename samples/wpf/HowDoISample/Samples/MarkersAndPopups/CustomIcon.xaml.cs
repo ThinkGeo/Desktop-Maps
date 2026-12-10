@@ -3,7 +3,7 @@
 namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 {
     /// <summary>
-    /// A pulsing dot the Markers sample uses as a marker's content.
+    /// A pulsing dot the Markers and Popups sample uses as a marker's content.
     /// </summary>
     public partial class CustomIcon : INotifyPropertyChanged
     {

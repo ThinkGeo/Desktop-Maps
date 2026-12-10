@@ -1,0 +1,41 @@
+<UserControl x:Class="ThinkGeo.UI.Wpf.HowDoI.Samples.CameraFlights"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:thinkGeoUi="clr-namespace:ThinkGeo.UI.Wpf;assembly=ThinkGeo.UI.Wpf"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded"/>
+
+        <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="Fly to" FontWeight="SemiBold" Margin="0,8,0,4"/>
+                    <ListBox x:Name="Places" DisplayMemberPath="Name" SelectionChanged="Places_SelectionChanged"/>
+
+                    <CheckBox x:Name="Tour" Content="Tour them all, one after another" Margin="0,10,0,0"
+                              Checked="Tour_Changed" Unchecked="Tour_Changed"/>
+
+                    <TextBlock Text="Flight time" FontWeight="SemiBold" Margin="0,14,0,4"/>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Width="40" Margin="6,0,0,0" VerticalAlignment="Center"
+                                   Text="{Binding Value, ElementName=FlightSeconds, StringFormat={}{0:0.0} s}"/>
+                        <Slider x:Name="FlightSeconds" Minimum="2" Maximum="10" Value="5" VerticalAlignment="Center"/>
+                    </DockPanel>
+
+                    <TextBlock FontSize="11" TextWrapping="Wrap" Margin="0,14,0,0"
+                               Text="A flight is two ZoomToAsync calls with DrawWithAnimation: up and over, flat and facing north, to a scale that holds both places; then down onto the new place, turning to its heading. ZoomToAsync moves the center, the scale and the rotation; the tilt is stepped alongside it, frame by frame, from the same clock."/>
+                    <TextBlock FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"
+                               Text="Picking another place mid-flight cancels the flight and starts the next one from wherever the camera is."/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

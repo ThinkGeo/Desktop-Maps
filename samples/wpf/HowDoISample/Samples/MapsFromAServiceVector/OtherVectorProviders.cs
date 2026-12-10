@@ -15,7 +15,7 @@ Any provider that publishes vector tiles behind a Mapbox-spec style document loa
 way OpenFreeMap does in this sample: its style URL, handed to a `MapStyle`. These are
 hosted tile services - put your own API key on the style URL and the tiles stream from
 the provider's servers. A downloaded .mbtiles or .pmtiles archive is not a service: see
-the Offline Tiles sample.
+the Offline Tiles (MBTiles, PMTiles) sample.
 
 | Provider | Style document |
 |---|---|

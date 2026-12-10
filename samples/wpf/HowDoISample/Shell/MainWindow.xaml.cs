@@ -79,6 +79,20 @@ namespace ThinkGeo.UI.Wpf.HowDoI
             return index;
         }
 
+        /// <summary>
+        /// Opens the sample whose class name or title is <paramref name="name"/>, ignoring case.
+        /// </summary>
+        internal bool OpenSample(string name)
+        {
+            var sample = _samples.FirstOrDefault(s =>
+                string.Equals(s.SampleType?.Name, name, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(s.Title, name, StringComparison.OrdinalIgnoreCase));
+            if (sample == null) return false;
+
+            SampleList.SelectedItem = sample;
+            return true;
+        }
+
         private void SampleList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_syncingSelection) return;
@@ -101,7 +115,6 @@ namespace ThinkGeo.UI.Wpf.HowDoI
 
             var content = sample.Factory();
             SampleHost.Content = content;
-            SampleAttribution.Attach(content);
 
             if (content is HomePage home)
             {

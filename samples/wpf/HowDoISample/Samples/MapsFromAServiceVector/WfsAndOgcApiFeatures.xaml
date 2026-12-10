@@ -1,0 +1,93 @@
+<UserControl x:Class="ThinkGeo.UI.Wpf.HowDoI.Samples.WfsAndOgcApiFeatures"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:thinkGeoUi="clr-namespace:ThinkGeo.UI.Wpf;assembly=ThinkGeo.UI.Wpf"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <!-- One style for any layer the services publish: each geometry type draws its own
+             way, and LABEL_COLUMN is replaced by the column the layer is labeled by. -->
+        <sys:String x:Key="StyleJson" xml:space="preserve">{
+  "layers": [
+
+    { "type": "fill",
+      "source-layer": "features",
+      "filter": ["==", ["geometry-type"], "Polygon"],
+      "paint": {
+          "fill-color": "rgba(255,140,0,0.18)" }
+    },
+
+    { "type": "line",
+      "source-layer": "features",
+      "filter": ["!=", ["geometry-type"], "Point"],
+      "paint": {
+          "line-color": "rgba(255,69,0,1)",
+          "line-width": 2 }
+    },
+
+    { "type": "circle",
+      "source-layer": "features",
+      "filter": ["==", ["geometry-type"], "Point"],
+      "paint": {
+          "circle-radius": 5,
+          "circle-color": "rgba(255,99,71,1)",
+          "circle-stroke-color": "rgba(20,20,20,1)",
+          "circle-stroke-width": 1 }
+    },
+
+    { "type": "symbol",
+      "source-layer": "features",
+      "layout": {
+          "text-field": ["get", "LABEL_COLUMN"],
+          "text-font": ["Segoe UI Bold"],
+          "text-size": 12,
+          "text-offset": [0, -0.9],
+          "text-anchor": "bottom" },
+      "paint": {
+          "text-color": "rgba(255,190,140,1)",
+          "text-halo-color": "rgba(20,20,20,1)",
+          "text-halo-width": 1.5 }
+    }
+  ]
+}</sys:String>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <thinkGeoUi:MapView x:Name="Map" Grid.Column="0" Loaded="Map_Loaded" MapClick="Map_MapClick"/>
+
+        <Border Grid.Column="1" Style="{DynamicResource Shell.SamplePanel}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="Service" FontWeight="SemiBold" Margin="0,8,0,4"/>
+                    <RadioButton x:Name="WfsService" Content="WFS - PDOK, the Dutch cadastral map" GroupName="service" IsChecked="True" Margin="0,2" Checked="Service_Checked"/>
+                    <RadioButton x:Name="OgcService" Content="OGC API Features - IGN, Spain" GroupName="service" Margin="0,2" Checked="Service_Checked"/>
+                    <TextBlock x:Name="DataCredit" FontSize="11" Margin="0,2,0,0"/>
+
+                    <TextBlock x:Name="LayerCaption" FontWeight="SemiBold" Margin="0,14,0,4"/>
+                    <ListBox x:Name="LayerList" Height="100" SelectionChanged="LayerList_SelectionChanged"/>
+
+                    <TextBlock TextWrapping="Wrap" Margin="0,14,0,6"
+                               Text="Click a feature for its attributes, or read every feature in the view:"/>
+                    <Button x:Name="ReadView" Content="Read the features in view" HorizontalAlignment="Left" Padding="10,2" Click="ReadView_Click"/>
+
+                    <DockPanel Margin="0,10,0,0">
+                        <TextBlock Text="Filter" Width="50" VerticalAlignment="Center"/>
+                        <TextBox x:Name="Filter" TextChanged="Filter_TextChanged"/>
+                    </DockPanel>
+                    <TextBlock x:Name="Status" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,10,0,4"/>
+                </StackPanel>
+
+                <DataGrid x:Name="Results" IsReadOnly="True" HeadersVisibility="Column" SelectionMode="Single"
+                          AutoGeneratingColumn="Results_AutoGeneratingColumn" SelectionChanged="Results_SelectionChanged"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>
