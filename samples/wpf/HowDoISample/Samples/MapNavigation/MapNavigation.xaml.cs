@@ -29,6 +29,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private Collection<double> _defaultScales;
         private CancellationTokenSource _rotationCancellation = new CancellationTokenSource();
         private bool _syncingRotation;
+        private int _turnsFromSlider;
         private int _logIndex;
 
         public ObservableCollection<string> LogMessages { get; } = new ObservableCollection<string>();
@@ -171,6 +172,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
         private void Map_RotationAngleChanging(object sender, RotationAngleChangingMapViewEventArgs e)
         {
+            // A turn the slider started passes through the angles in between; putting those
+            // back on the slider would pull the thumb away from the mouse that is dragging it.
+            if (_turnsFromSlider > 0) return;
+
             _syncingRotation = true;
             RotationSlider.Value = Math.Round(e.NewRotationAngle);
             _syncingRotation = false;
@@ -182,6 +187,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             _rotationCancellation.Cancel();
             _rotationCancellation = new CancellationTokenSource();
+            _turnsFromSlider++;
             try
             {
                 await Map.ZoomToAsync(Map.CenterPoint, Map.CurrentScale, e.NewValue, _rotationCancellation.Token);
@@ -189,6 +195,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             catch (OperationCanceledException)
             {
                 // The slider moved on before the turn finished.
+            }
+            finally
+            {
+                _turnsFromSlider--;
             }
         }
 
