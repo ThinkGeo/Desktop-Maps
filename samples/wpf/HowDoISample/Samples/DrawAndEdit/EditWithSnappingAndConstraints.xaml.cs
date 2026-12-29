@@ -168,9 +168,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             VertexX.Text = e.MovedVertex.X.ToString("0.##", CultureInfo.InvariantCulture);
             VertexY.Text = e.MovedVertex.Y.ToString("0.##", CultureInfo.InvariantCulture);
 
-            if (e.AffectedFeature.ColumnValues.TryGetValue("constraint", out var rule) && rule == "rectangle")
+            // The feature handed back is the one the drag goes on with, so the rule holds on
+            // every move and the handles stay on the shape.
+            if (e.AffectedFeature.ColumnValues.TryGetValue("constraint", out var rule) && rule == "rectangle" &&
+                RestoreRectangle(e.AffectedFeature, e.MovedVertex) is { } rectangle)
             {
-                RestoreRectangle(e.AffectedFeature, e.MovedVertex);
+                e.AffectedFeature = rectangle;
             }
         }
 
@@ -197,7 +200,11 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             if (feature.ColumnValues.TryGetValue("constraint", out var rule) && rule == "rectangle")
             {
-                RestoreRectangle(Map.EditOverlay.EditShapesLayer.InternalFeatures[_lastMovedFeatureId], _lastMovedVertex);
+                var typedInto = Map.EditOverlay.EditShapesLayer.InternalFeatures[_lastMovedFeatureId];
+                if (RestoreRectangle(typedInto, _lastMovedVertex) is { } rectangle)
+                {
+                    ReplaceEditShape(typedInto, rectangle.GetShape());
+                }
             }
         }
 
@@ -207,13 +214,14 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         /// corner is found by elimination — of the three corners that did not move,
         /// the two ADJACENT ones share no coordinate with each other.
         /// </summary>
-        private void RestoreRectangle(Feature feature, Vertex movedTo)
+        /// <returns>The feature as a rectangle again, or null where the rule does not apply.</returns>
+        private static Feature RestoreRectangle(Feature feature, Vertex movedTo)
         {
             // A vertex added on a segment makes it more than a rectangle; the rule then lets go.
             var corners = new List<Vertex>(VerticesOf(feature.GetShape()));
             if (corners.Count != 4)
             {
-                return;
+                return null;
             }
 
             var movedIndex = 0;
@@ -234,7 +242,7 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 : corners[0];
             if (ShareAnAxis(moved, opposite))
             {
-                return;
+                return null;
             }
 
             var ring = new RingShape();
@@ -243,10 +251,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
             ring.Vertices.Add(opposite);
             ring.Vertices.Add(new Vertex(opposite.X, moved.Y));
             ring.Vertices.Add(moved);
-            ReplaceEditShape(feature, new PolygonShape(ring));
+            return WithShape(feature, new PolygonShape(ring));
         }
 
-        private void ReplaceEditShape(Feature original, BaseShape shape)
+        private static Feature WithShape(Feature original, BaseShape shape)
         {
             shape.Id = original.Id;
             var replacement = new Feature(shape);
@@ -255,6 +263,12 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
                 replacement.ColumnValues[column.Key] = column.Value;
             }
 
+            return replacement;
+        }
+
+        private void ReplaceEditShape(Feature original, BaseShape shape)
+        {
+            var replacement = WithShape(original, shape);
             Map.EditOverlay.EditShapesLayer.InternalFeatures.Remove(original.Id);
             Map.EditOverlay.EditShapesLayer.InternalFeatures.Add(replacement.Id, replacement);
             Map.EditOverlay.CalculateAllControlPoints();

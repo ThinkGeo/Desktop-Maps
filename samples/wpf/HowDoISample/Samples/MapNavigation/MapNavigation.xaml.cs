@@ -168,6 +168,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
         private void PrintScales_Changed(object sender, RoutedEventArgs e)
         {
             Map.ZoomScales = PrintScales.IsChecked == true ? PrintedMapScales : _defaultScales;
+
+            // With a basemap one wheel notch is 0.15 of a level, a glide that passes between
+            // the scales. A whole level per notch is what makes the wheel rest on them.
+            Map.ExtentOverlay.ZoomStep = PrintScales.IsChecked == true ? 1 : 0.15;
         }
 
         private void Map_RotationAngleChanging(object sender, RotationAngleChangingMapViewEventArgs e)

@@ -37,9 +37,10 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             ApplyRestrictions();
 
-            // A little outside the box, so the red border is on screen from the first frame.
+            // Inside the box, with room to drag before the view meets the red border. Zoomed
+            // out until the view is wider than the box, the map has nowhere left to move.
             Map.CenterPoint = _restrictExtent.GetCenterPoint();
-            Map.CurrentScale = 40000;
+            Map.CurrentScale = 10000;
 
             // Set after the view: while the view is still the whole world the camera levels its tilt.
             Map.TiltAngle = 45;
