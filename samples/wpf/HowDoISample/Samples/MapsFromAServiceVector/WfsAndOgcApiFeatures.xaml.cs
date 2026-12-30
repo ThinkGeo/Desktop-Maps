@@ -129,6 +129,9 @@ namespace ThinkGeo.UI.Wpf.HowDoI.Samples
 
             return new OgcApiAsyncFeatureSource(IgnUrl, layer)
             {
+                // The boundary collections answer a small view with a whole region's outline:
+                // tens of megabytes, more than the default 20 seconds.
+                TimeoutInSeconds = 120,
                 ProjectionConverter = new ProjectionConverter(4326, 3857),
             };
         }
