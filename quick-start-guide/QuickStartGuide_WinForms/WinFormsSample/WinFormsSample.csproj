@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="ThinkGeo.UI.WinForms" Version="15.2.0-beta025" />
+    <PackageReference Include="ThinkGeo.UI.WinForms" Version="15.2.0-beta028" />
   </ItemGroup>
 
   <ItemGroup>
